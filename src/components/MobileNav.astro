@@ -21,6 +21,7 @@ interface Props {
 const { navItems } = Astro.props;
 ---
 
+<!-- Icons are `is:inline`, like ThemeToggle's (see there). -->
 <div class="md:hidden">
   <IconButton
     id={MOBILE_NAV_BUTTON_ID}
@@ -28,7 +29,7 @@ const { navItems } = Astro.props;
     aria-expanded="false"
     aria-controls={MOBILE_NAV_PANEL_ID}
   >
-    <Icon name="mdi:menu" aria-hidden="true" class="size-4" />
+    <Icon is:inline name="mdi:menu" aria-hidden="true" class="size-4" />
   </IconButton>
 
   <div
@@ -44,7 +45,7 @@ const { navItems } = Astro.props;
       class={`border-border flex justify-end border-b ${NAV_BAR_PADDING_CLASS_NAME}`}
     >
       <IconButton id={MOBILE_NAV_CLOSE_ID} label="Close menu">
-        <Icon name="mdi:close" aria-hidden="true" class="size-4" />
+        <Icon is:inline name="mdi:close" aria-hidden="true" class="size-4" />
       </IconButton>
     </div>
     <ul class="flex flex-col gap-4 px-6 py-6 text-sm">
