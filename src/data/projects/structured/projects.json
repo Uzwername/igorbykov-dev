@@ -44,7 +44,8 @@
         "Native app",
         "AI",
         "Integrations",
-        "Process automation"
+        "Process automation",
+        "Backoffice"
       ],
       "techStack": [
         "TypeScript",
@@ -132,7 +133,12 @@
       "type": "system",
       "codeLicenseType": "closed",
       "contributionType": "lead",
-      "components": ["Web app", "Integrations", "Process automation"],
+      "components": [
+        "Web app",
+        "Integrations",
+        "Process automation",
+        "Backoffice"
+      ],
       "techStack": [
         "TypeScript",
         "Node.js",
@@ -153,7 +159,7 @@
       "type": "product",
       "codeLicenseType": "closed",
       "contributionType": "solo",
-      "components": ["Web app", "Integrations"],
+      "components": ["Web app", "Integrations", "Backoffice"],
       "techStack": ["JavaScript", "WooCommerce", "WordPress", "PHP"]
     },
     "biorepeelLaunch": {
@@ -164,7 +170,7 @@
       "type": "product",
       "codeLicenseType": "closed",
       "contributionType": "solo",
-      "components": ["Web app", "Integrations"],
+      "components": ["Web app", "Integrations", "Backoffice"],
       "techStack": ["JavaScript", "WooCommerce", "WordPress", "PHP"]
     },
     "suitaprest": {
@@ -175,7 +181,12 @@
       "type": "system",
       "codeLicenseType": "closed",
       "contributionType": "lead",
-      "components": ["Web app", "Integrations", "Process automation"],
+      "components": [
+        "Web app",
+        "Integrations",
+        "Process automation",
+        "Backoffice"
+      ],
       "techStack": [
         "TypeScript",
         "React",
