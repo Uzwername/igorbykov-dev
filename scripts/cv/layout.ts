@@ -1,6 +1,6 @@
-// What goes where on the printed CV. Content comes from src/data/cv.json as is;
+// What goes where on the printed CV. Content comes from src/data/cv/structured/cv.json as is;
 // this file only decides which parts appear on which of the two A4 pages.
-// Roles appear in src/data/cv.json order; pages just take the next n of them.
+// Roles appear in src/data/cv/structured/cv.json order; pages just take the next n of them.
 
 import type { Layout } from './template';
 

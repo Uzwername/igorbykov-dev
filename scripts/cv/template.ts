@@ -1,9 +1,9 @@
-// Renders the CV as an HTML string from src/data/cv.json + scripts/cv/layout.ts.
+// Renders the CV as an HTML string from src/data/cv/structured/cv.json + scripts/cv/layout.ts.
 // ghtml escapes every `${…}`; `!${…}` embeds already-rendered HTML (nested `html` calls).
 
 import { html } from 'ghtml';
 import { lastSegment, urlPath } from '@/utils/url';
-import type data from '@/data/cv.json';
+import type data from '@/data/cv/structured/cv.json';
 
 type Cv = typeof data;
 type Position = Cv['positions'][number];
@@ -14,7 +14,7 @@ export interface Layout {
   pages: {
     title?: boolean;
     sidebar: BlockName[];
-    /** `{ positions: n }` takes the next n roles in src/data/cv.json order; roles left over are omitted */
+    /** `{ positions: n }` takes the next n roles in src/data/cv/structured/cv.json order; roles left over are omitted */
     main: (BlockName | { positions: number })[];
     /** Closing pointer to LinkedIn for everything that didn't fit */
     footer?: boolean;

@@ -1,17 +1,17 @@
 import path from 'node:path';
-// Renders src/data/cv.json into public/cv-igor-bykov.pdf by printing it with
+// Renders src/data/cv/structured/cv.json into public/cv-igor-bykov.pdf by printing it with
 // the locally installed Google Chrome, and publishes the data itself as
 // public/cv.json. Run via tsx, which resolves the `@/` alias.
 //
 // Re-run with: tsx scripts/cv
 import { copyFile, readFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
-import cv from '@/data/cv.json' with { type: 'json' };
+import cv from '@/data/cv/structured/cv.json' with { type: 'json' };
 import layout from './layout';
 import { render } from './template';
 
 const ROOT = path.join(import.meta.dirname, '../..');
-const DATA_PATH = path.join(ROOT, 'src/data/cv.json');
+const DATA_PATH = path.join(ROOT, 'src/data/cv/structured/cv.json');
 const STYLES_PATH = path.join(import.meta.dirname, 'styles.css');
 const PDF_OUTPUT_PATH = path.join(ROOT, 'public/cv-igor-bykov.pdf');
 const DATA_OUTPUT_PATH = path.join(ROOT, 'public/cv.json');
