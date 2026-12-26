@@ -1,6 +1,6 @@
 # Igor Bykov's personal site
 
-Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/404` and `/under-construction/` exist, and the whole site is currently in **under-construction mode** (see "Hosting"). Nav links to `/freelance`, `/projects`, `/cv`, `/writing`, `/contact` are already in the header/mobile-nav but those pages don't exist yet (404).
+Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/404` and `/under-construction/` exist, and the whole site is currently in **under-construction mode** (see "Hosting"). Nav links to `/freelance`, `/cv`, `/writing`, `/contact` are already in the header/mobile-nav but those pages don't exist yet (404).
 
 ## Source material — read before any content or design work
 
@@ -15,7 +15,7 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 
 - **Astro 7**, static output, no SSR/adapter. TypeScript strict (`astro/tsconfigs/strictest`).
 - **Tailwind CSS v4** via `@tailwindcss/vite`, CSS-first config in `src/styles/global.css` — there is no `tailwind.config.js`.
-- **React** (`@astrojs/react`) is installed but *not currently used by any page or component* — kept deliberately for future pages (e.g. CV filters) that need real client state. Don't reach for it for simple interactivity (see Conventions).
+- **React** (`@astrojs/react`) is only for pages with real client state: currently just `/projects/`'s filters (`ProjectsExplorer.tsx`, `client:load`). Don't reach for it for simple interactivity (see Conventions). See "Projects" for how Astro-rendered markup gets into the island.
 - **Fonts**: IBM Plex Sans (body/UI, variable weight) + IBM Plex Mono (technical accents: logo, chips, footer). Chosen deliberately over the more generic Inter/JetBrains Mono pairing for more character — don't swap without reason.
 - **Path aliases** (`tsconfig.json` `paths`, honoured by Astro/Vite and `tsx`): `@/*` → `./src/*` and `~/*` → `./*` (repo root). Never use relative imports across directories: import from the right alias instead (`@/data/cv/structured/cv.json`, `~/scripts/utils/font`). Relative imports are only for files in the same folder (`./template`).
 - **Package manager**: pnpm. Native postinstall scripts are gated — approved ones live in `pnpm-workspace.yaml`'s `allowBuilds` (currently `esbuild`, `sharp`). A new binary dependency will need the same treatment (`pnpm install` will tell you).
@@ -29,12 +29,16 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 - **No flash-of-wrong-theme.** `Layout.astro` has a blocking `<script is:inline>` in `<head>` that resolves the theme (stored → `prefers-color-scheme` fallback) and sets `.dark` on `<html>` *before first paint*. Components then key off theme purely via the `dark:` Tailwind variant (`@custom-variant dark` in `global.css`) — they don't re-read storage in an effect. `is:inline` scripts can't `import`; anything they need from TS is passed in via `define:vars`.
 - **`constants/` / `types/` / `utils/` split**, all under `src/`:
   - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`.
-  - `types/theme.ts`, `types/cv.ts`.
+  - `constants/projects.ts` (filter labels).
+  - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`.
+  - `utils/projectFilters.ts` (pure filter/tech-ranking logic, unit-tested), `utils/projects.ts` (`getProjectImage`).
   - `utils/localStorage.ts` (wraps `window.localStorage`, every call try/catched, never throws), `utils/theme.ts` (`persistTheme`), `utils/html.ts` (`getById` — **throws** if the id isn't found; these ids are hardcoded and always expected to exist, so fail loud rather than silently no-op).
 - **Accessible-name props are required, not optional.** `Emoji.astro` requires `label`; `IconButton.astro` requires `label` and applies it as `aria-label` (its prop type omits `aria-label` from pass-through so there's never two conflicting ways to set it).
 - **Shared values over copy-paste.** e.g. `NAV_BAR_PADDING_CLASS_NAME` is used by both `Header.astro` and `MobileNav.astro` so the two can't silently drift out of visual sync.
 - **Import order** is enforced and autofixed (`pnpm lint:fix`) by `perfectionist/sort-imports` in `eslint.config.ts`. Groups, in order, with no blank lines between them: Node built-ins → frameworks (`astro*`, `@astrojs/*`, `react*`) → other packages → `constants/` (and value imports from `types/`) → `utils/` → framework abstractions (`components/`, `layouts/`, `hooks/`, `classes/`) → any other internal path → data (`data/`, `*.json`) → assets (`assets/`, `styles/`, CSS/media extensions) → relative → all `type` imports, relative ones last. Within a group: shortest line first, then alphabetical. Groups match on folder names and extensions only (under `@/` or `~/`), so follow the folder conventions and new files sort themselves; don't add per-file patterns. Type imports are always a separate top-level `import type`, never inline (`import X, { type Y }`): enforced by `import-x/consistent-type-specifier-style` (that's the only `import-x` rule; its `unrs-resolver` build script is denied in `pnpm-workspace.yaml` on purpose) and typescript-eslint's `consistent-type-imports`.
 - Arrow functions everywhere, never `function` declarations. Full `if (...) { }` blocks, never one-line `if (x) return y;`.
+- Function names start with a verb (`compareNames`, not `byName`), and don't default to `get*`: pick the precise verb (`rank*`, `pick*`, `match*`).
+- **Header icons are `is:inline`** (`MobileNav`, `ThemeToggle`). astro-icon dedupes by emitting a `<symbol>` only for an icon's first render on a page, and inline icons count towards that too. Pages render before the layout, so a page's inline `mdi:close` made the header's close icon a dangling `<use>`. The same goes for anything React can unmount (e.g. `ProjectCard`'s icon): inline it, or a filter that hides the first card breaks every later copy.
 - Semantic color tokens only — components use `bg-canvas`, `text-fg`, `border-border`, etc. Never raw hex, and the `dark:` variant is reserved for things CSS custom properties genuinely can't express (e.g. swapping which icon is visible), not for colors.
 
 ## Design tokens (`src/styles/global.css`)
@@ -48,8 +52,9 @@ Hamburger → `fixed` right-edge slide-in panel + dimmed backdrop. **Not** a nat
 ## Testing
 
 - **Unit** (`tests/unit/`, Vitest + jsdom — `pnpm test`): pure logic only (`utils/html.ts`, `utils/theme.ts`). Astro components are deliberately *not* unit-tested — the Container API only renders markup, it doesn't execute a component's `<script>`.
-- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): all component/page behavior — theme toggle, mobile nav, the logo's random-emoji easter egg. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
-- Running `pnpm test:e2e` from an agent's own shell has reliably failed with "webServer exited early" even though it passes when the user runs it manually. Don't spend time debugging that specific symptom — ask the user to run it.
+- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): component/page *behavior* — theme toggle, mobile nav, the logo's random-emoji easter egg, `/projects/` filters & panel. Only test real functionality: a spec that merely asserts static markup or links (e.g. for Featured projects) was rejected as testing nothing. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
+- Running `pnpm test:e2e` from an agent's shell often fails with "webServer exited early": `astro preview` detaches (its parent becomes `launchd`) yet keeps serving `:4321`. A rerun then passes, because Playwright reuses that server (`reuseExistingServer` outside CI). Afterwards, stop that orphan by pid (only one you started). Firefox is broken on the user's machine ("Could not find profile folder"): locally, run `--project=chromium --project=webkit --project=mobile-chrome --project=mobile-safari`.
+- Specs on React pages wait for hydration (`astro-island[ssr]` gone) before clicking, and for a slide-in panel to be visible before using role locators: an `invisible` panel's contents aren't found. Expected results are computed from the JSON data, not hardcoded.
 
 ## Favicon / PWA icons (`scripts/favicon`)
 
@@ -78,6 +83,13 @@ Settled findings, don't redo this investigation:
 - **Security headers** live in `public/_headers`, matched to a reference site's set at the user's request. The CSP is split on purpose: Astro's `security: { csp: true }` writes a per-page `<meta>` with hashes for every inline script/style (the theme script), while the header only carries directives that don't touch scripts/styles. Browsers enforce **both**, so **never add `default-src`/`script-src`/`style-src` to the header**: that would block the hashed inline theme script. Shiki is disabled (`markdown.syntaxHighlight: false`): no Markdown, and its inline styles clash with the CSP.
 - Header caveats: `Cross-Origin-Embedder-Policy: require-corp` blocks cross-origin embeds that don't opt in (a YouTube "Intro video", dev.to cover images…); relax it (e.g. `credentialless`) when those land. HSTS has `includeSubDomains; preload`: every subdomain must be HTTPS, and submitting to hstspreload.org is effectively irreversible.
 - **Status-page media**: `404` (GIF via `<Picture>`) and `/under-construction/` (looping muted MP4 via `?url` import; Astro has no video component) share only `OPENING_MEDIA_CLASS_NAME`; a shared component was tried and dropped as more trouble than it was worth. Don't read `image.width`/`image.format` from an imported image just to pass them back into `<Picture>`: touching the metadata makes Astro also emit the full-size original into `dist/`.
+
+## Projects (`src/data/projects/structured/projects.json` + `src/types/projects.ts`)
+
+- `projects` is an object keyed by id (`ProjectId` is derived from the JSON), not an array: pages hand-pick ids. `type`, `codeLicenseType`, `contributionType` are pick-one categories; `components` & `techStack` are "any of" tags. Every project has an `image` (file in `src/assets/projects/`); `url: null` renders a non-link box. `techStack` lists modern tech first, never WordPress/PHP/Sass first. `src/data/projects/raw/` holds saved source pages (MHTML) for future per-project pages.
+- `ProjectCard.astro` (image via `<Picture>`, title, description, first 3 tech + "+ X more") is shared by `FeaturedProjects.astro` (homepage, `/freelance` later: hand-picked ids, at most 4) and `/projects/`. `ProjectsIntro.astro` is the shared "real work that shipped" paragraph.
+- `/projects/` passes each `ProjectCard` into the React island as a **named slot** keyed by project id (plus `filterIcon`/`closeIcon` slots, since astro-icon only renders in Astro). React only gets the filter fields as props and renders `{cards[id]}` for visible ids. Neither Astro components inside React nor a React `<Picture>` exist; `getImage()` would mean rebuilding `<Picture>` by hand plus a JSX copy of the card, which was rejected.
+- Filters live in a slide-in panel (Filters button) at every width, same as mobile: a desktop aside was tried and dropped. Clicking a checked radio resets its group to All. Tech shows the selected ones then the 10 most-used, each group A–Z, plus a text search across all tech.
 
 ## CV data (`src/data/cv/structured/cv.json` + `src/types/cv.ts`)
 
@@ -131,10 +143,9 @@ Template conventions (`ghtml`):
 
 ## Not yet built
 
-- Pages: `/freelance`, `/projects`, `/cv`, `/writing`, `/contact`
+- Pages: `/freelance`, `/cv`, `/writing`, `/contact`
 - CV page: the four filters (Part/Full time, Contractor/Employee, Technology, Industry) and the tech-stack-frequency calculation
-- Per-page og:images (every page currently shares the default card)
-- Any actual use of the React integration
+- Per-page og:images & descriptions (every page currently shares the default card and `SITE_DESCRIPTION`)
 
 ## Development
 
