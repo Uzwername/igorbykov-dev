@@ -1,0 +1,53 @@
+---
+import { Icon } from 'astro-icon/components';
+import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
+import Layout from '@/layouts/Layout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ProjectsIntro from '@/components/ProjectsIntro.astro';
+import { ProjectsExplorer } from '@/components/ProjectsExplorer';
+import projectsData from '@/data/projects/structured/projects.json';
+import type { ProjectId, ProjectsData } from '@/types/projects';
+import type { ProjectFilterData } from '@/components/ProjectsExplorer';
+
+const { projects } = projectsData as ProjectsData;
+const ids = Object.keys(projects) as ProjectId[];
+
+// Only what filtering needs: the cards themselves arrive as rendered slots.
+const filterData: ProjectFilterData[] = ids.map((id) => {
+  const { type, codeLicenseType, contributionType, components, techStack } =
+    projects[id];
+
+  return { id, type, codeLicenseType, contributionType, components, techStack };
+});
+---
+
+<Layout title="Igor Bykov — Projects">
+  <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
+    <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
+      <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
+        #
+      </span>
+      Projects
+    </h1>
+    <ProjectsIntro class="mt-4" />
+    <ProjectsExplorer client:load projects={filterData}>
+      <Icon
+        slot="filterIcon"
+        is:inline
+        name="mdi:filter-variant"
+        aria-hidden="true"
+        class="size-4"
+      />
+      <Icon
+        slot="closeIcon"
+        is:inline
+        name="mdi:close"
+        aria-hidden="true"
+        class="size-4"
+      />
+      {ids.map((id) => (
+        <ProjectCard slot={id} project={projects[id]} />
+      ))}
+    </ProjectsExplorer>
+  </div>
+</Layout>

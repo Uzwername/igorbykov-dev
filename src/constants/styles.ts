@@ -11,5 +11,13 @@ export const OPENING_MEDIA_CLASS_NAME =
 export const TEXT_LINK_CLASS_NAME =
   'text-accent hover:text-accent-emphasis underline underline-offset-2 transition-colors';
 
+/** Project boxes, on the homepage, /freelance/ & /projects/ alike. */
+export const PROJECT_GRID_CLASS_NAME =
+  'grid gap-4 sm:grid-cols-2 lg:grid-cols-4';
+
+/** Small mono pills: tech names, filter options. */
+export const CHIP_CLASS_NAME =
+  'border-border bg-canvas-subtle rounded-md border px-2.5 py-1 font-mono text-sm';
+
 /** Centred column shared by the header, footer & page content, so they stay aligned. */
 export const PAGE_CONTAINER_CLASS_NAME = 'mx-auto max-w-5xl';

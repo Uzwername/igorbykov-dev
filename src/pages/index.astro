@@ -7,6 +7,7 @@ import About from '@/components/About.astro';
 import TechStack from '@/components/TechStack.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import CareerSplit from '@/components/CareerSplit.astro';
+import FeaturedProjects from '@/components/FeaturedProjects.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
 import type { Person, WithContext } from 'schema-dts';
@@ -47,5 +48,13 @@ const person: WithContext<Person> = {
     <TechStack>
       <ContactCta class="mt-10" />
     </TechStack>
+    <FeaturedProjects
+      ids={[
+        'breezeAppLaunch',
+        'repeatmdV2V3Launches',
+        'devoMarketplaceLaunch',
+        'modelAcademyLaunch',
+      ]}
+    />
   </div>
 </Layout>

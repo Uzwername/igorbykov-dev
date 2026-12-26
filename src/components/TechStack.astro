@@ -1,5 +1,5 @@
 ---
-import { TEXT_LINK_CLASS_NAME } from '@/constants/styles';
+import { CHIP_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { getMostUsedTech } from '@/utils/cv';
 import SectionHeading from '@/components/SectionHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
@@ -28,9 +28,7 @@ const tech = getMostUsedTech(positions, {
   </div>
   <ul class="mt-4 flex flex-wrap gap-2">
     {tech.map((name) => (
-      <li class="border-border bg-canvas-subtle rounded-md border px-2.5 py-1 font-mono text-sm">
-        {name}
-      </li>
+      <li class={CHIP_CLASS_NAME}>{name}</li>
     ))}
   </ul>
   <slot />

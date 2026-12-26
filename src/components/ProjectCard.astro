@@ -1,0 +1,72 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { getProjectImage } from '@/utils/projects';
+import ExternalLink from '@/components/ExternalLink.astro';
+import type { Project } from '@/types/projects';
+
+interface Props {
+  project: Project;
+}
+
+const {
+  project: { title, description, url, image, techStack },
+} = Astro.props;
+
+// The data lists the most telling tech first.
+const SHOWN_TECH_COUNT = 3;
+const shownTech = techStack.slice(0, SHOWN_TECH_COUNT);
+const hiddenTech = techStack.slice(SHOWN_TECH_COUNT);
+
+const TAG_CLASS_NAME =
+  'border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs';
+
+const BOX_CLASS_NAME =
+  'border-border bg-canvas flex h-full flex-col overflow-hidden rounded-md border shadow-sm';
+
+// A box without a URL links nowhere, so it's a plain `<div>`.
+// The icon is `is:inline`: deduped icons point at the first one's `<symbol>`,
+// which /projects/ filters can unmount.
+const Box = url ? ExternalLink : 'div';
+---
+
+<Box
+  href={url ?? undefined}
+  class:list={[
+    BOX_CLASS_NAME,
+    url && 'hover:border-fg-muted transition-colors',
+  ]}
+>
+  <Picture
+    src={getProjectImage(image)}
+    formats={['avif', 'webp']}
+    widths={[320, 480, 640, 960]}
+    sizes="(min-width: 64rem) 15rem, (min-width: 40rem) 50vw, 100vw"
+    alt=""
+    class="border-border aspect-video w-full border-b object-cover"
+  />
+  <div class="flex flex-1 flex-col gap-1 px-3 py-2.5 text-sm">
+    <h3 class="flex items-start justify-between gap-2 font-semibold">
+      {title}
+      {url && (
+        <Icon
+          is:inline
+          name="mdi:open-in-new"
+          aria-hidden="true"
+          class="text-fg-muted mt-0.5 size-4 shrink-0"
+        />
+      )}
+    </h3>
+    <p class="text-fg-muted">{description}</p>
+    <ul class="mt-auto flex flex-wrap gap-1 pt-2" aria-label="Tech">
+      {shownTech.map((tech) => (
+        <li class={TAG_CLASS_NAME}>{tech}</li>
+      ))}
+      {hiddenTech.length > 0 && (
+        <li class={TAG_CLASS_NAME} title={hiddenTech.join(', ')}>
+          + {hiddenTech.length} more
+        </li>
+      )}
+    </ul>
+  </div>
+</Box>

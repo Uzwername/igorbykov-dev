@@ -1,0 +1,36 @@
+---
+import { PROJECT_GRID_CLASS_NAME } from '@/constants/styles';
+import LinkButton from '@/components/LinkButton.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ProjectsIntro from '@/components/ProjectsIntro.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import projectsData from '@/data/projects/structured/projects.json';
+import type { ProjectId, ProjectsData } from '@/types/projects';
+
+interface Props {
+  /** Hand-picked per page, shown in this order. */
+  ids: ProjectId[];
+}
+
+const { ids } = Astro.props;
+const { projects } = projectsData as ProjectsData;
+---
+
+<section aria-labelledby="featured-projects-heading">
+  <SectionHeading id="featured-projects-heading">
+    Featured projects
+  </SectionHeading>
+  <ProjectsIntro class="mt-4" />
+  <ul class={`mt-4 ${PROJECT_GRID_CLASS_NAME}`}>
+    {ids.map((id) => (
+      <li>
+        <ProjectCard project={projects[id]} />
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6 flex justify-center">
+    <LinkButton href="/projects/" variant="secondary">
+      See all
+    </LinkButton>
+  </div>
+</section>
