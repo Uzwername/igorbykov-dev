@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { PROJECT_FILTERS_ID } from '@/constants/html';
 import {
   PROJECT_TYPE_LABELS,
@@ -11,11 +11,8 @@ import {
   PROJECT_GRID_CLASS_NAME,
   ICON_BUTTON_CLASS_NAME,
 } from '@/constants/styles';
-import {
-  pickVisibleTech,
-  rankTechByUsage,
-  matchesProjectFilters,
-} from '@/utils/projectFilters';
+import { rankTechByUsage } from '@/utils/tech';
+import { pickVisibleTech, matchesProjectFilters } from '@/utils/projectFilters';
 import { FilterChip } from '@/components/FilterChip';
 import type { ReactNode } from 'react';
 import type { Project, ProjectId } from '@/types/projects';
@@ -75,21 +72,13 @@ export const ProjectsExplorer = ({
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const hasPanelToggled = useRef(false);
 
-  // Like the mobile nav: focus follows the panel, but not on first render.
+  // Like the mobile nav, focus moves into the panel once it's open, so the
+  // filters are the next thing to tab through. That's why `visibility` only
+  // transitions on close: a still-hidden panel can't take focus.
   useEffect(() => {
-    if (!hasPanelToggled.current) {
-      hasPanelToggled.current = true;
-
-      return;
-    }
-
-    const subject = isPanelOpen
-      ? closeButtonRef.current
-      : openButtonRef.current;
-    if (subject) {
-      subject.focus();
+    if (isPanelOpen) {
+      closeButtonRef.current?.focus();
     }
   }, [isPanelOpen]);
 
@@ -106,7 +95,7 @@ export const ProjectsExplorer = ({
     ...new Set(projects.flatMap(({ components }) => components)),
   ];
   const tech = pickVisibleTech(
-    rankTechByUsage(projects),
+    rankTechByUsage(projects.map(({ techStack }) => techStack)),
     filters.techStack,
     techQuery,
     TOP_TECH_COUNT,
@@ -141,6 +130,8 @@ export const ProjectsExplorer = ({
 
   const closePanel = () => {
     setIsPanelOpen(false);
+    // Like the mobile nav, focus goes back to the trigger.
+    openButtonRef.current?.focus();
   };
 
   return (
@@ -153,7 +144,7 @@ export const ProjectsExplorer = ({
       <aside
         id={PROJECT_FILTERS_ID}
         aria-label="Project filters"
-        className={`border-border bg-canvas xs:w-80 xs:border-r fixed inset-y-0 left-0 z-50 flex w-full flex-col transition-[translate,visibility] duration-200 ${isPanelOpen ? '' : 'invisible -translate-x-full'}`}
+        className={`border-border bg-canvas xs:w-80 xs:border-r fixed inset-y-0 left-0 z-50 flex w-full flex-col duration-200 ${isPanelOpen ? 'transition-[translate]' : 'invisible -translate-x-full transition-[translate,visibility]'}`}
       >
         <div className="border-border flex items-center justify-between border-b px-4 py-3">
           <p className="font-semibold">Filters</p>

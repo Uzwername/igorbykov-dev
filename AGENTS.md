@@ -31,7 +31,7 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
   - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`.
   - `constants/projects.ts` (filter labels).
   - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`.
-  - `utils/projectFilters.ts` (pure filter/tech-ranking logic, unit-tested), `utils/projects.ts` (`getProjectImage`).
+  - `utils/tech.ts` (`rankTechByUsage`: the one place that ranks tech by usage, for the CV-based Tech stack section and `/projects/` alike; callers pick which tech lists to pass), `utils/projectFilters.ts` (pure filter & tech-chip logic), `utils/projects.ts` (`getProjectImage`). All unit-tested except `projects.ts`.
   - `utils/localStorage.ts` (wraps `window.localStorage`, every call try/catched, never throws), `utils/theme.ts` (`persistTheme`), `utils/html.ts` (`getById` — **throws** if the id isn't found; these ids are hardcoded and always expected to exist, so fail loud rather than silently no-op).
 - **Accessible-name props are required, not optional.** `Emoji.astro` requires `label`; `IconButton.astro` requires `label` and applies it as `aria-label` (its prop type omits `aria-label` from pass-through so there's never two conflicting ways to set it).
 - **Shared values over copy-paste.** e.g. `NAV_BAR_PADDING_CLASS_NAME` is used by both `Header.astro` and `MobileNav.astro` so the two can't silently drift out of visual sync.

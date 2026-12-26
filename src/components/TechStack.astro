@@ -1,16 +1,21 @@
 ---
 import { CHIP_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
-import { getMostUsedTech } from '@/utils/cv';
+import { rankTechByUsage } from '@/utils/tech';
 import SectionHeading from '@/components/SectionHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
 
 const { positions } = cv as CvData;
 
-const tech = getMostUsedTech(positions, {
-  recentPositions: 5,
-  minMentions: 2,
-});
+// What I work with now: the 5 most recent roles with a stack (cv.json lists
+// them most recent first), counting tech used in at least 2 of them.
+const tech = rankTechByUsage(
+  positions
+    .filter(({ techStack }) => techStack.length)
+    .slice(0, 5)
+    .map(({ techStack }) => techStack),
+  { minUses: 2 },
+);
 ---
 
 <section aria-labelledby="tech-stack-heading">

@@ -1,8 +1,4 @@
-import {
-  pickVisibleTech,
-  rankTechByUsage,
-  matchesProjectFilters,
-} from '@/utils/projectFilters';
+import { pickVisibleTech, matchesProjectFilters } from '@/utils/projectFilters';
 import type { FilterableProject, ProjectFilters } from '@/utils/projectFilters';
 
 const PROJECT: FilterableProject = {
@@ -97,18 +93,6 @@ describe('matchesProjectFilters', () => {
     expect(
       matchesProjectFilters(PROJECT, { ...NO_FILTERS, techStack: ['PHP'] }),
     ).toBe(false);
-  });
-});
-
-describe('rankTechByUsage', () => {
-  it('ranks the most-used first, ties in order of first appearance', () => {
-    expect(
-      rankTechByUsage([
-        { techStack: ['PHP', 'React'] },
-        { techStack: ['Vue', 'React'] },
-        { techStack: ['TypeScript'] },
-      ]),
-    ).toEqual(['React', 'PHP', 'Vue', 'TypeScript']);
   });
 });
 

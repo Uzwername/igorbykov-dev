@@ -59,19 +59,3 @@ export const pickVisibleTech = (
 
   return [...[...selected].sort(compareNames), ...offered.sort(compareNames)];
 };
-
-/** Every tech, most-used first, ties in the order they first appear. */
-export const rankTechByUsage = (
-  projects: Pick<FilterableProject, 'techStack'>[],
-) => {
-  const counts = new Map<string, number>();
-
-  projects.forEach(({ techStack }) => {
-    techStack.forEach((tech) => {
-      counts.set(tech, (counts.get(tech) ?? 0) + 1);
-    });
-  });
-
-  // Map keeps insertion order and `sort` is stable, so ties keep it.
-  return [...counts].sort(([, a], [, b]) => b - a).map(([tech]) => tech);
-};

@@ -20,11 +20,14 @@ test.describe('projects page filter panel', () => {
     await expect(getPanel(page)).not.toBeInViewport();
   });
 
-  test('opens the filters from the button', async ({ page }) => {
+  test('opens the filters from the button and focuses the close button', async ({
+    page,
+  }) => {
     await getOpenButton(page).click();
 
     await expect(getOpenButton(page)).toHaveAttribute('aria-expanded', 'true');
     await expect(getPanel(page)).toBeInViewport();
+    await expect(getCloseButton(page)).toBeFocused();
   });
 
   test('closes with the close button and returns focus to the button', async ({
