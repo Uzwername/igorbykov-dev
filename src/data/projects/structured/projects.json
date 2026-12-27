@@ -16,19 +16,28 @@
         "Process automation"
       ],
       "techStack": [
-        "TypeScript",
         "React Native",
         "Node.js",
-        "GraphQL",
-        "REST",
+        "Cloudflare",
+        "TypeScript",
         "PostgreSQL",
-        "Firebase",
-        "AWS",
-        "Docker",
-        "Vite",
+        "React",
+        "Express",
+        "Expo",
         "Jest",
+        "Vite",
+        "JavaScript",
+        "Docker",
+        "AWS SQS",
+        "AWS Lambda",
+        "AWS EventBridge",
+        "Firebase",
         "Sentry",
-        "Shopify"
+        "Shopify",
+        "Google Analytics",
+        "Google Ads",
+        "Meta Ads",
+        "Claude Code"
       ]
     },
     "repeatmdV2V3Launches": {
@@ -38,7 +47,7 @@
       "image": "repeatmd-v2-v3-launches.jpg",
       "type": "system",
       "codeLicenseType": "closed",
-      "contributionType": "lead",
+      "contributionType": "core",
       "components": [
         "Web app",
         "Native app",
@@ -48,29 +57,35 @@
         "Backoffice"
       ],
       "techStack": [
-        "TypeScript",
         "React",
-        "react-router",
-        "react-query",
-        "Node.js",
-        "Fastify",
+        "Capacitor",
         "NestJS",
         "PostgreSQL",
+        "Remix",
+        "Fastify",
+        "Node.js",
+        "Jest",
+        "Cucumber",
+        "Playwright",
+        "Vite",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "PostGIS",
+        "Docker",
+        "Terraform",
         "RabbitMQ",
         "AWS SQS",
-        "AWS EventBridge",
         "AWS S3",
+        "AWS EventBridge",
         "AWS ECS",
         "AWS RDS",
-        "Terraform",
-        "Docker",
-        "Python",
-        "Segment",
+        "Datadog",
         "Algolia",
-        "Gherkin",
-        "Cucumber",
-        "Jest",
-        "Playwright"
+        "Segment",
+        "Salesforce",
+        "NetSuite",
+        "Claude Code"
       ]
     },
     "craveKdsKioskOms": {
@@ -83,18 +98,22 @@
       "contributionType": "core",
       "components": ["Web app", "Native app"],
       "techStack": [
-        "TypeScript",
-        "Node.js",
         "NestJS",
-        "Fastify",
-        "DDD",
-        "Hexagonal architecture",
-        "Event-driven architecture",
+        "Node.js",
+        "TypeScript",
         "PostgreSQL",
+        "React Native",
+        "Fastify",
+        "Expo",
+        "Jest",
+        "JavaScript",
         "MongoDB",
+        "GitHub Actions",
+        "Docker",
         "Redis",
-        "AWS",
-        "AWS SQS"
+        "AWS SQS",
+        "AWS ECS",
+        "Firebase"
       ]
     },
     "devoMarketplaceLaunch": {
@@ -107,22 +126,20 @@
       "contributionType": "lead",
       "components": ["Web app", "Backoffice"],
       "techStack": [
-        "TypeScript",
         "React",
         "Redux",
-        "redux-thunk",
-        "Immutable",
-        "Styled components (CSS-in-JS)",
-        "Inversify",
-        "Vite",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
         "Jest",
         "Karma",
         "Puppeteer",
-        "GitLab",
-        "Node.js",
+        "Vite",
+        "Webpack",
+        "JavaScript",
         "Python",
-        "PostgreSQL",
-        "GraphQL"
+        "GitLab",
+        "Heroku"
       ]
     },
     "topdermal": {
@@ -142,13 +159,29 @@
       "techStack": [
         "TypeScript",
         "Node.js",
-        "Python",
-        "AWS",
-        "GCP",
-        "JavaScript",
-        "WooCommerce",
+        "PHP",
+        "MySQL",
         "WordPress",
-        "PHP"
+        "Tailwind CSS",
+        "Fastify",
+        "NestJS",
+        "Jest",
+        "Vite",
+        "JavaScript",
+        "Python",
+        "Apache",
+        "Redis",
+        "AWS Route 53",
+        "AWS CloudFront",
+        "AWS S3",
+        "AWS Lambda",
+        "AWS EventBridge",
+        "AWS ECS",
+        "Sentry",
+        "Algolia",
+        "Google Analytics",
+        "Google Ads",
+        "Claude Code"
       ]
     },
     "topfilLaunch": {
@@ -160,7 +193,16 @@
       "codeLicenseType": "closed",
       "contributionType": "solo",
       "components": ["Web app", "Integrations", "Backoffice"],
-      "techStack": ["JavaScript", "WooCommerce", "WordPress", "PHP"]
+      "techStack": [
+        "WordPress",
+        "PHP",
+        "MySQL",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "Apache",
+        "Claude Code"
+      ]
     },
     "biorepeelLaunch": {
       "title": "BioRePeel launch",
@@ -171,7 +213,15 @@
       "codeLicenseType": "closed",
       "contributionType": "solo",
       "components": ["Web app", "Integrations", "Backoffice"],
-      "techStack": ["JavaScript", "WooCommerce", "WordPress", "PHP"]
+      "techStack": [
+        "WordPress",
+        "PHP",
+        "MySQL",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "Apache"
+      ]
     },
     "suitaprest": {
       "title": "Suitaprest",
@@ -188,15 +238,55 @@
         "Backoffice"
       ],
       "techStack": [
-        "TypeScript",
         "React",
+        "Express",
         "Node.js",
-        "PostgreSQL",
+        "DynamoDB",
         "MySQL",
+        "Playwright",
+        "Webpack",
         "JavaScript",
-        "WordPress",
+        "TypeScript",
         "PHP",
-        "Sass"
+        "PostgreSQL",
+        "Apache",
+        "Nginx",
+        "Docker",
+        "Terraform",
+        "AWS SQS",
+        "AWS S3",
+        "AWS Lambda",
+        "AWS EventBridge",
+        "AWS ECS",
+        "Datadog",
+        "WordPress",
+        "Zoho",
+        "Claude Code"
+      ]
+    },
+    "opticksDashboardRelease": {
+      "title": "New Opticks data visualisation dashboard release",
+      "description": "Traffic data visualisation & analysis tooling that helped Opticks Security’s customers make quicker & more informed decisions",
+      "url": "https://optickssecurity.com/",
+      "image": "opticks-dashboard-release.jpg",
+      "type": "product",
+      "codeLicenseType": "closed",
+      "contributionType": "core",
+      "components": ["Web app", "Backoffice"],
+      "techStack": [
+        "React",
+        "Redux",
+        "JavaScript",
+        "Flow",
+        "Node.js",
+        "react-admin",
+        "Express",
+        "Jest",
+        "Cypress",
+        "Webpack",
+        "Jenkins",
+        "Docker",
+        "Sentry"
       ]
     },
     "modelAcademyLaunch": {
@@ -208,7 +298,19 @@
       "codeLicenseType": "closed",
       "contributionType": "lead",
       "components": ["Web app"],
-      "techStack": ["TypeScript", "Vue", "Nuxt", "YouTube API", "PHP"]
+      "techStack": [
+        "Vue",
+        "Nuxt",
+        "TypeScript",
+        "JavaScript",
+        "PHP",
+        "Jest",
+        "Webpack",
+        "MySQL",
+        "Nginx",
+        "Heroku",
+        "YouTube API"
+      ]
     },
     "materialUi": {
       "title": "material-ui",
