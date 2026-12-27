@@ -26,7 +26,7 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 ## Conventions (established — follow them, don't relitigate)
 
 - **No React for simple interactivity.** `ThemeToggle.astro`, `MobileNav.astro`, `TopNavLogo.astro` are plain Astro components with a small inline `<script>` (bundled as an ES module), not React islands. This keeps simple pages free of the React runtime entirely. Every such script is wrapped `(() => { ... })();` with an early-return guard, and listeners pass `{ passive: true }` unless they must call `preventDefault`.
-- **No flash-of-wrong-theme.** `Layout.astro` has a blocking `<script is:inline>` in `<head>` that resolves the theme (stored → `prefers-color-scheme` fallback) and sets `.dark` on `<html>` *before first paint*. Components then key off theme purely via the `dark:` Tailwind variant (`@custom-variant dark` in `global.css`) — they don't re-read storage in an effect. `is:inline` scripts can't `import`; anything they need from TS is passed in via `define:vars`.
+- **No flash-of-wrong-theme.** `Layout.astro` has a blocking `<script is:inline>` in `<head>` that resolves the theme (stored → `prefers-color-scheme` fallback) and sets `.dark` on `<html>` _before first paint_. Components then key off theme purely via the `dark:` Tailwind variant (`@custom-variant dark` in `global.css`) — they don't re-read storage in an effect. `is:inline` scripts can't `import`; anything they need from TS is passed in via `define:vars`.
 - **`constants/` / `types/` / `utils/` split**, all under `src/`:
   - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`.
   - `constants/projects.ts` (filter labels).
@@ -51,8 +51,8 @@ Hamburger → `fixed` right-edge slide-in panel + dimmed backdrop. **Not** a nat
 
 ## Testing
 
-- **Unit** (`tests/unit/`, Vitest + jsdom — `pnpm test`): pure logic only (`utils/html.ts`, `utils/theme.ts`). Astro components are deliberately *not* unit-tested — the Container API only renders markup, it doesn't execute a component's `<script>`.
-- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): component/page *behavior* — theme toggle, mobile nav, the logo's random-emoji easter egg, `/projects/` filters & panel. Only test real functionality: a spec that merely asserts static markup or links (e.g. for Featured projects) was rejected as testing nothing. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
+- **Unit** (`tests/unit/`, Vitest + jsdom — `pnpm test`): pure logic only (`utils/html.ts`, `utils/theme.ts`). Astro components are deliberately _not_ unit-tested — the Container API only renders markup, it doesn't execute a component's `<script>`.
+- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): component/page _behavior_ — theme toggle, mobile nav, the logo's random-emoji easter egg, `/projects/` filters & panel. Only test real functionality: a spec that merely asserts static markup or links (e.g. for Featured projects) was rejected as testing nothing. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
 - Running `pnpm test:e2e` from an agent's shell often fails with "webServer exited early": `astro preview` detaches (its parent becomes `launchd`) yet keeps serving `:4321`. A rerun then passes, because Playwright reuses that server (`reuseExistingServer` outside CI). Afterwards, stop that orphan by pid (only one you started). Firefox is broken on the user's machine ("Could not find profile folder"): locally, run `--project=chromium --project=webkit --project=mobile-chrome --project=mobile-safari`.
 - Specs on React pages wait for hydration (`astro-island[ssr]` gone) before clicking, and for a slide-in panel to be visible before using role locators: an `invisible` panel's contents aren't found. Expected results are computed from the JSON data, not hardcoded.
 
@@ -61,6 +61,7 @@ Hamburger → `fixed` right-edge slide-in panel + dimmed backdrop. **Not** a nat
 Single source of truth; regenerate with `tsx scripts/favicon` after any change (or `pnpm assets:generate:meta`, which runs both this and the og-image script). Renders "IB" using real IBM Plex Mono Bold glyph outlines (via `opentype.js`, loaded from the font's **WOFF1** file specifically — WOFF2 needs an external decompressor `opentype.js` doesn't bundle) centered in a black circle on a transparent 512×512 canvas, rasterized at every needed size via `@resvg/resvg-js`. Outputs `favicon.svg`, `favicon.ico`, PNGs at every standard size, `safari-pinned-tab.svg` (a colorless mask silhouette — letters are `evenodd` cutouts, not colored fill), `site.webmanifest`, `browserconfig.xml`.
 
 Settled findings, don't redo this investigation:
+
 - `favicon.ico` is built by a **hand-rolled packer** (`buildIco` in the script), not the `png-to-ico` package. That package decodes to raw pixels and always re-encodes as legacy BMP, which can't exceed 48×48 without hacks and has an inferior alpha representation. `buildIco` embeds complete real PNG files as ICO frames directly (the modern, widely-supported approach) — verified correct by extracting the frames back out and inspecting each one.
 - The icon "backdrop" colors (`msapplication-TileColor`, manifest `theme_color`/`background_color`) are **white**, not black, even though the mark itself is black-on-transparent. Windows tiles and the Android PWA splash screen literally paint the icon on top of that exact color, so black-on-black would make the circle vanish. The plain `<meta name="theme-color">` dark-mode tag (which only tints browser chrome, never hosts the icon on top of itself) correctly stays black.
 - Safari was observed adding a white box behind the tab favicon. This is **deliberate Safari behavior** — an automatic contrast check against the tab background, not a bug — triggered because the mark is black and the tab background is dark; a reference site with a colorful icon never triggers it. It is not fixable via file format, encoding, or `<link>` tweaks, and the user explicitly doesn't want it worked around. Several hypotheses were tried and ruled out along the way (dropping the `.ico` link, dropping the SVG link, RGBA-vs-indexed PNG color type via `pngquant`) — all reverted on purpose. **Don't reintroduce `pngquant` or any color-quantization step**; it solved nothing and was removed deliberately.
@@ -80,24 +81,26 @@ Settled findings, don't redo this investigation:
   2. `Under construction`: `http.request.uri.path ne "/under-construction/" and not http.request.uri.path contains "."` → `/under-construction/`, 302. Every file has a `.` in its path and no page does, so assets pass through without an exclusion list.
 
   Cloudflare **Web Analytics** must stay off. When on, Cloudflare injects its `beacon.min.js` into every page, and the CSP blocks it.
+
 - **Security headers** live in `public/_headers`, matched to a reference site's set at the user's request. The CSP is split on purpose: Astro's `security: { csp: true }` writes a per-page `<meta>` with hashes for every inline script/style (the theme script), while the header only carries directives that don't touch scripts/styles. Browsers enforce **both**, so **never add `default-src`/`script-src`/`style-src` to the header**: that would block the hashed inline theme script. Shiki is disabled (`markdown.syntaxHighlight: false`): no Markdown, and its inline styles clash with the CSP.
 - Header caveats: `Cross-Origin-Embedder-Policy: require-corp` blocks cross-origin embeds that don't opt in (a YouTube "Intro video", dev.to cover images…); relax it (e.g. `credentialless`) when those land. HSTS has `includeSubDomains; preload`: every subdomain must be HTTPS, and submitting to hstspreload.org is effectively irreversible.
 - **Status-page media**: `404` (GIF via `<Picture>`) and `/under-construction/` (looping muted MP4 via `?url` import; Astro has no video component) share only `OPENING_MEDIA_CLASS_NAME`; a shared component was tried and dropped as more trouble than it was worth. Don't read `image.width`/`image.format` from an imported image just to pass them back into `<Picture>`: touching the metadata makes Astro also emit the full-size original into `dist/`.
 
 ## Projects (`src/data/projects/structured/projects.json` + `src/types/projects.ts`)
 
-- `projects` is an object keyed by id (`ProjectId` is derived from the JSON), not an array: pages hand-pick ids. `type`, `codeLicenseType`, `contributionType` are pick-one categories; `components` & `techStack` are "any of" tags. Every project has an `image` (file in `src/assets/projects/`); `url: null` renders a non-link box. `techStack` lists modern tech first, never WordPress/PHP/Sass first. `src/data/projects/raw/` holds saved source pages (MHTML) for future per-project pages.
+- `projects` is an object keyed by id (`ProjectId` is derived from the JSON), not an array: pages hand-pick ids. `type`, `codeLicenseType`, `contributionType` are pick-one categories; `components` & `techStack` are "any of" tags. Every project has an `image` (file in `src/assets/projects/`); `url: null` renders a non-link box. `techStack` follows "Tech stack lists" below. `src/data/projects/raw/` holds saved source pages (MHTML) for future per-project pages.
 - `ProjectCard.astro` (image via `<Picture>`, title, description, first 3 tech + "+ X more") is shared by `FeaturedProjects.astro` (homepage, `/freelance` later: hand-picked ids, at most 4) and `/projects/`. `ProjectsIntro.astro` is the shared "real work that shipped" paragraph.
 - `/projects/` passes each `ProjectCard` into the React island as a **named slot** keyed by project id (plus `filterIcon`/`closeIcon` slots, since astro-icon only renders in Astro). React only gets the filter fields as props and renders `{cards[id]}` for visible ids. Neither Astro components inside React nor a React `<Picture>` exist; `getImage()` would mean rebuilding `<Picture>` by hand plus a JSX copy of the card, which was rejected.
 - Filters live in a slide-in panel (Filters button) at every width, same as mobile: a desktop aside was tried and dropped. Clicking a checked radio resets its group to All. Tech shows the selected ones then the 10 most-used, each group A–Z, plus a text search across all tech.
 
 ## CV data (`src/data/cv/structured/cv.json` + `src/types/cv.ts`)
 
-Normalized, shaped like a real API response: `companies[]` (`id`, `name`, `industry: string[]`, `website`) referenced by `companyId` from `positions[]` — so multi-position companies (RepeatMD, Suitaprest each have two) don't duplicate company data — plus `profile` and `education`. Reconciled from both source PDFs, LinkedIn treated as primary. Industries and websites for real companies were verified via live web search, not guessed (one correction already made and worth remembering: **Suitaprest is financial services / private mortgage lending, not fashion** — don't re-guess from the name alone). `techStack` is per-position with dates and is deliberately *not* pre-aggregated into a single "top tech" list — any such ranking (e.g. "most-mentioned tech across the 5 most recent positions", mentioned as a future CV-page feature) should be computed from this raw data by the page itself, not baked into the JSON.
+Normalized, shaped like a real API response: `companies[]` (`id`, `name`, `industry: string[]`, `website`) referenced by `companyId` from `positions[]` — so multi-position companies (RepeatMD, Suitaprest each have two) don't duplicate company data — plus `profile` and `education`. Reconciled from both source PDFs, LinkedIn treated as primary. Industries and websites for real companies were verified via live web search, not guessed (one correction already made and worth remembering: **Suitaprest is financial services / private mortgage lending, not fashion** — don't re-guess from the name alone). `techStack` is per-position with dates and is deliberately _not_ pre-aggregated into a single "top tech" list — any such ranking (e.g. "most-mentioned tech across the 5 most recent positions", mentioned as a future CV-page feature) should be computed from this raw data by the page itself, not baked into the JSON.
 
 It is the single source of truth for the site **and** the CV PDF, and is published as-is at `/cv.json` (`public/cv.json` is a copy written by `scripts/cv`; never edit it by hand). It's a **superset** of the PDF, which shows only parts of it because two A4 pages are a hard limit.
 
 Content rules:
+
 - **JSON wins.** Code prints JSON text exactly as written: no rewording, picking, reordering, merging or adding punctuation in code. If the content should change, change the JSON.
 - **No trailing full stops** on bullet-like strings (highlights, achievements, etc.).
 - **Order lives in the JSON; never sort in code.** `positions` and `companies` (in the order each company's first role appears): current roles (`endDate: null`) first, `full-time` before `part-time` among those, then `companyId` alphabetically; past roles follow, most recent first.
@@ -105,6 +108,39 @@ Content rules:
 - **Shape:** prefer structured, reusable shapes over one-off display strings, e.g. `profile.stats.stackOverflow.reputation: 2800` (not `"2.8K+"`), `profile.openSourceContributions: [{ name, url }]`.
 - `profile.highlights` (the CV's opening bullets) and `profile.mainTech` (one string per CV line, e.g. `"Node.js, Express, NestJS"`) are CV-specific.
 - **Confirmed by the user, even though they look odd:** the Freelance company is just `"Freelance"`; ModelManagement is `"ModelManagement"` (no `.com`); the `mkdir-tree` contribution links to the `Uzwername/directory-tree-from-scheme` repo.
+
+## Tech stack lists (`positions[].techStack` in `cv.json`, `projects[].techStack` in `projects.json`)
+
+One structure for both. A project's list mirrors its role's, with small project-specific additions where needed. The exception is a merged role such as Freelance, which spans many projects: it lists only the most relevant tech, never the union of its projects' lists, so don't backfill project tech into it. Enforced by these docs only: no unit test, no grouped data shape. The lists stay flat string arrays.
+
+Order:
+
+1. **Top 5**, hand-picked by the user per role/project, in a custom order. They come first, and the project card shows the first 3 (5 was tried and was too much).
+2. **Then the rest, grouped** in this group order:
+
+| Group                                                                   | Examples                                                                                                          |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Big libs                                                                | Redux, React, React Native, Express, NestJS, Next.js                                                              |
+| Runtimes                                                                | Capacitor, Expo, Node.js                                                                                          |
+| Testing                                                                 | PHPUnit, Jest, Cypress, Playwright                                                                                |
+| Build tooling                                                           | Vite, Webpack                                                                                                     |
+| Languages (incl. markup)                                                | HTML, CSS, TypeScript, PHP                                                                                        |
+| DBs                                                                     | MongoDB, PostgreSQL                                                                                               |
+| Bindings (web servers)                                                  | Apache                                                                                                            |
+| Infra glue (incl. CI/CD)                                                | Jenkins, GitLab, Docker, Terraform                                                                                |
+| Infra-level tooling (incl. hosting/BaaS)                                | Redis, RabbitMQ, `AWS {service}`, `GCP {service}`, Heroku, Firebase, Cloudflare                                   |
+| High-level tooling (incl. platforms/CMS, observability, marketing & AI) | Sentry, Datadog, Algolia, WordPress, Shopify, Google Analytics, CRMs, NetSuite; AI (e.g. Claude Code) always last |
+
+Within a group: smaller first; then frontend first, server in the middle, isomorphic last; then A–Z.
+
+Try to fill every group, but an empty group is fine when it's genuinely empty (e.g. no web-server bindings, little infra).
+
+Not listed as tech:
+
+- **Small libs** (react-query, react-table, Recharts, Immutable, Inversify…). Redux is an exception and counts as a big lib.
+- **API styles** (REST, GraphQL).
+- **Design tools** (Sketch, Adobe), in engineering roles only. Non-IT roles (the graphic designer, the IT & SEO manager) keep them, listed after everything else.
+- **Architecture patterns** (DDD, Microservices, CQRS, Event sourcing…). They live in `skillsGained.hard` only.
 
 ## CV PDF (`scripts/cv`)
 
@@ -116,6 +152,7 @@ Content rules:
 - **Verify visually** after every content or layout change: regenerate, read `public/cv-igor-bykov.pdf` and check the page count. Nothing warns about overflow.
 
 Layout rules:
+
 - **Exactly 2 A4 pages; never 3.** What doesn't fit is covered by the "View more on LinkedIn" footer at the end of page 2. When content grows, rebalance the `{ positions: n }` counts or let the oldest roles drop off the end. When content and layout conflict, surface the trade-off rather than silently editing content.
 - Page 1: title, sidebar (Contact info, On the Web, Main tech, Contributions, Up next) and main (highlights, then roles). Page 2: sidebar (Personality, Languages, Education) and main (roles, then the footer).
 - **Footer:** inside `<main>`, centred relative to the main column (not the page). The whole text "View more on LinkedIn" is the link.
@@ -123,6 +160,7 @@ Layout rules:
 - **Link text** is derived from the URLs in `profile.contact` (`/in/igor-bykov/`, `@Uzwername`, `/users/igor-bykov`, `@igor_bykov`). Links keep their full URLs in the PDF.
 
 Design (deliberately separate from the site's design system):
+
 - **Fonts:** headings in Courier New, body in Avenir **Book** at 8pt. A local `@font-face` pins `Avenir-Book`, because plain `Avenir` resolves to Roman on macOS. macOS-only font binding is fine.
 - **Colours:** white on black. Underlines stay full white.
 - **Vertical rhythm:** every gap is a multiple of `--line` (11pt): heading → body 1 line, between sections 2, title → columns 2.
@@ -130,12 +168,14 @@ Design (deliberately separate from the site's design system):
 - **Spirit:** use the Web platform's strengths (grid, `@page`, `list-style` markers, `text-wrap: pretty`) and accept small differences from the original. Pixel-identity is **not** a goal, and measured or hand-tuned hacks are unwelcome. If a refinement needs a hack, it's usually not worth it; say so instead.
 
 Chrome print quirks (learned the hard way):
+
 - Anything painted inside `@page` margins is **clipped**, so side margins are `padding-inline` on `body` and `@page` only has vertical margins. `@page { background }` is needed, or the page margins print white.
 - `text-decoration-thickness` can't go below **1px** (0.75pt). A thinner underline would need a background-gradient hack, which the user declined.
 - Line boxes snap to whole CSS pixels (11pt = 14.67px). A 3× zoom plus ⅓ print-scale trick fixed that but was removed as too hacky; the sub-point jitter is accepted.
 - An `<svg hidden>` sprite still takes up its default 300×150 size; use `display: none` if a sprite is ever needed.
 
 Template conventions (`ghtml`):
+
 - `` html`…${x}…` `` escapes `x`. Embed already-rendered HTML (nested `html` calls, arrays of them, the CSS) with `!${…}`.
 - ghtml turns `false` into the text "false", so conditionals must give `''`. It joins arrays with no separator.
 - Layout mistakes (unknown block name, missing position or company) fail loudly via `fail()`, never render silently.
@@ -149,7 +189,7 @@ Template conventions (`ghtml`):
 
 ## Development
 
-**Never start a dev or preview server (`astro dev`, `astro preview`, `pnpm preview`, any port) without asking the user first.** Before starting one *or* asking to, check whether `http://localhost:4321/` is already running (e.g. `lsof -nP -iTCP:4321 -sTCP:LISTEN`); the user usually has their own server up there, so use it instead. Never stop a server you didn't start yourself, and shut down any you did start once you're done.
+**Never start a dev or preview server (`astro dev`, `astro preview`, `pnpm preview`, any port) without asking the user first.** Before starting one _or_ asking to, check whether `http://localhost:4321/` is already running (e.g. `lsof -nP -iTCP:4321 -sTCP:LISTEN`); the user usually has their own server up there, so use it instead. Never stop a server you didn't start yourself, and shut down any you did start once you're done.
 
 When starting the dev server (with permission), use background mode:
 
