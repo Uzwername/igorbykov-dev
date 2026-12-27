@@ -23,7 +23,11 @@
       { "name": "Spanish", "proficiency": "Advanced" },
       { "name": "Russian", "proficiency": "Native" }
     ],
-    "topSkills": ["Systems Design", "Software Architecture", "Full-Stack Development"],
+    "topSkills": [
+      "Systems Design",
+      "Software Architecture",
+      "Full Stack Development"
+    ],
     "personality": [
       "Autonomous & independent",
       "Comfortable taking decisions",
@@ -56,6 +60,7 @@
       "REST, GraphQL",
       "Next.js, Remix",
       "AWS, GCP, Heroku",
+      "Docker, Terraform",
       "PostgreSQL, MySQL, SQLite",
       "NoSQL DBs, Firebase, DynamoDB, MongoDB",
       "PHP",
@@ -64,13 +69,28 @@
     "openSourceContributions": [
       { "name": "material-ui", "url": "https://github.com/mui/material-ui" },
       { "name": "mdn/content", "url": "https://github.com/mdn/content" },
-      { "name": "DefinitelyTyped", "url": "https://github.com/DefinitelyTyped/DefinitelyTyped" },
-      { "name": "reactstrap", "url": "https://github.com/reactstrap/reactstrap" },
-      { "name": "jest-extended", "url": "https://github.com/jest-community/jest-extended" },
-      { "name": "mkdir-tree", "url": "https://github.com/Uzwername/directory-tree-from-scheme" },
-      { "name": "react-online-hook", "url": "https://github.com/Uzwername/react-online-hook" }
+      {
+        "name": "DefinitelyTyped",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+      },
+      {
+        "name": "reactstrap",
+        "url": "https://github.com/reactstrap/reactstrap"
+      },
+      {
+        "name": "jest-extended",
+        "url": "https://github.com/jest-community/jest-extended"
+      },
+      {
+        "name": "mkdir-tree",
+        "url": "https://github.com/Uzwername/directory-tree-from-scheme"
+      },
+      {
+        "name": "react-online-hook",
+        "url": "https://github.com/Uzwername/react-online-hook"
+      }
     ],
-    "upNext": ["In-depth Docker & Terraform", "Data analytics in Python", "Go"]
+    "upNext": ["Data analytics in Python", "Go"]
   },
   "companies": [
     {
@@ -153,20 +173,28 @@
       "summary": null,
       "responsibilities": [],
       "techStack": [
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
         "React Native",
-        "GraphQL",
-        "REST",
+        "Node.js",
+        "Cloudflare",
+        "TypeScript",
         "PostgreSQL",
-        "Firebase",
-        "AWS",
-        "Docker",
-        "Vite",
+        "React",
+        "Express",
+        "Expo",
         "Jest",
+        "Vite",
+        "JavaScript",
+        "Docker",
+        "AWS SQS",
+        "AWS Lambda",
+        "AWS EventBridge",
+        "Firebase",
         "Sentry",
-        "Shopify"
+        "Shopify",
+        "Google Analytics",
+        "Google Ads",
+        "Meta Ads",
+        "Claude Code"
       ],
       "achievements": [],
       "skillsGained": {
@@ -204,22 +232,43 @@
       ],
       "techStack": [
         "TypeScript",
-        "JavaScript",
-        "Python",
-        "PHP",
-        "Node.js",
-        "AWS",
-        "GCP",
-        "Datadog",
-        "Sentry",
-        "NPM & modern JS tooling",
-        "React",
         "Next.js",
+        "MongoDB",
+        "PHP",
         "NestJS",
+        "React",
+        "Express",
+        "Fastify",
+        "Node.js",
         "Jest",
         "Playwright",
         "Webpack",
-        "WordPress"
+        "JavaScript",
+        "Python",
+        "DynamoDB",
+        "MySQL",
+        "PostgreSQL",
+        "Apache",
+        "GitHub Actions",
+        "Terraform",
+        "Redis",
+        "AWS SQS",
+        "AWS S3",
+        "AWS Lambda",
+        "AWS EventBridge",
+        "AWS ECS",
+        "AWS RDS",
+        "GCP Cloud Storage",
+        "GCP Cloud Functions",
+        "GCP Cloud Run",
+        "Firebase",
+        "Sentry",
+        "Datadog",
+        "Algolia",
+        "WordPress",
+        "Google Analytics",
+        "Google Ads",
+        "Claude Code"
       ],
       "achievements": [
         "Generated $1M+ overall via integrations, automation, stronger data integrity & new features",
@@ -243,6 +292,10 @@
           "Systems integration",
           "AI integration",
           "Process automation",
+          "Microservices",
+          "DDD",
+          "Hexagonal architecture",
+          "Event-driven architecture",
           "Jest",
           "Playwright",
           "Node.js",
@@ -278,16 +331,31 @@
         "DX & development processes automation"
       ],
       "techStack": [
-        "TypeScript",
-        "JavaScript",
         "React",
-        "Node.js",
+        "Capacitor",
+        "NestJS",
         "PostgreSQL",
+        "Remix",
+        "Fastify",
+        "Node.js",
+        "Cucumber",
+        "Vite",
+        "JavaScript",
+        "TypeScript",
+        "PostGIS",
+        "Docker",
+        "Terraform",
         "RabbitMQ",
         "AWS SQS",
+        "AWS S3",
         "AWS EventBridge",
+        "AWS ECS",
+        "AWS RDS",
+        "Algolia",
         "Segment",
-        "Algolia"
+        "Salesforce",
+        "NetSuite",
+        "Claude Code"
       ],
       "achievements": [
         "Saved 200+ hours of development & debugging time by thoroughly clarifying requirements & priorities on all levels, including collaboration with direct stakeholders & executive sponsors",
@@ -301,7 +369,12 @@
         "Documented several important internal flows, saving hours in local setup & testing"
       ],
       "skillsGained": {
-        "soft": ["Direct stakeholder collaboration", "Leadership", "Team management", "Mentoring"],
+        "soft": [
+          "Direct stakeholder collaboration",
+          "Leadership",
+          "Team management",
+          "Mentoring"
+        ],
         "hard": [
           "AI integration",
           "Event sourcing",
@@ -333,25 +406,29 @@
         "Microservices & DDD migration"
       ],
       "techStack": [
-        "TypeScript",
-        "JavaScript",
         "React",
-        "react-router",
-        "react-query",
-        "Node.js",
-        "Fastify",
+        "Capacitor",
         "NestJS",
         "PostgreSQL",
-        "Python",
-        "Gherkin",
-        "Cucumber",
+        "Remix",
+        "Fastify",
+        "Node.js",
         "Jest",
+        "Cucumber",
         "Playwright",
+        "Vite",
+        "JavaScript",
+        "TypeScript",
+        "Python",
         "Docker",
         "Terraform",
+        "AWS SQS",
         "AWS S3",
+        "AWS EventBridge",
         "AWS ECS",
-        "AWS RDS"
+        "AWS RDS",
+        "Datadog",
+        "GitHub Copilot"
       ],
       "achievements": [
         "Led certain aspects and contributed to the implementation, polishing & launch of a new product type that generated $1M+ in revenue within its first 3 months",
@@ -396,7 +473,24 @@
         "CI/CD",
         "Technical documentation & guidelines"
       ],
-      "techStack": ["TypeScript", "JavaScript", "React", "Next.js", "Jest", "Node.js", "Webpack", "NoSQL", "Shopify", "GraphQL"],
+      "techStack": [
+        "TypeScript",
+        "Node.js",
+        "Shopify",
+        "Next.js",
+        "React",
+        "Jest",
+        "Webpack",
+        "JavaScript",
+        "MongoDB",
+        "Docker",
+        "AWS SQS",
+        "AWS Lambda",
+        "Firebase",
+        "Sentry",
+        "Google Analytics",
+        "Google Ads"
+      ],
       "achievements": [
         "Consolidated legacy codebases into a single Next.js app, cutting client-side bugs & testing costs while improving site performance",
         "Reduced advertising costs by 10% as a direct result of the performance improvements",
@@ -440,23 +534,20 @@
         "DX & development processes automation"
       ],
       "techStack": [
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Python",
         "React",
         "Redux",
-        "redux-thunk",
-        "Immutable",
-        "Styled components (CSS-in-JS)",
-        "Inversify",
-        "Vite",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
         "Jest",
         "Karma",
         "Puppeteer",
+        "Vite",
+        "Webpack",
+        "JavaScript",
+        "Python",
         "GitLab",
-        "PostgreSQL",
-        "GraphQL"
+        "Heroku"
       ],
       "achievements": [
         "Delivered a drama-free public release of Devo Exchange from the ground up",
@@ -474,7 +565,13 @@
           "Ideation & collaboration",
           "Cross-team definition & development of complex features"
         ],
-        "hard": ["System design", "System architecture", "Headless CMS integration", "DX & build time tooling", "OOP principles"]
+        "hard": [
+          "System design",
+          "System architecture",
+          "Headless CMS integration",
+          "DX & build time tooling",
+          "OOP principles"
+        ]
       }
     },
     {
@@ -486,7 +583,7 @@
       "contractType": "employee",
       "startDate": "2020-07",
       "endDate": "2021-06",
-      "summary": "Led development of the traffic data visualisation & analysis tooling used by Opticks Security's customers, helping them make faster, more data-driven decisions. Contributed to key architectural decisions & maintained internal tooling alongside the core product, while also gathering direct feedback from strategic customers to help shape the roadmap.",
+      "summary": "Led frontend development of the traffic data visualisation & analysis tooling used by Opticks Security's customers, helping them make faster, more data-driven decisions. Contributed to key architectural decisions & maintained internal tooling alongside the core product, while also gathering direct feedback from strategic customers to help shape the roadmap.",
       "responsibilities": [
         "Frontend development, improvement & maintenance",
         "Frontend deployment",
@@ -498,19 +595,17 @@
       "techStack": [
         "React",
         "Redux",
-        "redux-thunk",
-        "Flow",
         "JavaScript",
-        "Recharts",
-        "react-query",
-        "react-table",
-        "Styled components (CSS-in-JS)",
-        "Webpack",
-        "Cypress",
-        "Jest",
-        "Jenkins",
+        "Flow",
+        "Node.js",
         "react-admin",
-        "Node.js"
+        "Express",
+        "Jest",
+        "Cypress",
+        "Webpack",
+        "Jenkins",
+        "Docker",
+        "Sentry"
       ],
       "achievements": [
         "Look & feel of the entire Web application was dramatically improved",
@@ -559,7 +654,21 @@
         "Driving development, implementation & testing of the new framework and new frontend workflows",
         "Gradual movement of the existing project onto the new framework"
       ],
-      "techStack": ["TypeScript", "JavaScript", "React", "Nuxt", "Vue", "jQuery", "PHP", "YouTube API"],
+      "techStack": [
+        "Vue",
+        "Nuxt",
+        "TypeScript",
+        "JavaScript",
+        "PHP",
+        "jQuery",
+        "React",
+        "Jest",
+        "Webpack",
+        "MySQL",
+        "Nginx",
+        "Heroku",
+        "YouTube API"
+      ],
       "achievements": [
         "A strong base for migration of the project's frontend part was built from scratch & covered with unit tests, hitting a zero regression rate and improving test coverage by 10%",
         "Some required low-level tools were set up & implemented into the new frontend base (routing, translation system, image processing tools, etc.)",
@@ -591,8 +700,23 @@
       "startDate": "2019-05",
       "endDate": "2019-11",
       "summary": "Led development of internal tooling, systems integration & analytics for the company's operations, introducing modular, reusable architecture that boosted iteration speed on certain projects up to 70%. Built an internal automation tool for the sales team & an API that strengthened affiliate collaborations, contributing to key architectural decisions throughout.",
-      "responsibilities": ["Define, plan, manage, implement, test & continuously improve Suitaprest's Web projects"],
-      "techStack": ["JavaScript", "React", "PHP", "MySQL", "Node.js"],
+      "responsibilities": [
+        "Define, plan, manage, implement, test & continuously improve Suitaprest's Web projects"
+      ],
+      "techStack": [
+        "PHP",
+        "MySQL",
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Jest",
+        "WebdriverIO",
+        "JavaScript",
+        "PostgreSQL",
+        "Apache",
+        "WordPress",
+        "Zoho"
+      ],
       "achievements": [
         "Developed & tested new React-based forms that provide enhanced UX",
         "Modularised and reorganised the architecture of several projects, increasing test coverage by 60% and reducing regression bugs practically to 0",
@@ -604,7 +728,15 @@
       ],
       "skillsGained": {
         "soft": ["Leadership", "Tech teams management"],
-        "hard": ["System architecture", "System automation", "Systems integration", "React", "JavaScript", "PHP", "SQL (mostly MySQL)"]
+        "hard": [
+          "System architecture",
+          "System automation",
+          "Systems integration",
+          "React",
+          "JavaScript",
+          "PHP",
+          "SQL (mostly MySQL)"
+        ]
       }
     },
     {
@@ -623,7 +755,20 @@
         "Technical teams coordination",
         "Maintenance of the existing codebase & integrations"
       ],
-      "techStack": ["JavaScript", "TypeScript", "PHP", "React", "HTML", "CSS", "Sass", "Sketch", "WordPress"],
+      "techStack": [
+        "JavaScript",
+        "WordPress",
+        "PHP",
+        "React",
+        "MySQL",
+        "Jest",
+        "WebdriverIO",
+        "HTML",
+        "CSS",
+        "TypeScript",
+        "Apache",
+        "Zoho"
+      ],
       "achievements": [
         "A new website with greatly improved UX & extended functionality was built",
         "Site infrastructure was significantly improved",
@@ -634,7 +779,12 @@
       ],
       "skillsGained": {
         "soft": ["Remote teams coordination", "Teamwork"],
-        "hard": ["Work with legacy code", "JavaScript", "Web infrastructure basics", "Zoho systems & tooling"]
+        "hard": [
+          "Work with legacy code",
+          "JavaScript",
+          "Web infrastructure basics",
+          "Zoho systems & tooling"
+        ]
       }
     },
     {
@@ -647,8 +797,25 @@
       "startDate": "2017-11",
       "endDate": "2018-03",
       "summary": null,
-      "responsibilities": ["Frontend Web development", "UX", "SEO", "Improvement of existing projects", "Maintenance"],
-      "techStack": ["HTML", "CSS", "JavaScript", "jQuery", "PHP", "Google Search Console", "Google Analytics", "Sketch", "Adobe Illustrator"],
+      "responsibilities": [
+        "Frontend Web development",
+        "UX",
+        "SEO",
+        "Improvement of existing projects",
+        "Maintenance"
+      ],
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "jQuery",
+        "WordPress",
+        "PHP",
+        "MySQL",
+        "Apache",
+        "Google Analytics",
+        "Google Search Console"
+      ],
       "achievements": [
         "Delivered individual features & entire projects to strategic customers including 4YFN, TrendyBCN, D-Lab, ngi.eu & many others",
         "New Molismedia website was developed & launched",
@@ -658,7 +825,11 @@
         "Participated in code refactoring and rendering performance optimisations to speed up certain operations up to 3x while reducing code complexity up to 5x"
       ],
       "skillsGained": {
-        "soft": ["Teamwork", "Cross-cultural communication", "Cross-department collaboration"],
+        "soft": [
+          "Teamwork",
+          "Cross-cultural communication",
+          "Cross-department collaboration"
+        ],
         "hard": ["JavaScript", "jQuery", "PHP", "MySQL", "WordPress"]
       }
     },
@@ -681,7 +852,16 @@
         "SEO tweaks & improvements",
         "Digital marketing cost optimisation"
       ],
-      "techStack": ["HTML", "CSS", "Google Adwords", "Google Search Console", "Google Analytics", "Adobe Photoshop", "Adobe Illustrator"],
+      "techStack": [
+        "Google Analytics",
+        "Google Ads",
+        "Google Search Console",
+        "HTML",
+        "CSS",
+        "WordPress",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ],
       "achievements": [
         "A brand-new site was created",
         "Established full-funnel tracking to measure campaign performance & user conversion",
@@ -689,7 +869,13 @@
         "Scaled online lead capture by ~60% through optimised digital campaigns"
       ],
       "skillsGained": {
-        "soft": ["Self-management", "Work in an autonomous environment", "IT management", "Project management", "Teamwork"],
+        "soft": [
+          "Self-management",
+          "Work in an autonomous environment",
+          "IT management",
+          "Project management",
+          "Teamwork"
+        ],
         "hard": ["HTML", "CSS", "SEO", "Digital marketing basics"]
       }
     },
@@ -706,7 +892,13 @@
       "responsibilities": [
         "Creation & improvement of logotypes, business cards, (printed & digital) promotional materials, packaging, brand-books, style guides etc."
       ],
-      "techStack": ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Sketch", "CSS"],
+      "techStack": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Adobe InDesign",
+        "Sketch",
+        "CSS"
+      ],
       "achievements": [
         "Designed several websites and first learned about a11y, responsive design & a few other Web-specific concepts",
         "Designed logotypes & packaging used for a significant amount of time by several companies"
@@ -719,7 +911,12 @@
           "Direct stakeholder collaboration",
           "Remote & in-person collaboration"
         ],
-        "hard": ["Web design (wireframes, prototypes)", "Some aspects of CSS", "Assets optimisation (for web & other contexts)", "Graphic design patterns"]
+        "hard": [
+          "Web design (wireframes, prototypes)",
+          "Some aspects of CSS",
+          "Assets optimisation (for web & other contexts)",
+          "Graphic design patterns"
+        ]
       }
     }
   ],
