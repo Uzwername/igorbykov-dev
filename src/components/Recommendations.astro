@@ -1,0 +1,145 @@
+---
+import { Icon } from 'astro-icon/components';
+import { TEXT_LINK_CLASS_NAME } from '@/constants/styles';
+import { RECOMMENDATION_TOGGLE_ATTRIBUTE } from '@/constants/html';
+import { RECOMMENDATION_RELATIONSHIP_LABELS } from '@/constants/recommendations';
+import { pickInitials } from '@/utils/text';
+import ExternalLink from '@/components/ExternalLink.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import recommendationsData from '@/data/recommendations/structured/recommendations.json';
+import type {
+  RecommendationId,
+  RecommendationsData,
+} from '@/types/recommendations';
+
+interface Props {
+  /** Hand-picked per page, shown in this order. */
+  ids: RecommendationId[];
+}
+
+const { ids } = Astro.props;
+const { recommendations } = recommendationsData as RecommendationsData;
+
+// Collapsed, the text is clamped to exactly 6 lines (`min-h-[6lh]` pads
+// shorter ones) with no paragraph gaps, so every collapsed card is the same
+// height on its own: nothing stretches, so nothing moves when one opens.
+// Expanding only lifts the clamp & brings the gaps back: it's the same text,
+// so it continues from the exact word & collapses back to the exact state.
+const COLLAPSED_CLASS_NAME = 'line-clamp-6 min-h-[6lh]';
+const EXPANDED_CLASS_NAME =
+  'group-has-[[aria-expanded=true]]/card:line-clamp-none group-has-[[aria-expanded=true]]/card:space-y-2';
+---
+
+<section aria-labelledby="recommendations-heading">
+  <SectionHeading id="recommendations-heading">Recommendations</SectionHeading>
+  <ul class="mt-4 grid items-start gap-4 lg:grid-cols-3">
+    {ids.map((id) => {
+      const { name, headline, url, relationship, language, lines } =
+        recommendations[id];
+      const textId = `recommendation-${id}-text`;
+
+      return (
+        <li>
+          <figure class="group/card border-border bg-canvas flex flex-col gap-3 rounded-md border p-4 text-sm">
+            <figcaption>
+              <!-- The whole header links to the recommender's LinkedIn. -->
+              <ExternalLink href={url} class="group flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  class="border-border bg-canvas-subtle text-fg-muted flex size-10 shrink-0 items-center justify-center rounded-full border font-mono text-sm"
+                >
+                  {pickInitials(name)}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2">
+                    <span class="group-hover:text-accent font-semibold transition-colors">
+                      {name}
+                    </span>
+                    <span class="border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs">
+                      {RECOMMENDATION_RELATIONSHIP_LABELS[relationship]}
+                    </span>
+                  </span>
+                  <span class="text-fg-muted line-clamp-1" title={headline}>
+                    {headline}
+                  </span>
+                </span>
+              </ExternalLink>
+            </figcaption>
+            <blockquote lang={language} class="leading-relaxed">
+              <Icon
+                is:inline
+                name="mdi:format-quote-open"
+                aria-hidden="true"
+                class="text-accent -ml-1 size-6"
+              />
+              <div
+                id={textId}
+                class={`${COLLAPSED_CLASS_NAME} ${EXPANDED_CLASS_NAME}`}
+              >
+                {lines.map((line) => (
+                  <p>{line}</p>
+                ))}
+              </div>
+            </blockquote>
+            <button
+              type="button"
+              class={`${TEXT_LINK_CLASS_NAME} cursor-pointer self-start`}
+              aria-controls={textId}
+              aria-expanded="false"
+              {...{ [RECOMMENDATION_TOGGLE_ATTRIBUTE]: '' }}
+            >
+              Show more
+            </button>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="mt-4 leading-relaxed">
+    Prefer to hear it straight from the source?{' '}
+    <a href="/contact/" class={TEXT_LINK_CLASS_NAME}>
+      Ask me
+    </a>{' '}
+    and I’ll connect you with someone I’ve worked with.
+  </p>
+</section>
+
+<script>
+  import { RECOMMENDATION_TOGGLE_ATTRIBUTE } from '@/constants/html';
+  import { getById } from '@/utils/html';
+
+  (() => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      `[${RECOMMENDATION_TOGGLE_ATTRIBUTE}]`,
+    );
+
+    if (buttons.length === 0) {
+      return;
+    }
+
+    buttons.forEach((button) => {
+      // The clamp itself is CSS, keyed off `aria-expanded`.
+      const text = getById(button.getAttribute('aria-controls') ?? '');
+
+      // Text that fits in the clamp has nothing more to show: no button, and
+      // expanded, so its paragraph gaps show.
+      if (text.scrollHeight <= text.clientHeight) {
+        button.setAttribute('aria-expanded', 'true');
+        button.hidden = true;
+
+        return;
+      }
+
+      button.addEventListener(
+        'click',
+        () => {
+          const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+          button.setAttribute('aria-expanded', String(!isExpanded));
+          button.textContent = isExpanded ? 'Show more' : 'Show less';
+        },
+        { passive: true },
+      );
+    });
+  })();
+</script>

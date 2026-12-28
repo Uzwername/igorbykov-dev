@@ -8,3 +8,6 @@ export const MOBILE_NAV_PANEL_ID = 'mobile-nav-panel';
 export const MOBILE_NAV_CLOSE_ID = 'mobile-nav-close';
 
 export const PROJECT_FILTERS_ID = 'project-filters';
+
+/** On each recommendation's "Show more" button; one per card, so not an id. */
+export const RECOMMENDATION_TOGGLE_ATTRIBUTE = 'data-recommendation-toggle';

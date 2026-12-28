@@ -7,6 +7,7 @@ import About from '@/components/About.astro';
 import TechStack from '@/components/TechStack.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import CareerSplit from '@/components/CareerSplit.astro';
+import Recommendations from '@/components/Recommendations.astro';
 import FeaturedProjects from '@/components/FeaturedProjects.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
@@ -56,5 +57,6 @@ const person: WithContext<Person> = {
         'modelAcademyLaunch',
       ]}
     />
+    <Recommendations ids={['robertLascu', 'franciscoHuerta', 'sedatBasar']} />
   </div>
 </Layout>
