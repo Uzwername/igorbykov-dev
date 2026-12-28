@@ -16,6 +16,9 @@ export interface Project {
   url: string | null;
   /** File name in `src/assets/projects/`. */
   image: string;
+  startYear: number;
+  /** Null means ongoing. Same as `startYear` for a project within one year. */
+  endYear: number | null;
   type: ProjectType;
   codeLicenseType: CodeLicenseType;
   contributionType: ContributionType;

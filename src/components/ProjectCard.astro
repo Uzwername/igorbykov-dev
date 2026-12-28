@@ -1,6 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import {
+  CODE_LICENSE_TYPE_LABELS,
+  CONTRIBUTION_TYPE_LABELS,
+} from '@/constants/projects';
+import { formatYearRange } from '@/utils/text';
 import { getProjectImage } from '@/utils/projects';
 import ExternalLink from '@/components/ExternalLink.astro';
 import type { Project } from '@/types/projects';
@@ -10,8 +15,25 @@ interface Props {
 }
 
 const {
-  project: { title, description, url, image, techStack },
+  project: {
+    title,
+    description,
+    url,
+    image,
+    startYear,
+    endYear,
+    codeLicenseType,
+    contributionType,
+    techStack,
+  },
 } = Astro.props;
+
+// Closed source is the default, so only open source is worth a mention.
+const meta = [
+  formatYearRange(startYear, endYear),
+  CONTRIBUTION_TYPE_LABELS[contributionType],
+  codeLicenseType === 'open' ? CODE_LICENSE_TYPE_LABELS.open : null,
+].filter(Boolean);
 
 // The data lists the most telling tech first.
 const SHOWN_TECH_COUNT = 3;
@@ -58,7 +80,10 @@ const Box = url ? ExternalLink : 'div';
       )}
     </h3>
     <p class="text-fg-muted">{description}</p>
-    <ul class="mt-auto flex flex-wrap gap-1 pt-2" aria-label="Tech">
+    <p class="text-fg-muted mt-auto pt-2 font-mono text-xs">
+      {meta.join(' · ')}
+    </p>
+    <ul class="flex flex-wrap gap-1 pt-1" aria-label="Tech">
       {shownTech.map((tech) => (
         <li class={TAG_CLASS_NAME}>{tech}</li>
       ))}

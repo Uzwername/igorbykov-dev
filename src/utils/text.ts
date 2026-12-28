@@ -10,3 +10,22 @@ export const pickInitials = (name: string): string => {
 
   return initials.toLocaleUpperCase();
 };
+
+/**
+ * A year range, en-dashed: "2021–2024", "2023" for a single year,
+ * "Since 2025" when ongoing (`endYear` null).
+ */
+export const formatYearRange = (
+  startYear: number,
+  endYear: number | null,
+): string => {
+  if (endYear === startYear) {
+    return String(startYear);
+  }
+
+  if (!endYear) {
+    return `Since ${startYear}`;
+  }
+
+  return `${startYear}–${endYear}`;
+};
