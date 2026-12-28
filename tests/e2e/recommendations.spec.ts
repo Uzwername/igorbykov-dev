@@ -9,8 +9,14 @@ test.describe('recommendations show more / less', () => {
     page,
   }) => {
     await page.goto('/');
-    const button = page.getByRole('button', { name: 'Show more' }).first();
-    const text = page.locator(`#${await button.getAttribute('aria-controls')}`);
+    // Pinned by what it controls: a "Show more" name locator would move on to
+    // the next card's button once this one reads "Show less".
+    const textId = await page
+      .getByRole('button', { name: 'Show more' })
+      .first()
+      .getAttribute('aria-controls');
+    const button = page.locator(`button[aria-controls="${textId}"]`);
+    const text = page.locator(`#${textId}`);
     const collapsedHeight = await readHeight(text);
 
     await button.click();
