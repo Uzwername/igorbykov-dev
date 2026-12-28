@@ -1,0 +1,63 @@
+{
+  "recommendations": {
+    "albertTrullolsBaena": {
+      "name": "Albert Trullols Baena",
+      "headline": "Chief Executive Officer",
+      "url": "https://www.linkedin.com/in/albert-trullols-baena-aa444783/",
+      "relationship": "client",
+      "date": "2026-10-27",
+      "language": "es",
+      "lines": [
+        "Nos encanta tener el soporte de Igor, es completamente autónomo y muy proactivo. Acostumbra a dar siempre con la solución correcta. No hay reto suficiente mente dificil para el!"
+      ]
+    },
+    "vladislavMolchanov": {
+      "name": "Vladislav Molchanov",
+      "headline": "CEO and Co Founder VG Group",
+      "url": "https://www.linkedin.com/in/vladislavmolchanov/",
+      "relationship": "client",
+      "date": "2026-09-15",
+      "language": "en",
+      "lines": [
+        "Really enjoy working with Igor. He is proactive, reliable, and always takes full ownership of what he does. I especially value the way he combines strong technical expertise with a clear understanding of the business and focuses on solutions that truly make a difference."
+      ]
+    },
+    "robertLascu": {
+      "name": "Robert Lascu",
+      "headline": "Senior Backend Engineer • .NET / C# • AI Integrations • GenAI • Distributed Systems • 10+ yrs",
+      "url": "https://www.linkedin.com/in/robert-lascu-30705512a/",
+      "relationship": "peer",
+      "date": "2026-09-07",
+      "language": "en",
+      "lines": [
+        "I had the pleasure of working with Igor for well over two years, both as a peer and, for a period of time, as his Tech Team Lead. He is a very strong engineer with a proactive mindset and a genuine desire not just to deliver, but to make sure the team is solving the right problem in the right way. One of the things I always appreciated about Igor was his instinct to understand the bigger picture before jumping into implementation. He takes the time to understand the context, implications and potential challenges of a solution early, which consistently led to better technical decisions and smoother delivery.",
+        "Over those two years, I also had the chance to see Igor grow from a strong Senior Software Engineer into a confident and balanced Tech Team Lead, eventually taking ownership of his own team and doing a great job in that role. He combines strong technical judgment with a collaborative attitude, works very well under pressure and is someone his teammates can rely on when things get difficult. That combination makes him not only a strong engineer, but also a leader people trust and enjoy working with.",
+        "I’m confident Igor would be a great addition to any engineering team and I’d genuinely be happy to work with him again in the future."
+      ]
+    },
+    "franciscoHuerta": {
+      "name": "Francisco Huerta",
+      "headline": "Product & Strategy | AI products, data platforms and payments | ex-CPO Getnet (Santander) | ex-Devo | ex-Ericsson",
+      "url": "https://www.linkedin.com/in/f-huerta/",
+      "relationship": "manager",
+      "date": "2026-09-06",
+      "language": "en",
+      "lines": [
+        "Igor represents the perfect combination of talent, skills, attitude and proactiveness. His contribution to the team both taking the lead in the design of key architectural elements of the solution we were building, as well as implementing them almost as 'solo' endeavours, helped us creating solid solutions after leaving behind undertainty and lack of a clear moving path. I'd recommend Igor to any team seeking reinforcing his internal design and development capabilities."
+      ]
+    },
+    "sedatBasar": {
+      "name": "Sedat Başar",
+      "headline": "Senior Software Engineer | AI-Driven Development",
+      "url": "https://www.linkedin.com/in/sedat-basar/",
+      "relationship": "peer",
+      "date": "2026-09-05",
+      "language": "en",
+      "lines": [
+        "I had the pleasure of working with Igor for about a year on the same project, where he worked as a Full-Stack Developer.",
+        "Igor was always professional, reliable, and a genuinely kind person to work with. He communicated clearly, approached challenges thoughtfully, and was always respectful and collaborative with the team. His positive attitude and professionalism made working together both easy and enjoyable.",
+        "I really enjoyed working with Igor and would be happy to work with him again in the future. I highly recommend him to any team looking for a skilled developer and a great teammate."
+      ]
+    }
+  }
+}
