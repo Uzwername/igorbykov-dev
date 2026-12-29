@@ -19,5 +19,17 @@ export const PROJECT_GRID_CLASS_NAME =
 export const CHIP_CLASS_NAME =
   'border-border bg-canvas-subtle rounded-md border px-2.5 py-1 font-mono text-sm';
 
+/** A box in a /cv/ list: a job, a degree. */
+export const CV_ENTRY_CLASS_NAME =
+  'border-border bg-canvas rounded-md border px-4 py-3 text-sm shadow-sm';
+
+/** Above each group of chips in a filter panel. */
+export const FILTER_LEGEND_CLASS_NAME =
+  'text-fg-muted mb-1.5 font-mono text-xs';
+
+/** Small bordered tags on cards & entries: a tech name, "+ 3 more". */
+export const TAG_CLASS_NAME =
+  'border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs';
+
 /** Centred column shared by the header, footer & page content, so they stay aligned. */
 export const PAGE_CONTAINER_CLASS_NAME = 'mx-auto max-w-5xl';

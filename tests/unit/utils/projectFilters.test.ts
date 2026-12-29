@@ -1,4 +1,4 @@
-import { pickVisibleTech, matchesProjectFilters } from '@/utils/projectFilters';
+import { matchesProjectFilters } from '@/utils/projectFilters';
 import type { FilterableProject, ProjectFilters } from '@/utils/projectFilters';
 
 const PROJECT: FilterableProject = {
@@ -93,41 +93,5 @@ describe('matchesProjectFilters', () => {
     expect(
       matchesProjectFilters(PROJECT, { ...NO_FILTERS, techStack: ['PHP'] }),
     ).toBe(false);
-  });
-});
-
-describe('pickVisibleTech', () => {
-  const TECH_BY_USAGE = ['React', 'TypeScript', 'PHP', 'jQuery', 'AWS'];
-
-  it('offers the most-used A–Z when nothing is selected', () => {
-    expect(pickVisibleTech(TECH_BY_USAGE, [], '', 3)).toEqual([
-      'PHP',
-      'React',
-      'TypeScript',
-    ]);
-  });
-
-  it('puts the selected first A–Z, on top of the limit', () => {
-    expect(pickVisibleTech(TECH_BY_USAGE, ['React', 'AWS'], '', 3)).toEqual([
-      'AWS',
-      'React',
-      'jQuery',
-      'PHP',
-      'TypeScript',
-    ]);
-  });
-
-  it('offers every case-insensitive match while searching, past the limit', () => {
-    expect(pickVisibleTech(TECH_BY_USAGE, [], ' p ', 1)).toEqual([
-      'PHP',
-      'TypeScript',
-    ]);
-  });
-
-  it('keeps the selected even when they do not match the search', () => {
-    expect(pickVisibleTech(TECH_BY_USAGE, ['AWS'], 'react', 3)).toEqual([
-      'AWS',
-      'React',
-    ]);
   });
 });

@@ -1,3 +1,5 @@
+import { matchesAny } from '@/utils/filters';
+
 export interface FilterableProject {
   type: string;
   codeLicenseType: string;
@@ -17,9 +19,6 @@ export interface ProjectFilters {
   techStack: string[];
 }
 
-const matchesAny = (values: string[], selected: string[]) =>
-  !selected.length || selected.some((value) => values.includes(value));
-
 export const matchesProjectFilters = (
   project: FilterableProject,
   {
@@ -29,33 +28,13 @@ export const matchesProjectFilters = (
     components,
     techStack,
   }: ProjectFilters,
-) =>
-  (type === null || project.type === type) &&
-  (codeLicenseType === null || project.codeLicenseType === codeLicenseType) &&
-  (contributionType === null ||
-    project.contributionType === contributionType) &&
-  matchesAny(project.components, components) &&
-  matchesAny(project.techStack, techStack);
-
-const compareNames = (a: string, b: string) =>
-  a.localeCompare(b, 'en', { sensitivity: 'base' });
-
-/**
- * The tech chips to offer, given every tech most-used first: the selected
- * ones (always, so they can be unselected), then the `limit` most-used
- * others, or every other match while searching. Each group A–Z.
- */
-export const pickVisibleTech = (
-  techByUsage: string[],
-  selected: string[],
-  query: string,
-  limit: number,
 ) => {
-  const search = query.trim().toLowerCase();
-  const others = techByUsage.filter((tech) => !selected.includes(tech));
-  const offered = search
-    ? others.filter((tech) => tech.toLowerCase().includes(search))
-    : others.slice(0, limit);
-
-  return [...[...selected].sort(compareNames), ...offered.sort(compareNames)];
+  return (
+    (type === null || project.type === type) &&
+    (codeLicenseType === null || project.codeLicenseType === codeLicenseType) &&
+    (contributionType === null ||
+      project.contributionType === contributionType) &&
+    matchesAny(project.components, components) &&
+    matchesAny(project.techStack, techStack)
+  );
 };

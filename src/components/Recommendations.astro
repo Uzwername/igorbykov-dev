@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { RECOMMENDATION_TOGGLE_ATTRIBUTE } from '@/constants/html';
+import { TAG_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { RECOMMENDATION_RELATIONSHIP_LABELS } from '@/constants/recommendations';
 import { pickInitials } from '@/utils/text';
 import ExternalLink from '@/components/ExternalLink.astro';
@@ -55,7 +55,7 @@ const EXPANDED_CLASS_NAME =
                     <span class="group-hover:text-accent font-semibold transition-colors">
                       {name}
                     </span>
-                    <span class="border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs">
+                    <span class={TAG_CLASS_NAME}>
                       {RECOMMENDATION_RELATIONSHIP_LABELS[relationship]}
                     </span>
                   </span>

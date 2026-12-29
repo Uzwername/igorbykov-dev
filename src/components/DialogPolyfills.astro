@@ -1,0 +1,53 @@
+<script>
+  // `<dialog>`s here open & close without JS of their own: Invoker Commands
+  // (`command` & `commandfor` on buttons) and light dismiss
+  // (`closedby="any"`, not in Safari yet). Both filled in where missing.
+  (() => {
+    if (!('command' in HTMLButtonElement.prototype)) {
+      document.addEventListener(
+        'click',
+        ({ target }) => {
+          if (!(target instanceof Element)) {
+            return;
+          }
+
+          const button = target.closest('button[commandfor]');
+          const dialog = document.getElementById(
+            button?.getAttribute('commandfor') ?? '',
+          );
+
+          if (!button || !(dialog instanceof HTMLDialogElement)) {
+            return;
+          }
+
+          const command = button.getAttribute('command');
+
+          if (command === 'show-modal' && !dialog.open) {
+            dialog.showModal();
+          } else if (command === 'close') {
+            dialog.close();
+          }
+        },
+        { passive: true },
+      );
+    }
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      document.addEventListener(
+        'click',
+        ({ target }) => {
+          // A dialog is only the target on its backdrop, as long as its
+          // content fills it: no padding on the `<dialog>` itself.
+          if (
+            target instanceof HTMLDialogElement &&
+            target.open &&
+            target.getAttribute('closedby') === 'any'
+          ) {
+            target.close();
+          }
+        },
+        { passive: true },
+      );
+    }
+  })();
+</script>

@@ -9,6 +9,7 @@ import {
 } from '@/constants/site';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import DialogPolyfills from '@/components/DialogPolyfills.astro';
 import '@/styles/global.css';
 
 interface OgImage {
@@ -159,6 +160,7 @@ const imageUrl = new URL(image.path, Astro.site).href;
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
+    <DialogPolyfills />
     <Header />
     <main class="flex-1">
       <slot />

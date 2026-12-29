@@ -7,6 +7,7 @@ import {
 } from '@/constants/projects';
 import { formatYearRange } from '@/utils/text';
 import { getProjectImage } from '@/utils/projects';
+import TechTags from '@/components/TechTags.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import type { Project } from '@/types/projects';
 
@@ -34,14 +35,6 @@ const meta = [
   CONTRIBUTION_TYPE_LABELS[contributionType],
   codeLicenseType === 'open' ? CODE_LICENSE_TYPE_LABELS.open : null,
 ].filter(Boolean);
-
-// The data lists the most telling tech first.
-const SHOWN_TECH_COUNT = 3;
-const shownTech = techStack.slice(0, SHOWN_TECH_COUNT);
-const hiddenTech = techStack.slice(SHOWN_TECH_COUNT);
-
-const TAG_CLASS_NAME =
-  'border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs';
 
 const BOX_CLASS_NAME =
   'border-border bg-canvas flex h-full flex-col overflow-hidden rounded-md border shadow-sm';
@@ -83,15 +76,6 @@ const Box = url ? ExternalLink : 'div';
     <p class="text-fg-muted mt-auto pt-2 font-mono text-xs">
       {meta.join(' · ')}
     </p>
-    <ul class="flex flex-wrap gap-1 pt-1" aria-label="Tech">
-      {shownTech.map((tech) => (
-        <li class={TAG_CLASS_NAME}>{tech}</li>
-      ))}
-      {hiddenTech.length > 0 && (
-        <li class={TAG_CLASS_NAME} title={hiddenTech.join(', ')}>
-          + {hiddenTech.length} more
-        </li>
-      )}
-    </ul>
+    <TechTags techStack={techStack} shownCount={3} class="pt-1" />
   </div>
 </Box>

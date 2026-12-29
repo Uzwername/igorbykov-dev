@@ -1,0 +1,29 @@
+---
+import { TAG_CLASS_NAME } from '@/constants/styles';
+
+interface Props {
+  /** The data lists the most telling tech first. */
+  techStack: string[];
+  /** How many to show before "+ X more". */
+  shownCount: number;
+  class?: string;
+}
+
+const { techStack, shownCount, class: className } = Astro.props;
+
+const shownTech = techStack.slice(0, shownCount);
+const hiddenTech = techStack.slice(shownCount);
+---
+
+<ul class:list={['flex flex-wrap gap-1', className]} aria-label="Tech">
+  {shownTech.map((tech) => (
+    <li class={TAG_CLASS_NAME}>{tech}</li>
+  ))}
+  {Boolean(hiddenTech.length) && (
+    <li class={TAG_CLASS_NAME} title={hiddenTech.join(', ')}>
+      + {hiddenTech.length} more
+      <!-- The tooltip never reaches screen readers, keyboards or touch. -->
+      <span class="sr-only">: {hiddenTech.join(', ')}</span>
+    </li>
+  )}
+</ul>
