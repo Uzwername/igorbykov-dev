@@ -1,4 +1,4 @@
-import { formatYearRange, pickInitials } from '@/utils/text';
+import { formatMonthRange, formatYearRange, pickInitials } from '@/utils/text';
 
 describe('pickInitials', () => {
   it('takes the first letters of the first & last words', () => {
@@ -34,5 +34,15 @@ describe('formatYearRange', () => {
 
   it('starts an ongoing range with "Since"', () => {
     expect(formatYearRange(2025, null)).toBe('Since 2025');
+  });
+});
+
+describe('formatMonthRange', () => {
+  it('joins month/year dates with a spaced en dash', () => {
+    expect(formatMonthRange('2023-09', '2025-01')).toBe('09/2023 – 01/2025');
+  });
+
+  it('ends an ongoing range with "present"', () => {
+    expect(formatMonthRange('2026-09', null)).toBe('09/2026 – present');
   });
 });

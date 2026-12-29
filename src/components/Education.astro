@@ -1,0 +1,39 @@
+---
+import { TAG_CLASS_NAME, CV_ENTRY_CLASS_NAME } from '@/constants/styles';
+import { formatYearRange } from '@/utils/text';
+import SectionHeading from '@/components/SectionHeading.astro';
+import cv from '@/data/cv/structured/cv.json';
+import type { CvData } from '@/types/cv';
+
+const { education } = cv as CvData;
+
+// "2017-09" -> 2017
+const pickYear = (yearMonth: string) => Number(yearMonth.slice(0, 4));
+---
+
+<section aria-labelledby="education-heading">
+  <SectionHeading id="education-heading">Education</SectionHeading>
+  <ol class="mt-4 space-y-4">
+    {education.map(({ degree, institution, startDate, endDate, honors }) => (
+      <li class={CV_ENTRY_CLASS_NAME}>
+        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 class="text-base font-semibold">{degree}</h3>
+          <p class="text-fg-muted font-mono">
+            {formatYearRange(
+              pickYear(startDate),
+              endDate ? pickYear(endDate) : null,
+            )}
+          </p>
+        </div>
+        <p class="text-fg-muted mt-0.5">{institution}</p>
+        {Boolean(honors.length) && (
+          <ul class="mt-5 flex flex-wrap gap-1" aria-label="Honours">
+            {honors.map((honor) => (
+              <li class={TAG_CLASS_NAME}>{honor}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>

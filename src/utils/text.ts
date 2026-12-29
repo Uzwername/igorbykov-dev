@@ -29,3 +29,21 @@ export const formatYearRange = (
 
   return `${startYear}–${endYear}`;
 };
+
+// "2023-09" -> "09/2023"
+const formatYearMonth = (yearMonth: string) => {
+  return yearMonth.split('-').reverse().join('/');
+};
+
+/**
+ * A month range as on the CV, en-dashed: "09/2023 – 01/2025",
+ * "09/2023 – present" when ongoing (`endDate` null).
+ */
+export const formatMonthRange = (
+  startDate: string,
+  endDate: string | null,
+): string => {
+  const end = endDate ? formatYearMonth(endDate) : 'present';
+
+  return `${formatYearMonth(startDate)} – ${end}`;
+};

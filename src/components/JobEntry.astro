@@ -1,0 +1,62 @@
+---
+import { CV_ENTRY_CLASS_NAME } from '@/constants/styles';
+import { CONTRACT_TYPE_LABELS, EMPLOYMENT_TYPE_LABELS } from '@/constants/cv';
+import { formatMonthRange } from '@/utils/text';
+import TechTags from '@/components/TechTags.astro';
+import ExternalLink from '@/components/ExternalLink.astro';
+import type { CvCompany, CvPosition } from '@/types/cv';
+
+interface Props {
+  position: CvPosition;
+  company: CvCompany;
+}
+
+const {
+  position: {
+    title,
+    startDate,
+    endDate,
+    employmentType,
+    contractType,
+    achievements,
+    techStack,
+  },
+  company: { name, website },
+} = Astro.props;
+
+// The company links out when it has a site. No icon here: React can unmount
+// entries, and an inline one would be needed.
+const Company = website ? ExternalLink : 'span';
+
+const meta = [
+  EMPLOYMENT_TYPE_LABELS[employmentType],
+  CONTRACT_TYPE_LABELS[contractType],
+];
+---
+
+<article class={CV_ENTRY_CLASS_NAME}>
+  <header class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <h3 class="text-base font-semibold">{title}</h3>
+    <p class="text-fg-muted font-mono">
+      {formatMonthRange(startDate, endDate)}
+    </p>
+  </header>
+  <p class="text-fg-muted mt-0.5">
+    <Company
+      href={website ?? undefined}
+      class:list={[website && 'hover:text-accent transition-colors']}
+    >
+      {name}
+    </Company>
+    {' · '}
+    {meta.join(' · ')}
+  </p>
+  {Boolean(achievements.length) && (
+    <ul class="mt-3 list-disc space-y-1 pl-5 leading-relaxed">
+      {achievements.map((achievement) => (
+        <li>{achievement}</li>
+      ))}
+    </ul>
+  )}
+  <TechTags techStack={techStack} shownCount={5} class="mt-5" />
+</article>

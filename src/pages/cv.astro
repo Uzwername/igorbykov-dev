@@ -1,0 +1,88 @@
+---
+import { Icon } from 'astro-icon/components';
+import { NEW_TAB_HINT } from '@/constants/html';
+import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
+import Layout from '@/layouts/Layout.astro';
+import CvAside from '@/components/CvAside.astro';
+import JobEntry from '@/components/JobEntry.astro';
+import Education from '@/components/Education.astro';
+import LinkButton from '@/components/LinkButton.astro';
+import { JobsExplorer } from '@/components/JobsExplorer';
+import SectionHeading from '@/components/SectionHeading.astro';
+import cv from '@/data/cv/structured/cv.json';
+import type { CvData } from '@/types/cv';
+import type { JobFilterData } from '@/components/JobsExplorer';
+
+const { companies, positions } = cv as CvData;
+
+const jobs = positions.map((position) => {
+  const company = companies.find(({ id }) => id === position.companyId);
+
+  if (!company) {
+    throw new Error(`No company "${position.companyId}" for "${position.id}"`);
+  }
+
+  return { position, company };
+});
+
+// Only what filtering needs: the entries themselves arrive as rendered slots.
+const filterData: JobFilterData[] = jobs.map(
+  ({
+    position: { id, employmentType, contractType, techStack },
+    company: { industry },
+  }) => {
+    return { id, employmentType, contractType, industry, techStack };
+  },
+);
+---
+
+<Layout title="Igor Bykov — CV">
+  <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
+        <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
+          #
+        </span>
+        CV
+      </h1>
+      <LinkButton
+        href="/cv-igor-bykov.pdf"
+        target="_blank"
+        rel="noopener"
+        variant="secondary"
+        class="gap-1.5"
+      >
+        <Icon name="mdi:download" aria-hidden="true" class="size-4" />
+        Download PDF
+        <span class="sr-only">{NEW_TAB_HINT}</span>
+      </LinkButton>
+    </div>
+    <!-- The Jobs heading, Education & the aside go into the island's layout,
+    so the heading sits below the filter toolbar & the aside starts level
+    with it. -->
+    <JobsExplorer client:load jobs={filterData}>
+      <SectionHeading slot="heading" id="jobs-heading">
+        Jobs
+      </SectionHeading>
+      <Icon
+        slot="filterIcon"
+        is:inline
+        name="mdi:filter-variant"
+        aria-hidden="true"
+        class="size-4"
+      />
+      <Icon
+        slot="closeIcon"
+        is:inline
+        name="mdi:close"
+        aria-hidden="true"
+        class="size-4"
+      />
+      {jobs.map(({ position, company }) => (
+        <JobEntry slot={position.id} position={position} company={company} />
+      ))}
+      <Education slot="education" />
+      <CvAside slot="aside" class="md:w-60" />
+    </JobsExplorer>
+  </div>
+</Layout>

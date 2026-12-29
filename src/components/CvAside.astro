@@ -1,0 +1,138 @@
+---
+import { TEXT_LINK_CLASS_NAME } from '@/constants/styles';
+import { lastSegment, urlPath } from '@/utils/url';
+import ExternalLink from '@/components/ExternalLink.astro';
+import cv from '@/data/cv/structured/cv.json';
+import type { CvData } from '@/types/cv';
+
+interface Props {
+  class?: string;
+}
+
+interface Item {
+  text: string;
+  /** Above the text, e.g. "GitHub". */
+  label?: string;
+  href?: string;
+  /** One of my own profiles: linked with `rel="me"`. */
+  isProfile?: boolean;
+}
+
+const { class: className } = Astro.props;
+
+const {
+  profile: {
+    contact: { email, phone, linkedin, github, stackOverflow, devTo },
+    mainTech,
+    openSourceContributions,
+    upNext,
+    personality,
+    languages,
+  },
+} = cv as CvData;
+
+const toItem = (text: string): Item => ({ text });
+
+// The PDF sidebar's blocks, in its order, with the same link texts.
+const sections: { heading: string; items: Item[] }[] = [
+  {
+    heading: 'Contact info',
+    items: [
+      { label: 'Email', href: `mailto:${email}`, text: email },
+      {
+        label: 'Mobile',
+        href: `tel:${phone.replaceAll(' ', '')}`,
+        text: phone,
+      },
+      {
+        label: 'LinkedIn',
+        href: linkedin,
+        text: `${urlPath(linkedin)}/`,
+        isProfile: true,
+      },
+    ],
+  },
+  {
+    heading: 'On the web',
+    items: [
+      {
+        label: 'GitHub',
+        href: github,
+        text: `@${lastSegment(github)}`,
+        isProfile: true,
+      },
+      {
+        label: 'StackOverflow',
+        href: stackOverflow,
+        text: urlPath(stackOverflow),
+        isProfile: true,
+      },
+      {
+        label: 'dev.to',
+        href: devTo,
+        text: `@${lastSegment(devTo)}`,
+        isProfile: true,
+      },
+    ],
+  },
+  { heading: 'Main tech', items: mainTech.map(toItem) },
+  {
+    heading: 'Contributions',
+    items: openSourceContributions.map(({ name, url }) => {
+      return { text: name, href: url };
+    }),
+  },
+  { heading: 'Up next', items: upNext.map(toItem) },
+  { heading: 'Personality', items: personality.map(toItem) },
+  {
+    heading: 'Languages',
+    items: languages.map(({ name, proficiency }) => {
+      return toItem(`${name}: ${proficiency}`);
+    }),
+  },
+];
+---
+
+<aside
+  aria-label="CV details"
+  class:list={['divide-border divide-y text-sm', className]}
+>
+  {sections.map(({ heading, items }) => (
+    <section class="py-4 first:pt-0 last:pb-0">
+      <h2 class="mb-2 font-semibold">{heading}</h2>
+      <!-- Labelled entries (contacts, profiles) get room between them like the
+      PDF's blank lines; plain lists get dots. -->
+      <ul
+        class:list={[
+          items.some(({ label }) => label)
+            ? 'space-y-4'
+            : 'list-disc space-y-1 pl-5',
+        ]}
+      >
+        {items.map(({ text, label, href, isProfile }) => (
+          <li>
+            {label && (
+              <span class="text-fg-muted block font-mono text-xs">{label}</span>
+            )}
+            {!href && text}
+            {/* `mailto:` & `tel:` open an app, not a site: no new tab. */}
+            {href &&
+              (href.startsWith('http') ? (
+                <ExternalLink
+                  href={href}
+                  rel={isProfile ? ['me'] : []}
+                  class={TEXT_LINK_CLASS_NAME}
+                >
+                  {text}
+                </ExternalLink>
+              ) : (
+                <a href={href} class={TEXT_LINK_CLASS_NAME}>
+                  {text}
+                </a>
+              ))}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</aside>
