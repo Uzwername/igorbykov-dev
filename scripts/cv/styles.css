@@ -10,7 +10,7 @@
   --gutter: 12pt;
 
   font: 8pt/var(--line) "Avenir Book", Avenir, sans-serif;
-  color: #fff;
+  color: #FFF;
   background: #000;
   print-color-adjust: exact;
 }
