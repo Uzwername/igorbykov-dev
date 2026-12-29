@@ -3,6 +3,7 @@ import {
   CHIP_CLASS_NAME,
   TEXT_LINK_CLASS_NAME,
   ICON_BUTTON_CLASS_NAME,
+  SLIDE_IN_DIALOG_CLASS_NAME,
 } from '@/constants/styles';
 import type { ReactNode } from 'react';
 
@@ -31,15 +32,8 @@ interface Props {
   onClear: () => void;
 }
 
-// A modal `<dialog>` sliding in from the left over a fading `::backdrop`.
-// `display` & `overlay` transition discretely, so it stays visible (& in
-// the top layer) while sliding out; `starting:` is where it slides in from.
-const DIALOG_CLASS_NAME = [
-  'border-border bg-canvas text-fg xs:w-80 xs:border-r fixed inset-y-0 right-auto left-0 h-auto max-h-none w-full max-w-none flex-col open:flex',
-  '-translate-x-full open:translate-x-0 starting:open:-translate-x-full transition-[translate,display,overlay] transition-discrete duration-200',
-  'backdrop:bg-black/0 open:backdrop:bg-black/40 starting:open:backdrop:bg-black/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-200',
-  'motion-reduce:transition-none motion-reduce:backdrop:transition-none',
-].join(' ');
+// From the left.
+const DIALOG_CLASS_NAME = `${SLIDE_IN_DIALOG_CLASS_NAME} xs:w-80 xs:border-r right-auto left-0 -translate-x-full starting:open:-translate-x-full`;
 
 // With an aside: two columns from `md` up, the aside's as wide as it says.
 const ASIDE_LAYOUT_CLASS_NAME =

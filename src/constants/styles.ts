@@ -3,6 +3,19 @@ export const ICON_BUTTON_CLASS_NAME =
 
 export const NAV_BAR_PADDING_CLASS_NAME = 'p-3';
 
+/**
+ * A full-height modal `<dialog>` sliding in over a fading `::backdrop`; each
+ * adds its side & `translate`s. `display` & `overlay` transition discretely,
+ * so it stays visible (& in the top layer) while sliding out; `starting:` is
+ * where it slides in from.
+ */
+export const SLIDE_IN_DIALOG_CLASS_NAME = [
+  'border-border bg-canvas text-fg fixed inset-y-0 h-auto max-h-none w-full max-w-none flex-col open:flex',
+  'open:translate-x-0 transition-[translate,display,overlay] transition-discrete duration-200',
+  'backdrop:bg-black/0 open:backdrop:bg-black/40 starting:open:backdrop:bg-black/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-200',
+  'motion-reduce:transition-none motion-reduce:backdrop:transition-none',
+].join(' ');
+
 /** The GIF / video at the top of status pages (404, under construction). */
 export const OPENING_MEDIA_CLASS_NAME =
   'border-border mx-auto block h-auto w-full max-w-sm rounded-md border';

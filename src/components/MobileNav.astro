@@ -1,12 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { NAV_BAR_PADDING_CLASS_NAME } from '@/constants/styles';
+import { MOBILE_NAV_ID } from '@/constants/html';
 import {
-  MOBILE_NAV_BACKDROP_ID,
-  MOBILE_NAV_BUTTON_ID,
-  MOBILE_NAV_CLOSE_ID,
-  MOBILE_NAV_PANEL_ID,
-} from '@/constants/html';
+  NAV_BAR_PADDING_CLASS_NAME,
+  SLIDE_IN_DIALOG_CLASS_NAME,
+} from '@/constants/styles';
 import IconButton from '@/components/IconButton.astro';
 
 interface NavItem {
@@ -19,84 +17,53 @@ interface Props {
 }
 
 const { navItems } = Astro.props;
+
+// From the right.
+const DIALOG_CLASS_NAME = `${SLIDE_IN_DIALOG_CLASS_NAME} xs:w-60 xs:border-l right-0 left-auto translate-x-full starting:open:translate-x-full`;
 ---
 
-<!-- Icons are `is:inline`, like ThemeToggle's (see there). -->
-<div class="md:hidden">
-  <IconButton
-    id={MOBILE_NAV_BUTTON_ID}
-    label="Open menu"
-    aria-expanded="false"
-    aria-controls={MOBILE_NAV_PANEL_ID}
-  >
-    <Icon is:inline name="mdi:menu" aria-hidden="true" class="size-4" />
-  </IconButton>
+<!--
+  Same as the filter panels: a modal `<dialog>` that opens & closes without
+  JS (Invoker Commands, `closedby="any"` for the backdrop; polyfilled in
+  DialogPolyfills.astro). `showModal` moves focus to the close button & back
+  to the hamburger on close. Only the button is `md:hidden`: an open modal in
+  a hidden ancestor would leave the page inert with nothing to close.
+  Icons are `is:inline`, like ThemeToggle's (see there).
+-->
+<IconButton
+  label="Open menu"
+  command="show-modal"
+  commandfor={MOBILE_NAV_ID}
+  aria-haspopup="dialog"
+  class="md:hidden"
+>
+  <Icon is:inline name="mdi:menu" aria-hidden="true" class="size-4" />
+</IconButton>
 
+<dialog
+  id={MOBILE_NAV_ID}
+  aria-label="Menu"
+  closedby="any"
+  class={DIALOG_CLASS_NAME}
+>
   <div
-    id={MOBILE_NAV_BACKDROP_ID}
-    class="pointer-events-none fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-200"
-  ></div>
-
-  <div
-    id={MOBILE_NAV_PANEL_ID}
-    class="border-border bg-canvas fixed inset-y-0 right-0 z-50 w-full translate-x-full transition-transform duration-200 xs:w-60 xs:border-l"
+    class={`border-border flex justify-end border-b ${NAV_BAR_PADDING_CLASS_NAME}`}
   >
-    <div
-      class={`border-border flex justify-end border-b ${NAV_BAR_PADDING_CLASS_NAME}`}
-    >
-      <IconButton id={MOBILE_NAV_CLOSE_ID} label="Close menu">
-        <Icon is:inline name="mdi:close" aria-hidden="true" class="size-4" />
-      </IconButton>
-    </div>
-    <ul class="flex flex-col gap-4 px-6 py-6 text-sm">
-      {navItems.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="text-fg-muted hover:text-fg block transition-colors"
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <IconButton label="Close menu" command="close" commandfor={MOBILE_NAV_ID}>
+      <Icon is:inline name="mdi:close" aria-hidden="true" class="size-4" />
+    </IconButton>
   </div>
-</div>
-
-<script>
-  import {
-    MOBILE_NAV_BACKDROP_ID,
-    MOBILE_NAV_BUTTON_ID,
-    MOBILE_NAV_CLOSE_ID,
-    MOBILE_NAV_PANEL_ID,
-  } from '@/constants/html';
-  import { getById } from '@/utils/html';
-
-  (() => {
-    const openButton = getById(MOBILE_NAV_BUTTON_ID);
-    const panel = getById(MOBILE_NAV_PANEL_ID);
-    const closeButton = getById(MOBILE_NAV_CLOSE_ID);
-    const backdrop = getById(MOBILE_NAV_BACKDROP_ID);
-
-    const setOpen = (open: boolean): void => {
-      openButton.setAttribute('aria-expanded', String(open));
-      panel.classList.toggle('translate-x-full', !open);
-      backdrop.classList.toggle('opacity-0', !open);
-      backdrop.classList.toggle('pointer-events-none', !open);
-
-      if (open) {
-        closeButton.focus();
-      } else {
-        openButton.focus();
-      }
-    };
-
-    openButton.addEventListener('click', () => setOpen(true), {
-      passive: true,
-    });
-    closeButton.addEventListener('click', () => setOpen(false), {
-      passive: true,
-    });
-    backdrop.addEventListener('click', () => setOpen(false), { passive: true });
-  })();
-</script>
+  <!-- Fills the rest, so only the backdrop is the dialog itself (polyfill). -->
+  <ul class="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-6 text-sm">
+    {navItems.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class="text-fg-muted hover:text-fg block transition-colors"
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</dialog>

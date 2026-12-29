@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { MOBILE_NAV_BACKDROP_ID, MOBILE_NAV_PANEL_ID } from '@/constants/html';
+import { MOBILE_NAV_ID } from '@/constants/html';
 import type { Page } from '@playwright/test';
 
 const NAV_LABELS = ['Freelance', 'Projects', 'CV', 'Writing', 'Contact'];
@@ -8,8 +8,7 @@ const getOpenButton = (page: Page) =>
   page.getByRole('button', { name: 'Open menu' });
 const getCloseButton = (page: Page) =>
   page.getByRole('button', { name: 'Close menu' });
-const getPanel = (page: Page) => page.locator(`#${MOBILE_NAV_PANEL_ID}`);
-const getBackdrop = (page: Page) => page.locator(`#${MOBILE_NAV_BACKDROP_ID}`);
+const getPanel = (page: Page) => page.locator(`#${MOBILE_NAV_ID}`);
 const getViewportWidth = (page: Page) => page.evaluate(() => window.innerWidth);
 
 test.describe('navigation on mobile', () => {
@@ -18,7 +17,7 @@ test.describe('navigation on mobile', () => {
   });
 
   test('keeps the menu closed by default', async ({ page }) => {
-    await expect(getOpenButton(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(getPanel(page)).not.toHaveAttribute('open');
     await expect(getPanel(page)).not.toBeInViewport();
   });
 
@@ -27,7 +26,7 @@ test.describe('navigation on mobile', () => {
   }) => {
     await getOpenButton(page).tap();
 
-    await expect(getOpenButton(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(getPanel(page)).toHaveAttribute('open');
     await expect(getPanel(page)).toBeInViewport();
     await expect(getCloseButton(page)).toBeFocused();
   });
@@ -45,10 +44,13 @@ test.describe('navigation on mobile', () => {
   test('closes with the close button and returns focus to the hamburger', async ({
     page,
   }) => {
-    await getOpenButton(page).tap();
+    // From the keyboard: Safari doesn't focus a tapped button, so there'd be
+    // no focus to give back.
+    await getOpenButton(page).focus();
+    await page.keyboard.press('Enter');
     await getCloseButton(page).tap();
 
-    await expect(getOpenButton(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(getPanel(page)).not.toHaveAttribute('open');
     await expect(getPanel(page)).not.toBeInViewport();
     await expect(getOpenButton(page)).toBeFocused();
   });
@@ -57,9 +59,9 @@ test.describe('navigation on mobile', () => {
     await getOpenButton(page).tap();
     await expect(getPanel(page)).toBeInViewport();
 
-    await getBackdrop(page).tap({ position: { x: 10, y: 300 } });
+    await page.touchscreen.tap(10, 300);
 
-    await expect(getOpenButton(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(getPanel(page)).not.toHaveAttribute('open');
     await expect(getPanel(page)).not.toBeInViewport();
   });
 
