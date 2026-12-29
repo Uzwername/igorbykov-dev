@@ -1,6 +1,6 @@
 # Igor Bykov's personal site
 
-Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/404` and `/under-construction/` exist, and the whole site is currently in **under-construction mode** (see "Hosting"). Nav links to `/freelance`, `/cv`, `/writing`, `/contact` are already in the header/mobile-nav but those pages don't exist yet (404).
+Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/cv/`, `/404` and `/under-construction/` exist, and the whole site is currently in **under-construction mode** (see "Hosting"). Nav links to `/freelance`, `/writing`, `/contact` are already in the header/mobile-nav but those pages don't exist yet (404).
 
 ## Source material — read before any content or design work
 
@@ -15,7 +15,7 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 
 - **Astro 7**, static output, no SSR/adapter. TypeScript strict (`astro/tsconfigs/strictest`).
 - **Tailwind CSS v4** via `@tailwindcss/vite`, CSS-first config in `src/styles/global.css` — there is no `tailwind.config.js`.
-- **React** (`@astrojs/react`) is only for pages with real client state: currently just `/projects/`'s filters (`ProjectsExplorer.tsx`, `client:load`). Don't reach for it for simple interactivity (see Conventions). See "Projects" for how Astro-rendered markup gets into the island.
+- **React** (`@astrojs/react`) is only for pages with real client state: currently just the filters on `/projects/` (`ProjectsExplorer.tsx`) and `/cv/` (`JobsExplorer.tsx`), both `client:load`. Don't reach for it for simple interactivity (see Conventions). See "Filter pages" for how Astro-rendered markup gets into the islands.
 - **Fonts**: IBM Plex Sans (body/UI, variable weight) + IBM Plex Mono (technical accents: logo, chips, footer). Chosen deliberately over the more generic Inter/JetBrains Mono pairing for more character — don't swap without reason.
 - **Path aliases** (`tsconfig.json` `paths`, honoured by Astro/Vite and `tsx`): `@/*` → `./src/*` and `~/*` → `./*` (repo root). Never use relative imports across directories: import from the right alias instead (`@/data/cv/structured/cv.json`, `~/scripts/utils/font`). Relative imports are only for files in the same folder (`./template`).
 - **Package manager**: pnpm. Native postinstall scripts are gated — approved ones live in `pnpm-workspace.yaml`'s `allowBuilds` (currently `esbuild`, `sharp`). A new binary dependency will need the same treatment (`pnpm install` will tell you).
@@ -29,9 +29,9 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 - **No flash-of-wrong-theme.** `Layout.astro` has a blocking `<script is:inline>` in `<head>` that resolves the theme (stored → `prefers-color-scheme` fallback) and sets `.dark` on `<html>` _before first paint_. Components then key off theme purely via the `dark:` Tailwind variant (`@custom-variant dark` in `global.css`) — they don't re-read storage in an effect. `is:inline` scripts can't `import`; anything they need from TS is passed in via `define:vars`.
 - **`constants/` / `types/` / `utils/` split**, all under `src/`:
   - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`.
-  - `constants/projects.ts` (filter labels).
-  - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`.
-  - `utils/tech.ts` (`rankTechByUsage`: the one place that ranks tech by usage, for the CV-based Tech stack section and `/projects/` alike; callers pick which tech lists to pass), `utils/projectFilters.ts` (pure filter & tech-chip logic), `utils/projects.ts` (`getProjectImage`). All unit-tested except `projects.ts`.
+  - `constants/projects.ts`, `constants/cv.ts` (filter labels).
+  - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`; `types/react.d.ts` adds the `command` / `commandfor` button attributes React's types lack.
+  - `utils/tech.ts` (`rankTechByUsage`: the one place that ranks tech by usage, for the CV-based Tech stack section and both filter pages; callers pick which tech lists to pass), `utils/filters.ts` (shared filter logic: `matchesAny`, `compareNames`, the order of every chip list, and `pickVisibleTech`), `utils/projectFilters.ts` / `utils/jobFilters.ts` (each page's match function), `utils/projects.ts` (`getProjectImage`). All unit-tested except `projects.ts`.
   - `utils/localStorage.ts` (wraps `window.localStorage`, every call try/catched, never throws), `utils/theme.ts` (`persistTheme`), `utils/html.ts` (`getById` — **throws** if the id isn't found; these ids are hardcoded and always expected to exist, so fail loud rather than silently no-op).
 - **Accessible-name props are required, not optional.** `Emoji.astro` requires `label`; `IconButton.astro` requires `label` and applies it as `aria-label` (its prop type omits `aria-label` from pass-through so there's never two conflicting ways to set it).
 - **Shared values over copy-paste.** e.g. `NAV_BAR_PADDING_CLASS_NAME` is used by both `Header.astro` and `MobileNav.astro` so the two can't silently drift out of visual sync.
@@ -39,6 +39,7 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 - Arrow functions everywhere, never `function` declarations. Full `if (...) { }` blocks, never one-line `if (x) return y;`.
 - Function names start with a verb (`compareNames`, not `byName`), and don't default to `get*`: pick the precise verb (`rank*`, `pick*`, `match*`).
 - **Header icons are `is:inline`** (`MobileNav`, `ThemeToggle`). astro-icon dedupes by emitting a `<symbol>` only for an icon's first render on a page, and inline icons count towards that too. Pages render before the layout, so a page's inline `mdi:close` made the header's close icon a dangling `<use>`. The same goes for anything React can unmount (e.g. `ProjectCard`'s icon): inline it, or a filter that hides the first card breaks every later copy.
+- **New-tab links say so.** `ExternalLink.astro` appends a screen-reader-only `NEW_TAB_HINT` (`constants/html.ts`) to every link it renders; any other `target="_blank"` link (e.g. `/cv/`'s Download PDF) adds the same `sr-only` span by hand.
 - Semantic color tokens only — components use `bg-canvas`, `text-fg`, `border-border`, etc. Never raw hex, and the `dark:` variant is reserved for things CSS custom properties genuinely can't express (e.g. swapping which icon is visible), not for colors.
 
 ## Design tokens (`src/styles/global.css`)
@@ -52,9 +53,9 @@ Hamburger → `fixed` right-edge slide-in panel + dimmed backdrop. **Not** a nat
 ## Testing
 
 - **Unit** (`tests/unit/`, Vitest + jsdom — `pnpm test:unit`; plain `pnpm test` runs unit _then_ E2E): pure logic only (`utils/html.ts`, `utils/theme.ts`, `utils/text.ts`…). Astro components are deliberately _not_ unit-tested — the Container API only renders markup, it doesn't execute a component's `<script>`.
-- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): component/page _behavior_ — theme toggle, mobile nav, the logo's random-emoji easter egg, `/projects/` filters & panel, the recommendations' Show more / less. Only test real functionality: a spec that merely asserts static markup or links (e.g. for Featured projects) was rejected as testing nothing. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
+- **E2E** (`tests/e2e/`, Playwright — `pnpm test:e2e`): component/page _behavior_ — theme toggle, mobile nav, the logo's random-emoji easter egg, the `/projects/` & `/cv/` filters, the filter panel (one spec looping over both pages), the recommendations' Show more / less. Only test real functionality: a spec that merely asserts static markup or links (e.g. for Featured projects) was rejected as testing nothing. Builds and previews the site first (`astro build && astro preview` on `:4321`). Projects: `chromium`/`firefox`/`webkit` (desktop) + `mobile-chrome`/`mobile-safari` (emulated devices, not real hardware). Spec naming: `*.desktop.spec.ts` / `*.mobile.spec.ts` run only on matching projects; unsuffixed specs run on all of them. `colorScheme` and `reducedMotion` are pinned explicitly in `playwright.config.ts`'s `use` block — never rely on Playwright's own defaults here, since the suite directly tests theming.
 - Running `pnpm test:e2e` from an agent's shell often fails with "webServer exited early": `astro preview` detaches (its parent becomes `launchd`) yet keeps serving `:4321`. A rerun then passes, because Playwright reuses that server (`reuseExistingServer` outside CI). Afterwards, stop that orphan by pid (only one you started). Firefox is broken on the user's machine ("Could not find profile folder"): locally, run `--project=chromium --project=webkit --project=mobile-chrome --project=mobile-safari`.
-- Specs on React pages wait for hydration (`astro-island[ssr]` gone) before clicking, and for a slide-in panel to be visible before using role locators: an `invisible` panel's contents aren't found. Expected results are computed from the JSON data, not hardcoded.
+- Specs on React pages wait for hydration (`astro-island[ssr]` gone) before clicking, and for a slide-in panel to be visible before using role locators: an `invisible` panel's contents aren't found. Expected results are computed from the JSON data, not hardcoded. Safari doesn't focus a clicked button, so a test that checks focus going back to a button opens it from the keyboard.
 
 ## Favicon / PWA icons (`scripts/favicon`)
 
@@ -89,9 +90,21 @@ Settled findings, don't redo this investigation:
 ## Projects (`src/data/projects/structured/projects.json` + `src/types/projects.ts`)
 
 - `projects` is an object keyed by id (`ProjectId` is derived from the JSON), not an array: pages hand-pick ids. `type`, `codeLicenseType`, `contributionType` are pick-one categories; `components` & `techStack` are "any of" tags. Every project has an `image` (file in `src/assets/projects/`); `url: null` renders a non-link box. `techStack` follows "Tech stack lists" below. `src/data/projects/raw/` holds saved source pages (MHTML) for future per-project pages.
-- `ProjectCard.astro` (image via `<Picture>`, title, description, first 3 tech + "+ X more") is shared by `FeaturedProjects.astro` (homepage, `/freelance` later: hand-picked ids, at most 4) and `/projects/`. `ProjectsIntro.astro` is the shared "real work that shipped" paragraph.
-- `/projects/` passes each `ProjectCard` into the React island as a **named slot** keyed by project id (plus `filterIcon`/`closeIcon` slots, since astro-icon only renders in Astro). React only gets the filter fields as props and renders `{cards[id]}` for visible ids. Neither Astro components inside React nor a React `<Picture>` exist; `getImage()` would mean rebuilding `<Picture>` by hand plus a JSX copy of the card, which was rejected.
-- Filters live in a slide-in panel (Filters button) at every width, same as mobile: a desktop aside was tried and dropped. Clicking a checked radio resets its group to All. Tech shows the selected ones then the 10 most-used, each group A–Z, plus a text search across all tech.
+- `ProjectCard.astro` (image via `<Picture>`, title, description, first 3 tech + "+ X more" via `TechTags.astro`) is shared by `FeaturedProjects.astro` (homepage, `/freelance` later: hand-picked ids, at most 4) and `/projects/`. `ProjectsIntro.astro` is the shared "real work that shipped" paragraph.
+
+## Filter pages (`/projects/`, `/cv/`)
+
+- Each page passes its entries (`ProjectCard`, `JobEntry`) into its React island as **named slots** keyed by id, plus `filterIcon`/`closeIcon` slots, since astro-icon only renders in Astro. React only gets the filter fields as props and renders `{entries[id]}` for visible ids. Neither Astro components inside React nor a React `<Picture>` exist; `getImage()` would mean rebuilding `<Picture>` by hand plus a JSX copy of the card, which was rejected.
+- `@astrojs/react` **camelCases slot names** (`foo-bar` arrives as `fooBar`), so every id used as a slot name is camelCase in the JSON.
+- Shared parts: `FilterPanel.tsx` (toolbar with Filters button, count & Clear filters, plus the panel), `ChoiceFilter.tsx` (pick-one radios with "All"), `TagFilter.tsx` ("any of" checkboxes), `TechFilter.tsx` (`TagFilter` + search) and `hooks/useFilters.ts` (filter state, generic over each page's filter shape). Clear filters moves focus to the Filters button, since the clicked button disappears.
+- The panel is a native **`<dialog>` opened without JS**: `command="show-modal"` / `command="close"` + `commandfor` (Invoker Commands), and `closedby="any"` for light dismiss. `DialogPolyfills.astro` (in `Layout.astro`) polyfills both where missing (Safari has no `closedby`); it feature-detects with `in` on the prototype. It slides in at every width, same as mobile: a desktop aside was tried and dropped. `showModal()` itself focuses the close button and gives focus back on close.
+- Clicking a checked radio resets its group to All. Tech shows the selected ones then the 10 most-used, each group A–Z, plus a text search across all tech.
+
+## CV page (`/cv/`)
+
+- Jobs are `JobEntry.astro` (title, date range, company · hours · contract, achievements, first 5 tech via `TechTags`), in `cv.json` order. Filters: Hours, Contract (pick-one), Tech, Industry (any of; a job's industries are its company's). Only values some job has are offered.
+- The "Jobs" heading, `Education.astro` and `CvAside.astro` (the PDF's sidebar sections in the PDF's order: contact incl. phone, profiles with `rel="me"`, main tech, contributions, up next, personality, languages) are also slots of `JobsExplorer`, because `FilterPanel` lays them out: aside on the left from `md` up, starting level with the heading; after everything below that.
+- The heading's Download PDF button opens `/cv-igor-bykov.pdf` in a new tab.
 
 ## Recommendations (`src/data/recommendations/structured/recommendations.json` + `src/types/recommendations.ts`)
 
@@ -104,7 +117,7 @@ Settled findings, don't redo this investigation:
 
 ## CV data (`src/data/cv/structured/cv.json` + `src/types/cv.ts`)
 
-Normalized, shaped like a real API response: `companies[]` (`id`, `name`, `industry: string[]`, `website`) referenced by `companyId` from `positions[]` — so multi-position companies (RepeatMD, Suitaprest each have two) don't duplicate company data — plus `profile` and `education`. Reconciled from both source PDFs, LinkedIn treated as primary. Industries and websites for real companies were verified via live web search, not guessed (one correction already made and worth remembering: **Suitaprest is financial services / private mortgage lending, not fashion** — don't re-guess from the name alone). `techStack` is per-position with dates and is deliberately _not_ pre-aggregated into a single "top tech" list — any such ranking (e.g. "most-mentioned tech across the 5 most recent positions", mentioned as a future CV-page feature) should be computed from this raw data by the page itself, not baked into the JSON.
+Normalized, shaped like a real API response: `companies[]` (`id`, `name`, `industry: string[]`, `website`) referenced by `companyId` from `positions[]` — so multi-position companies (RepeatMD, Suitaprest each have two) don't duplicate company data — plus `profile` and `education`. Ids are camelCase (they name `/cv/`'s slots; see "Filter pages"). Reconciled from both source PDFs, LinkedIn treated as primary. Industries and websites for real companies were verified via live web search, not guessed (one correction already made and worth remembering: **Suitaprest is financial services / private mortgage lending, not fashion** — don't re-guess from the name alone). `techStack` is per-position with dates and is deliberately _not_ pre-aggregated into a single "top tech" list — any such ranking (e.g. "most-mentioned tech across the 5 most recent positions", mentioned as a future CV-page feature) should be computed from this raw data by the page itself, not baked into the JSON.
 
 It is the single source of truth for the site **and** the CV PDF, and is published as-is at `/cv.json` (`public/cv.json` is a copy written by `scripts/cv`; never edit it by hand). It's a **superset** of the PDF, which shows only parts of it because two A4 pages are a hard limit.
 
@@ -192,8 +205,7 @@ Template conventions (`ghtml`):
 
 ## Not yet built
 
-- Pages: `/freelance`, `/cv`, `/writing`, `/contact`
-- CV page: the four filters (Part/Full time, Contractor/Employee, Technology, Industry) and the tech-stack-frequency calculation
+- Pages: `/freelance/`, `/writing/`, `/contact/`
 - Per-page og:images & descriptions (every page currently shares the default card and `SITE_DESCRIPTION`)
 
 ## Development
