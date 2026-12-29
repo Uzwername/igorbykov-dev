@@ -1,12 +1,17 @@
 # Cloudflare redirect rules: https://developers.cloudflare.com/workers/static-assets/redirects/
 #
-# UNDER CONSTRUCTION: delete the rule below to launch the site.
-# Only the homepage is redirected here. A catch-all (`/*`) can't be used:
-# redirects apply even when a file exists, and rules that pass a file through
-# to itself (`/x /x 200`) turned out NOT to protect it, so CSS, icons etc. got
-# redirected too. Redirecting every other page is done by a Cloudflare
-# Redirect Rule on the zone instead (see AGENTS.md).
-/    /under-construction/    302
+# UNDER CONSTRUCTION: pages the nav links to that aren't built yet. Delete a
+# page's lines once it ships. Each is listed with & without its trailing
+# slash, so neither form slips through to the 404 page. Never use a
+# catch-all (`/*`): redirects apply even when a file exists, and rules that
+# pass a file through to itself (`/x /x 200`) turned out NOT to protect it,
+# so CSS, icons etc. got redirected too.
+/freelance     /under-construction/    302
+/freelance/    /under-construction/    302
+/writing       /under-construction/    302
+/writing/      /under-construction/    302
+/contact       /under-construction/    302
+/contact/      /under-construction/    302
 
 # Short, shareable CV link. Redirects instead of serving the file under this
 # name because some browsers ignore `Content-Disposition` filenames for inline

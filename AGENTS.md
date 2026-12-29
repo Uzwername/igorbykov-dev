@@ -1,6 +1,6 @@
 # Igor Bykov's personal site
 
-Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/cv/`, `/404` and `/under-construction/` exist, and the whole site is currently in **under-construction mode** (see "Hosting"). Nav links to `/freelance`, `/writing`, `/contact` are already in the header/mobile-nav but those pages don't exist yet (404).
+Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/cv/`, `/404` and `/under-construction/` exist. Those are live. Nav links to `/freelance`, `/writing`, `/contact` are already in the header/mobile-nav, but those pages don't exist yet and redirect to `/under-construction/` (see "Hosting").
 
 ## Source material — read before any content or design work
 
@@ -76,10 +76,11 @@ Settled findings, don't redo this investigation:
 ## Hosting (Cloudflare): deploy, redirects & headers
 
 - **Deploy**: Cloudflare **Workers with static assets only** (no Worker script → free & unmetered), configured in `wrangler.jsonc` (`dist/`, `404-page` not-found handling, `auto-trailing-slash`, `igorbykov.dev` as a custom domain). `.github/workflows/ci.yml` runs lint → typecheck → unit → build → E2E on every push/PR and deploys (`pnpm run deploy` = `wrangler deploy`) only on pushes to `main`, uploading the exact `dist/` that passed. Needs repo secrets `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID`. DNS for `igorbykov.dev` is on Cloudflare (registrar: Namecheap); it sends no email, so it has null-MX/SPF `-all`/DMARC `p=reject` records.
-- **Under-construction mode**: `/under-construction/` is a `noindex` page, filtered out of the sitemap in `astro.config.ts`. `public/_redirects` only sends `/` there. **Don't try a `/*` catch-all in `_redirects`**: Cloudflare applies redirects even when a file exists, and "pass-through" rules (`/x /x 200`) were tried and verified live NOT to protect files: CSS, icons, `robots.txt` all got redirected. Every other page is redirected by the zone-level `Under construction` Redirect Rule (see below), which supports real exclusions. **To launch**, delete that rule, the `_redirects` line, and the sitemap filter if the page goes too.
+- **Under-construction mode**: `/under-construction/` is a `noindex` page, filtered out of the sitemap in `astro.config.ts`. The built pages are live; `public/_redirects` sends only the nav's unbuilt pages there (`/freelance/`, `/writing/`, `/contact/`, each with & without its trailing slash). Any other unknown path gets the real 404 page. **Don't try a `/*` catch-all in `_redirects`**: Cloudflare applies redirects even when a file exists, and "pass-through" rules (`/x /x 200`) were tried and verified live NOT to protect files: CSS, icons, `robots.txt` all got redirected. **To launch a page**, delete its two `_redirects` lines. Once none are left, delete `/under-construction/` itself and its sitemap filter.
 - **Zone config that lives only in the Cloudflare dashboard** (not in this repo). Redirect Rules, in order (only the first match runs, so order matters):
   1. `www → root`: `www.igorbykov.dev/*` → `https://igorbykov.dev/*`, 301. The `www` DNS record is a proxied placeholder (`AAAA 100::`) that only exists so the rule can fire.
-  2. `Under construction`: `http.request.uri.path ne "/under-construction/" and not http.request.uri.path contains "."` → `/under-construction/`, 302. Every file has a `.` in its path and no page does, so assets pass through without an exclusion list.
+
+  There used to be a second rule, `Under construction`, that sent every page to `/under-construction/`. It was deleted at the partial launch; don't bring it back (see "Under-construction mode").
 
   Cloudflare **Web Analytics** must stay off. When on, Cloudflare injects its `beacon.min.js` into every page, and the CSP blocks it.
 
