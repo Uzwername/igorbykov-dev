@@ -31,6 +31,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Generates .astro/types.d.ts (gitignored), which type-aware lint rules need
+      - run: pnpm astro sync
+
       - run: pnpm lint
 
       - run: pnpm typecheck
