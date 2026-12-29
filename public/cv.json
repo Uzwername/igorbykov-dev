@@ -62,7 +62,7 @@
       "AWS, GCP, Heroku",
       "Docker, Terraform",
       "PostgreSQL, MySQL, SQLite",
-      "NoSQL DBs, Firebase, DynamoDB, MongoDB",
+      "Firebase, DynamoDB, MongoDB",
       "PHP",
       "Claude Code"
     ],
@@ -100,7 +100,7 @@
       "website": "https://breezesim.com"
     },
     {
-      "id": "freelance-web-development",
+      "id": "freelanceWebDevelopment",
       "name": "Freelance",
       "industry": ["Various (freelance)"],
       "website": null
@@ -124,7 +124,7 @@
       "website": "https://www.devo.com"
     },
     {
-      "id": "opticks-security",
+      "id": "opticksSecurity",
       "name": "Opticks Security",
       "industry": ["Cybersecurity", "AdTech"],
       "website": "https://optickssecurity.com"
@@ -148,13 +148,13 @@
       "website": "https://molismedia.com"
     },
     {
-      "id": "real-estate-startup",
+      "id": "realEstateStartup",
       "name": "An early-stage real estate startup",
       "industry": ["Real Estate"],
       "website": null
     },
     {
-      "id": "freelance-marketing-creative",
+      "id": "freelanceMarketingCreative",
       "name": "Freelance Marketing and Creative Services",
       "industry": ["Marketing", "Design"],
       "website": null
@@ -162,7 +162,7 @@
   ],
   "positions": [
     {
-      "id": "breeze-full-stack-engineer",
+      "id": "breezeFullStackEngineer",
       "companyId": "breeze",
       "title": "Full Stack Engineer",
       "location": "Barcelona",
@@ -210,8 +210,8 @@
       }
     },
     {
-      "id": "freelance-web-development",
-      "companyId": "freelance-web-development",
+      "id": "freelanceWebDevelopment",
+      "companyId": "freelanceWebDevelopment",
       "title": "Web Developer & Consultant",
       "location": "Barcelona",
       "employmentType": "part-time",
@@ -310,7 +310,7 @@
       }
     },
     {
-      "id": "repeatmd-squad-leader",
+      "id": "repeatmdSquadLeader",
       "companyId": "repeatmd",
       "title": "Squad Leader",
       "location": "Barcelona",
@@ -387,7 +387,7 @@
       }
     },
     {
-      "id": "repeatmd-senior-software-engineer",
+      "id": "repeatmdSeniorSoftwareEngineer",
       "companyId": "repeatmd",
       "title": "Senior Software Engineer",
       "location": "Barcelona",
@@ -457,7 +457,7 @@
       }
     },
     {
-      "id": "smol-senior-software-engineer",
+      "id": "smolSeniorSoftwareEngineer",
       "companyId": "smol",
       "title": "Senior Software Engineer",
       "location": null,
@@ -517,7 +517,7 @@
       }
     },
     {
-      "id": "devo-senior-software-engineer",
+      "id": "devoSeniorSoftwareEngineer",
       "companyId": "devo",
       "title": "Senior Software Engineer",
       "location": null,
@@ -575,8 +575,8 @@
       }
     },
     {
-      "id": "opticks-security-frontend-developer",
-      "companyId": "opticks-security",
+      "id": "opticksSecurityFrontendDeveloper",
+      "companyId": "opticksSecurity",
       "title": "Frontend Developer",
       "location": "Barcelona",
       "employmentType": "full-time",
@@ -639,7 +639,7 @@
       }
     },
     {
-      "id": "modelmanagement-full-stack-developer",
+      "id": "modelmanagementFullStackDeveloper",
       "companyId": "modelmanagement",
       "title": "Full Stack Developer",
       "location": "Barcelona",
@@ -691,7 +691,7 @@
       }
     },
     {
-      "id": "suitaprest-lead-web-developer",
+      "id": "suitaprestLeadWebDeveloper",
       "companyId": "suitaprest",
       "title": "Lead Web Developer",
       "location": "Barcelona",
@@ -740,7 +740,7 @@
       }
     },
     {
-      "id": "suitaprest-web-developer",
+      "id": "suitaprestWebDeveloper",
       "companyId": "suitaprest",
       "title": "Web Developer",
       "location": "Barcelona",
@@ -788,7 +788,7 @@
       }
     },
     {
-      "id": "molismedia-frontend-developer",
+      "id": "molismediaFrontendDeveloper",
       "companyId": "molismedia",
       "title": "Frontend Developer",
       "location": "Barcelona",
@@ -834,8 +834,8 @@
       }
     },
     {
-      "id": "real-estate-startup-it-seo-manager",
-      "companyId": "real-estate-startup",
+      "id": "realEstateStartupItSeoManager",
+      "companyId": "realEstateStartup",
       "title": "IT & SEO Manager",
       "location": "Barcelona",
       "employmentType": "full-time",
@@ -880,8 +880,8 @@
       }
     },
     {
-      "id": "freelance-marketing-creative-graphic-web-designer",
-      "companyId": "freelance-marketing-creative",
+      "id": "freelanceMarketingCreativeGraphicWebDesigner",
+      "companyId": "freelanceMarketingCreative",
       "title": "Graphic & Web Designer",
       "location": "Barcelona",
       "employmentType": "part-time",
@@ -922,7 +922,7 @@
   ],
   "education": [
     {
-      "id": "universitat-de-barcelona-real-estate-master",
+      "id": "universitatDeBarcelonaRealEstateMaster",
       "institution": "Universitat de Barcelona",
       "degree": "Master's Degree in Management, Promotion & Advisory in Real Estate",
       "field": "Real Estate",
@@ -931,7 +931,7 @@
       "honors": []
     },
     {
-      "id": "eu-business-school-ba",
+      "id": "euBusinessSchoolBa",
       "institution": "EU Business School",
       "degree": "Bachelor of Arts in Business & Design Management",
       "field": "Business, Management, Marketing, and Related Support Services",
