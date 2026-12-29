@@ -1,4 +1,5 @@
 ---
+import { NEW_TAB_HINT } from '@/constants/html';
 import type { HTMLAttributes } from 'astro/types';
 
 // `target` is fixed, so there's never two conflicting ways to set it.
@@ -20,4 +21,7 @@ const relValue = [...new Set([...FIXED_REL, ...rel])].join(' ');
 const content = (await Astro.slots.render('default')).trim();
 ---
 
-<a {...attributes} rel={relValue} target="_blank" set:html={content} />
+<a {...attributes} rel={relValue} target="_blank">
+  <Fragment set:html={content} />
+  <span class="sr-only">{NEW_TAB_HINT}</span>
+</a>
