@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { compareNames } from '@/utils/filters';
 import projectsData from '@/data/projects/structured/projects.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import type { ProjectsData } from '@/types/projects';
@@ -121,11 +122,7 @@ test.describe('projects page filters', () => {
       inputs.map((input) => input.parentElement?.textContent ?? ''),
     );
 
-    expect(labels).toEqual(
-      [...labels].sort((a, b) =>
-        a.localeCompare(b, 'en', { sensitivity: 'base' }),
-      ),
-    );
+    expect(labels).toEqual([...labels].sort(compareNames));
   });
 
   test('searches every tech, case-insensitively', async ({ page }) => {
