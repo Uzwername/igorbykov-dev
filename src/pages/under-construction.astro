@@ -1,5 +1,6 @@
 ---
 import {
+  TEXT_LINK_CLASS_NAME,
   OPENING_MEDIA_CLASS_NAME,
   PAGE_CONTAINER_CLASS_NAME,
 } from '@/constants/styles';
@@ -24,26 +25,28 @@ const { profile } = cv as CvData;
       muted
       loop
       playsinline
-      aria-label="A site under construction"
+      aria-label="A page under construction"
       class={OPENING_MEDIA_CLASS_NAME}
     ></video>
-    <h1 class="mt-8 text-2xl font-semibold">This site is under construction</h1>
+    <h1 class="mt-8 text-2xl font-semibold">This page is under construction</h1>
     <p class="mt-1">
       Something great is being built here, so check back soon! In the meantime,
       feel free to have a look at{' '}
       <ExternalLink
         href={profile.contact.linkedin}
         rel={['me']}
-        class="text-accent hover:text-accent-emphasis underline underline-offset-2 transition-colors"
+        class={TEXT_LINK_CLASS_NAME}
       >
         my LinkedIn
       </ExternalLink>{' '}
-      or drop me an email.
+      or{' '}
+      <a href={`mailto:${profile.contact.email}`} class={TEXT_LINK_CLASS_NAME}>
+        drop me an email
+      </a>
+      .
     </p>
     <div class="mt-6 flex flex-wrap gap-4">
-      <LinkButton href={`mailto:${profile.contact.email}`}>
-        Send email
-      </LinkButton>
+      <LinkButton href="/">Go home</LinkButton>
     </div>
   </section>
 </Layout>
