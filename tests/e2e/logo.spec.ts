@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { TOP_NAV_LOGO_EMOJI_ID } from '@/constants/html';
+import type { Page } from '@playwright/test';
 
 const DEFAULT_EMOJI = '🧑‍💻';
 const UNICORN = '🦄';
@@ -13,14 +15,17 @@ const ROLLS = [
   { roll: 0.015, emoji: DEFAULT_EMOJI },
 ];
 
+// The nav's own Home link shares the name, so pick the one holding the emoji.
+const getLogo = (page: Page) =>
+  page
+    .getByRole('link', { name: 'Home' })
+    .filter({ has: page.locator(`#${TOP_NAV_LOGO_EMOJI_ID}`) });
+
 test.describe('top nav logo', () => {
   test('links home', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute(
-      'href',
-      '/',
-    );
+    await expect(getLogo(page)).toHaveAttribute('href', '/');
   });
 
   for (const { roll, emoji } of ROLLS) {
@@ -33,7 +38,7 @@ test.describe('top nav logo', () => {
 
       await page.goto('/');
 
-      await expect(page.getByRole('link', { name: 'Home' })).toHaveText(emoji);
+      await expect(getLogo(page)).toHaveText(emoji);
     });
   }
 });
