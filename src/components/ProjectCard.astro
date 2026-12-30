@@ -76,6 +76,7 @@ const Box = url ? ExternalLink : 'div';
     <p class="text-fg-muted mt-auto pt-2 font-mono text-xs">
       {meta.join(' · ')}
     </p>
-    <TechTags techStack={techStack} shownCount={3} class="pt-1" />
+    <!-- `mt-4` + the column's `gap-1` = the CV's `mt-5` above its tags. -->
+    <TechTags techStack={techStack} shownCount={3} class="mt-4" />
   </div>
 </Box>
