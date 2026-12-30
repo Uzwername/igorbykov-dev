@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { MOBILE_NAV_ID } from '@/constants/html';
 import type { Page } from '@playwright/test';
 
-const NAV_LABELS = ['Freelance', 'Projects', 'CV', 'Writing', 'Contact'];
+const NAV_LABELS = ['Freelance', 'Projects', 'CV', 'Contact'];
 
 const getOpenButton = (page: Page) =>
   page.getByRole('button', { name: 'Open menu' });

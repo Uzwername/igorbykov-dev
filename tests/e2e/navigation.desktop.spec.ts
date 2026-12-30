@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const NAV_LABELS = ['Freelance', 'Projects', 'CV', 'Writing', 'Contact'];
+const NAV_LABELS = ['Freelance', 'Projects', 'CV', 'Contact'];
 
 test.describe('navigation on desktop', () => {
   test.beforeEach(async ({ page }) => {
