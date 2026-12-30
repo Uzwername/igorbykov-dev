@@ -1,0 +1,124 @@
+---
+import { Icon } from 'astro-icon/components';
+import { WHATSAPP_URL } from '@/constants/contact';
+import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
+import { urlPath } from '@/utils/url';
+import { traceQrCode } from '@/utils/qr';
+import Layout from '@/layouts/Layout.astro';
+import QrCode from '@/components/QrCode.astro';
+import ExternalLink from '@/components/ExternalLink.astro';
+import cv from '@/data/cv/structured/cv.json';
+import type { CvData } from '@/types/cv';
+
+interface Channel {
+  name: string;
+  icon: string;
+  hint: string;
+  href: string;
+  address: string;
+  /** One of my own profiles: linked with `rel="me"`. */
+  isProfile?: boolean;
+}
+
+const {
+  profile: {
+    contact: { email, phone, linkedin },
+  },
+} = cv as CvData;
+
+const channels: Channel[] = [
+  {
+    name: 'WhatsApp',
+    icon: 'mdi:whatsapp',
+    hint: 'Best for a quick question',
+    href: WHATSAPP_URL,
+    address: phone,
+  },
+  {
+    name: 'Email',
+    icon: 'mdi:email-outline',
+    hint: 'Best for briefs & anything detailed',
+    href: `mailto:${email}`,
+    address: email,
+  },
+  {
+    name: 'LinkedIn',
+    icon: 'mdi:linkedin',
+    hint: "Best for staying on each other's radar",
+    href: linkedin,
+    address: `${urlPath(linkedin)}/`,
+    isProfile: true,
+  },
+];
+
+// `relative` for the heading link's stretched `::after`. Hover & focus are
+// the link's, shown on the whole card.
+const CARD_CLASS_NAME =
+  'border-border bg-canvas has-[a:hover]:border-fg-muted has-[a:focus-visible]:outline-accent relative space-y-1 rounded-md border px-4 py-3 text-sm shadow-sm outline-offset-2 transition-colors has-[a:focus-visible]:outline-2';
+---
+
+<Layout title="Igor Bykov — Contact">
+  <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
+    <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
+      <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
+        #
+      </span>
+      Contact
+    </h1>
+    <p class="text-fg-muted mt-4">
+      Have a project to discuss, a question or think we might have a great
+      collaboration?
+      <br />
+      Drop me a line below and we’ll take it from there.
+    </p>
+    <div class="mt-8 grid gap-24 md:grid-cols-[1fr_auto]">
+      <ul class="space-y-4">
+        {channels.map(({ name, icon, hint, href, address, isProfile }) => {
+          // `mailto:` opens an app, not a site: no new tab.
+          const isExternal = href.startsWith('http');
+          const Link = isExternal ? ExternalLink : 'a';
+
+          return (
+            <li class={CARD_CLASS_NAME}>
+              <h2 class="flex items-center gap-2 font-semibold">
+                {/* Stretched over the whole card by its `::after`. */}
+                <Link
+                  href={href}
+                  rel={isExternal && isProfile ? ['me'] : undefined}
+                  class="flex items-center gap-2 outline-none after:absolute after:inset-0"
+                >
+                  <Icon
+                    name={icon}
+                    aria-hidden="true"
+                    class="text-fg-muted size-4"
+                  />
+                  {name}
+                </Link>
+                {isExternal && (
+                  <Icon
+                    name="mdi:open-in-new"
+                    aria-hidden="true"
+                    class="text-fg-muted ml-auto size-4"
+                  />
+                )}
+              </h2>
+              <p class="text-fg-muted">{hint}</p>
+              {/* Above the stretched link, so it can be selected. */}
+              <p class="relative w-fit cursor-text font-mono break-all">
+                {address}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      <!-- Only for scanning with a phone from a bigger screen: on a phone,
+      the WhatsApp card is the way. -->
+      <QrCode
+        code={traceQrCode(WHATSAPP_URL)}
+        label={`QR code: chat with me on WhatsApp (${WHATSAPP_URL})`}
+        icon="mdi:whatsapp"
+        class="hidden aspect-square h-full w-auto md:block"
+      />
+    </div>
+  </div>
+</Layout>

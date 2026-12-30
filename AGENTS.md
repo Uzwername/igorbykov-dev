@@ -1,6 +1,6 @@
 # Igor Bykov's personal site
 
-Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/cv/`, `/404` and `/under-construction/` exist. Those are live. Nav links to `/freelance`, `/contact` are already in the header/mobile-nav, but those pages don't exist yet and redirect to `/under-construction/` (see "Hosting"). `/writing/` is planned (`.ai/dev/`) but deliberately left out of the nav and redirects until it's closer: it 404s for now.
+Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona). Astro, static output, hosted on **Cloudflare**. **Early stage**: only `/` (homepage), `/projects/`, `/cv/`, `/contact/`, `/404` and `/under-construction/` exist. Those are live. The nav already links to `/freelance`, but that page doesn't exist yet and redirects to `/under-construction/` (see "Hosting"). `/writing/` is planned (`.ai/dev/`) but deliberately left out of the nav and redirects until it's closer: it 404s for now.
 
 ## Source material — read before any content or design work
 
@@ -28,10 +28,10 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 - **No React for simple interactivity.** `ThemeToggle.astro`, `TopNavLogo.astro` are plain Astro components with a small inline `<script>` (bundled as an ES module), not React islands. This keeps simple pages free of the React runtime entirely. Every such script is wrapped `(() => { ... })();` with an early-return guard, and listeners pass `{ passive: true }` unless they must call `preventDefault`.
 - **No flash-of-wrong-theme.** `Layout.astro` has a blocking `<script is:inline>` in `<head>` that resolves the theme (stored → `prefers-color-scheme` fallback) and sets `.dark` on `<html>` _before first paint_. Components then key off theme purely via the `dark:` Tailwind variant (`@custom-variant dark` in `global.css`) — they don't re-read storage in an effect. `is:inline` scripts can't `import`; anything they need from TS is passed in via `define:vars`.
 - **`constants/` / `types/` / `utils/` split**, all under `src/`:
-  - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`.
+  - `constants/theme.ts`, `constants/html.ts` (every DOM element id any script touches), `constants/styles.ts` (shared Tailwind class strings, e.g. `ICON_BUTTON_CLASS_NAME`, `NAV_BAR_PADDING_CLASS_NAME`), `constants/site.ts`, `constants/contact.ts` (`WHATSAPP_URL`).
   - `constants/projects.ts`, `constants/cv.ts` (filter labels).
-  - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`; `types/react.d.ts` adds the `command` / `commandfor` button attributes React's types lack.
-  - `utils/tech.ts` (`rankTechByUsage`: the one place that ranks tech by usage, for the CV-based Tech stack section and both filter pages; callers pick which tech lists to pass), `utils/filters.ts` (shared filter logic: `matchesAny`, `compareNames`, the order of every chip list, and `pickVisibleTech`), `utils/projectFilters.ts` / `utils/jobFilters.ts` (each page's match function), `utils/projects.ts` (`getProjectImage`). All unit-tested except `projects.ts`.
+  - `types/theme.ts`, `types/cv.ts`, `types/projects.ts`, `types/qr.ts`; `types/react.d.ts` adds the `command` / `commandfor` button attributes React's types lack.
+  - `utils/tech.ts` (`rankTechByUsage`: the one place that ranks tech by usage, for the CV-based Tech stack section and both filter pages; callers pick which tech lists to pass), `utils/filters.ts` (shared filter logic: `matchesAny`, `compareNames`, the order of every chip list, and `pickVisibleTech`), `utils/projectFilters.ts` / `utils/jobFilters.ts` (each page's match function), `utils/projects.ts` (`getProjectImage`), `utils/qr.ts` (`traceQrCode`, see "Contact page"). All unit-tested except `projects.ts`.
   - `utils/localStorage.ts` (wraps `window.localStorage`, every call try/catched, never throws), `utils/theme.ts` (`persistTheme`), `utils/html.ts` (`getById` — **throws** if the id isn't found; these ids are hardcoded and always expected to exist, so fail loud rather than silently no-op).
 - **Accessible-name props are required, not optional.** `Emoji.astro` requires `label`; `IconButton.astro` requires `label` and applies it as `aria-label` (its prop type omits `aria-label` from pass-through so there's never two conflicting ways to set it).
 - **Shared values over copy-paste.** e.g. `NAV_BAR_PADDING_CLASS_NAME` is used by both `Header.astro` and `MobileNav.astro` so the two can't silently drift out of visual sync.
@@ -76,7 +76,7 @@ Settled findings, don't redo this investigation:
 ## Hosting (Cloudflare): deploy, redirects & headers
 
 - **Deploy**: Cloudflare **Workers with static assets only** (no Worker script → free & unmetered), configured in `wrangler.jsonc` (`dist/`, `404-page` not-found handling, `auto-trailing-slash`, `igorbykov.dev` as a custom domain). `.github/workflows/ci.yml` runs lint → typecheck → unit → build → E2E on every push/PR and deploys (`pnpm run deploy` = `wrangler deploy`) only on pushes to `main`, uploading the exact `dist/` that passed. Needs repo secrets `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID`. DNS for `igorbykov.dev` is on Cloudflare (registrar: Namecheap); it sends no email, so it has null-MX/SPF `-all`/DMARC `p=reject` records.
-- **Under-construction mode**: `/under-construction/` is a `noindex` page, filtered out of the sitemap in `astro.config.ts`. The built pages are live; `public/_redirects` sends only the nav's unbuilt pages there (`/freelance/`, `/contact/`, each with & without its trailing slash). Any other unknown path gets the real 404 page. **Don't try a `/*` catch-all in `_redirects`**: Cloudflare applies redirects even when a file exists, and "pass-through" rules (`/x /x 200`) were tried and verified live NOT to protect files: CSS, icons, `robots.txt` all got redirected. **To launch a page**, delete its two `_redirects` lines. Once none are left, delete `/under-construction/` itself and its sitemap filter.
+- **Under-construction mode**: `/under-construction/` is a `noindex` page, filtered out of the sitemap in `astro.config.ts`. The built pages are live; `public/_redirects` sends only the nav's unbuilt pages there (now just `/freelance/`, with & without its trailing slash). Any other unknown path gets the real 404 page. **Don't try a `/*` catch-all in `_redirects`**: Cloudflare applies redirects even when a file exists, and "pass-through" rules (`/x /x 200`) were tried and verified live NOT to protect files: CSS, icons, `robots.txt` all got redirected. **To launch a page**, delete its two `_redirects` lines. Once none are left, delete `/under-construction/` itself and its sitemap filter.
 - **Zone config that lives only in the Cloudflare dashboard** (not in this repo). Redirect Rules, in order (only the first match runs, so order matters):
   1. `www → root`: `www.igorbykov.dev/*` → `https://igorbykov.dev/*`, 301. The `www` DNS record is a proxied placeholder (`AAAA 100::`) that only exists so the rule can fire.
 
@@ -106,6 +106,16 @@ Settled findings, don't redo this investigation:
 - Jobs are `JobEntry.astro` (title, date range, company · hours · contract, achievements, first 5 tech via `TechTags`), in `cv.json` order. Filters: Hours, Contract (pick-one), Tech, Industry (any of; a job's industries are its company's). Only values some job has are offered.
 - The "Jobs" heading, `Education.astro` and `CvAside.astro` (the PDF's sidebar sections in the PDF's order: contact incl. phone, profiles with `rel="me"`, main tech, contributions, up next, personality, languages) are also slots of `JobsExplorer`, because `FilterPanel` lays them out: aside on the left from `md` up, starting level with the heading; after everything below that.
 - The heading's Download PDF button opens `/cv-igor-bykov.pdf` in a new tab.
+
+## Contact page (`/contact/`)
+
+- **No form** in this first iteration, on purpose: it's the most work for the least real-world value. `structure.txt`'s form (one-off / long-term switch + helper text) is still the plan if one is ever added.
+- **Layout**: from `md` up, a `1fr auto` grid: the channel cards (WhatsApp, Email, LinkedIn, one per `channels` entry) stacked on the left, taking all the spare width, and the WhatsApp QR code on the right, square and as tall as the card column (`aspect-square h-full`). One column on phones, where the QR code is hidden: the WhatsApp card is the way there. Tried and dropped: plain label + link lines (too dull), cards with an action button each (a card only stands for a URL, so the card is the link), and the QR code inside or beside the WhatsApp card (it can't line up with the other cards).
+- **Cards**: the heading's link is stretched over the whole card by its `::after`; the card shows its hover & `focus-visible` via `has-[a:…]`. Each card shows where it leads (`address`: the phone number, the email, the LinkedIn path) as text positioned above that overlay, so it can be selected and copied: a card that was one big `<a>` made the email impossible to copy.
+- `WHATSAPP_URL` (`constants/contact.ts`) is derived from `profile.contact.phone` in `cv.json` (non-digits stripped, as wa.me wants), so the number lives in one place.
+- **QR code** (`QrCode.astro` + `traceQrCode` in `utils/qr.ts`, on top of `uqr`'s module grid): inline SVG drawn at build time, so no client JS and no image file. Rounded corner squares (drawn separately, left out of the module path), the WhatsApp icon (`is:inline`) in a hole in the middle, the spec's 4-module quiet zone and a `border-border` so its edge shows on the light theme's white page. It has a required `label`, rendered as `role="img"` + `aria-label`.
+- The middle icon relies on error correction H. Its hole is 13 of 33 modules wide (~15% of the code): checked by rendering and decoding with jsQR, which failed at 15 modules (~21%). Re-check like that after changing the URL, `LOGO_RATIO` or the quiet zone.
+- Its colours are `--color-qr-fg` / `--color-qr-bg`, which `.dark` deliberately never overrides: not every scanner reads an inverted code.
 
 ## Recommendations (`src/data/recommendations/structured/recommendations.json` + `src/types/recommendations.ts`)
 
@@ -206,8 +216,7 @@ Template conventions (`ghtml`):
 
 ## Not yet built
 
-- Pages: `/freelance/`, `/contact/`, later `/writing/` (not linked anywhere yet)
-- Per-page og:images & descriptions (every page currently shares the default card and `SITE_DESCRIPTION`)
+- Pages: `/freelance/`, later `/writing/` (not linked anywhere yet)- Per-page og:images & descriptions (every page currently shares the default card and `SITE_DESCRIPTION`)
 
 ## Development
 

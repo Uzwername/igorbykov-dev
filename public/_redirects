@@ -8,8 +8,6 @@
 # so CSS, icons etc. got redirected too.
 /freelance     /under-construction/    302
 /freelance/    /under-construction/    302
-/contact       /under-construction/    302
-/contact/      /under-construction/    302
 
 # Short, shareable CV link. Redirects instead of serving the file under this
 # name because some browsers ignore `Content-Disposition` filenames for inline
