@@ -7,6 +7,8 @@
   "compatibility_date": "2026-10-22",
   // Cloudflare creates the DNS record & certificate for this on deploy.
   "routes": [{ "pattern": "igorbykov.dev", "custom_domain": true }],
+  // No `*.workers.dev` copy of the site: the custom domain is its only home.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     // Serves `dist/404.html` (with a 404 status) for unknown paths.
