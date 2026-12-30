@@ -4,9 +4,9 @@ import { THEME_TOGGLE_ID } from '@/constants/html';
 import IconButton from '@/components/IconButton.astro';
 ---
 
-<!-- Header icons are `is:inline`: astro-icon counts inline icons too, and pages
+{/* Header icons are `is:inline`: astro-icon counts inline icons too, and pages
      render before the layout, so a page's inline copy would swallow the
-     header's `<symbol>`. -->
+     header's `<symbol>`. */}
 <IconButton id={THEME_TOGGLE_ID} label="Toggle theme">
   <Icon
     is:inline

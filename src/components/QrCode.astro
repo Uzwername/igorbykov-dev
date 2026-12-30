@@ -20,8 +20,8 @@ const {
 } = Astro.props;
 ---
 
-<!-- Always dark on light, whatever the theme (see `--color-qr-*`). The border
-marks its edge on a light page, whose canvas is the same white. -->
+{/* Always dark on light, whatever the theme (see `--color-qr-*`). The border
+marks its edge on a light page, whose canvas is the same white. */}
 <svg
   viewBox={`0 0 ${size} ${size}`}
   role="img"
@@ -32,7 +32,7 @@ marks its edge on a light page, whose canvas is the same white. -->
   <path d={path} shape-rendering="crispEdges" class="fill-qr-fg" />
   {finders.map(({ x, y }) => (
     <>
-      <!-- A 1-module ring: its stroke is centred on the rect's edge. -->
+      {/* A 1-module ring: its stroke is centred on the rect's edge. */}
       <rect
         x={x + 0.5}
         y={y + 0.5}
@@ -52,9 +52,9 @@ marks its edge on a light page, whose canvas is the same white. -->
       />
     </>
   ))}
-  <!-- `is:inline`: a deduped icon's `<use>` would point at a `<symbol>`
+  {/* `is:inline`: a deduped icon's `<use>` would point at a `<symbol>`
   elsewhere on the page. Half a module of light around it, so it doesn't
-  touch the modules. -->
+  touch the modules. */}
   <Icon
     is:inline
     name={icon}

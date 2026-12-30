@@ -57,9 +57,9 @@ const filterData: JobFilterData[] = jobs.map(
         <span class="sr-only">{NEW_TAB_HINT}</span>
       </LinkButton>
     </div>
-    <!-- The Jobs heading, Education & the aside go into the island's layout,
+    {/* The Jobs heading, Education & the aside go into the island's layout,
     so the heading sits below the filter toolbar & the aside starts level
-    with it. -->
+    with it. */}
     <JobsExplorer client:load jobs={filterData}>
       <SectionHeading slot="heading" id="jobs-heading">
         Jobs

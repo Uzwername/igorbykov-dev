@@ -22,14 +22,14 @@ const { navItems } = Astro.props;
 const DIALOG_CLASS_NAME = `${SLIDE_IN_DIALOG_CLASS_NAME} xs:w-60 xs:border-l right-0 left-auto translate-x-full starting:open:translate-x-full`;
 ---
 
-<!--
+{/*
   Same as the filter panels: a modal `<dialog>` that opens & closes without
   JS (Invoker Commands, `closedby="any"` for the backdrop; polyfilled in
   DialogPolyfills.astro). `showModal` moves focus to the close button & back
   to the hamburger on close. Only the button is `md:hidden`: an open modal in
   a hidden ancestor would leave the page inert with nothing to close.
   Icons are `is:inline`, like ThemeToggle's (see there).
--->
+*/}
 <IconButton
   label="Open menu"
   command="show-modal"
@@ -53,7 +53,7 @@ const DIALOG_CLASS_NAME = `${SLIDE_IN_DIALOG_CLASS_NAME} xs:w-60 xs:border-l rig
       <Icon is:inline name="mdi:close" aria-hidden="true" class="size-4" />
     </IconButton>
   </div>
-  <!-- Fills the rest, so only the backdrop is the dialog itself (polyfill). -->
+  {/* Fills the rest, so only the backdrop is the dialog itself (polyfill). */}
   <nav aria-label="Main" class="flex-1 overflow-y-auto">
     <ul class="flex flex-col gap-4 px-6 py-6 text-sm">
       {navItems.map((item) => (

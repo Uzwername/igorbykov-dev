@@ -100,8 +100,8 @@ const sections: { heading: string; items: Item[] }[] = [
   {sections.map(({ heading, items }) => (
     <section class="py-4 first:pt-0 last:pb-0">
       <h2 class="mb-2 font-semibold">{heading}</h2>
-      <!-- Labelled entries (contacts, profiles) get room between them like the
-      PDF's blank lines; plain lists get dots. -->
+      {/* Labelled entries (contacts, profiles) get room between them like the
+      PDF's blank lines; plain lists get dots. */}
       <ul
         class:list={[
           items.some(({ label }) => label)

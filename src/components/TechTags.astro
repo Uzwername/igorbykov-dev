@@ -22,7 +22,7 @@ const hiddenTech = techStack.slice(shownCount);
   {Boolean(hiddenTech.length) && (
     <li class={TAG_CLASS_NAME} title={hiddenTech.join(', ')}>
       + {hiddenTech.length} more
-      <!-- The tooltip never reaches screen readers, keyboards or touch. -->
+      {/* The tooltip never reaches screen readers, keyboards or touch. */}
       <span class="sr-only">: {hiddenTech.join(', ')}</span>
     </li>
   )}
