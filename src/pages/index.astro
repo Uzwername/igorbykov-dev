@@ -1,7 +1,12 @@
 ---
 import { Schema } from 'astro-seo-schema';
 import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
-import { SITE_PORTRAIT_PATH, SITE_URL } from '@/constants/site';
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_LOCALE,
+  SITE_PORTRAIT_PATH,
+} from '@/constants/site';
 import Layout from '@/layouts/Layout.astro';
 import About from '@/components/About.astro';
 import TechStack from '@/components/TechStack.astro';
@@ -11,17 +16,21 @@ import Recommendations from '@/components/Recommendations.astro';
 import FeaturedProjects from '@/components/FeaturedProjects.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
-import type { Person, WithContext } from 'schema-dts';
+import type { Person, WebSite, WithContext } from 'schema-dts';
 
 const { profile } = cv as CvData;
 
 const title = 'Igor Bykov — Senior full stack software engineer';
 
+const homeUrl = new URL('/', SITE_URL).href;
+const personId = `${homeUrl}#person`;
+
 const person: WithContext<Person> = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: profile.name,
-  url: SITE_URL,
+  url: homeUrl,
   image: new URL(SITE_PORTRAIT_PATH, SITE_URL).href,
   jobTitle: 'Senior full stack software engineer',
   email: `mailto:${profile.contact.email}`,
@@ -38,10 +47,21 @@ const person: WithContext<Person> = {
     profile.contact.devTo,
   ],
 };
+
+// Lets Google show the site's name (not just its domain) in results.
+const website: WithContext<WebSite> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: homeUrl,
+  inLanguage: SITE_LOCALE,
+  author: { '@id': personId },
+};
 ---
 
 <Layout title={title}>
   <Schema slot="head" item={person} />
+  <Schema slot="head" item={website} />
   <div class={`space-y-16 px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
     <h1 class="sr-only">{title}</h1>
     <About />
