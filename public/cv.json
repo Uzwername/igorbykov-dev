@@ -54,16 +54,16 @@
       "Self-taught"
     ],
     "mainTech": [
-      "TypeScript, JavaScript",
-      "React",
-      "Node.js, Express, NestJS",
+      "React, React Native, Next.js",
+      "Express, NestJS",
+      "Expo, Capacitor, Node.js",
+      "Jest, Playwright",
+      "TypeScript, JavaScript, Python",
       "REST, GraphQL",
-      "Next.js, Remix",
-      "AWS, GCP, Heroku",
-      "Docker, Terraform",
       "PostgreSQL, MySQL, SQLite",
       "Firebase, DynamoDB, MongoDB",
-      "PHP",
+      "Docker, Terraform",
+      "AWS, GCP, Heroku",
       "Claude Code"
     ],
     "openSourceContributions": [
@@ -102,7 +102,7 @@
     {
       "id": "freelanceWebDevelopment",
       "name": "Freelance",
-      "industry": ["Various (freelance)"],
+      "industry": ["E-commerce", "Financial Services", "FinTech", "SaaS"],
       "website": null
     },
     {
@@ -120,19 +120,19 @@
     {
       "id": "devo",
       "name": "Devo",
-      "industry": ["Cybersecurity", "Data Analytics"],
+      "industry": ["Cybersecurity", "Data Analytics", "SaaS"],
       "website": "https://www.devo.com"
     },
     {
       "id": "opticksSecurity",
       "name": "Opticks Security",
-      "industry": ["Cybersecurity", "AdTech"],
+      "industry": ["Cybersecurity", "AdTech", "SaaS"],
       "website": "https://optickssecurity.com"
     },
     {
       "id": "modelmanagement",
       "name": "ModelManagement",
-      "industry": ["Fashion", "Modelling", "Marketplace"],
+      "industry": ["Fashion", "Modelling"],
       "website": "https://www.modelmanagement.com"
     },
     {
