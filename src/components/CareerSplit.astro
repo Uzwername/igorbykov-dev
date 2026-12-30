@@ -38,11 +38,11 @@ const getTotalSeconds = (contractType: ContractType) =>
 
 // Average year & month, so whole seconds split evenly.
 const UNITS = [
-  { unit: 'y', iso: 'Y', seconds: 31_557_600 },
-  { unit: 'mo', iso: 'M', seconds: 2_629_800 },
-  { unit: 'd', iso: 'D', seconds: 86_400 },
-  { unit: 'h', iso: 'H', seconds: 3_600 },
-  { unit: 'm', iso: 'M', seconds: 60 },
+  { unit: 'y', seconds: 31_557_600 },
+  { unit: 'mo', seconds: 2_629_800 },
+  { unit: 'd', seconds: 86_400 },
+  { unit: 'h', seconds: 3_600 },
+  { unit: 'm', seconds: 60 },
 ] as const;
 
 // GitHub-style run time, e.g. "10y 7mo 14d 0h 30m 23s". cv.json dates are
@@ -50,22 +50,20 @@ const UNITS = [
 // random: otherwise both jobs would always show the same ones.
 const getDuration = (totalSeconds: number) => {
   let rest = Math.floor(totalSeconds);
-  const parts = [
-    ...UNITS.map(({ unit, iso, seconds }) => {
-      const value = Math.floor(rest / seconds);
-      rest -= value * seconds;
+  const parts = UNITS.map(({ unit, seconds }) => {
+    const value = Math.floor(rest / seconds);
+    rest -= value * seconds;
 
-      return { unit, iso, value };
-    }),
-    { unit: 's', iso: 'S', value: Math.floor(Math.random() * 60) },
-  ];
-  const toIso = (isoParts: typeof parts) =>
-    isoParts.map(({ iso, value }) => `${value}${iso}`).join('');
-
+    return { unit, value };
+  });
+  const randomSeconds = Math.floor(Math.random() * 60);
   return {
-    label: parts.map(({ unit, value }) => `${value}${unit}`).join(' '),
-    // ISO 8601: years, months & days, then T and the time.
-    iso: `P${toIso(parts.slice(0, 3))}T${toIso(parts.slice(3))}`,
+    label: [...parts, { unit: 's', value: randomSeconds }]
+      .map(({ unit, value }) => `${value}${unit}`)
+      .join(' '),
+    // HTML durations can't hold years or months (they've no fixed length),
+    // so it's all in seconds, the random ones swapped in, as on the label.
+    iso: `PT${Math.floor(totalSeconds) - rest + randomSeconds}S`,
   };
 };
 
@@ -99,11 +97,11 @@ const PORT_CLASS_NAME =
       aria-hidden="true"
       class={`${PORT_CLASS_NAME} relative md:mx-auto`}
     ></div>
-    <!-- Desktop: one line down from the start, then a fork into both jobs. -->
+    {/* Desktop: one line down from the start, then a fork into both jobs. */}
     <div aria-hidden="true" class="relative hidden h-10 md:block">
       <div class={`${VERTICAL_LINE_CLASS_NAME} top-0 left-1/2 h-1/2`}></div>
       <div class="border-border absolute top-1/2 right-[calc((100%-1.5rem)/4)] bottom-0 left-[calc((100%-1.5rem)/4)] rounded-t-lg border-x-2 border-t-2">
-        <!-- left-px/right-px: centred on the 2px borders, not their outer edge. -->
+        {/* left-px/right-px: centred on the 2px borders, not their outer edge. */}
         <div
           class={`${PORT_CLASS_NAME} absolute bottom-0 left-px -translate-x-1/2 translate-y-1/2`}
         ></div>
