@@ -22,18 +22,20 @@ const navItems = [
   >
     <TopNavLogo />
     <div class="flex items-center gap-4">
-      <ul class="hidden gap-6 text-sm md:flex">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="text-fg-muted hover:text-fg transition-colors"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex gap-6 text-sm">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-fg-muted hover:text-fg transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <ThemeToggle />
       <MobileNav navItems={navItems} />
     </div>

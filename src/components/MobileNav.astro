@@ -54,16 +54,18 @@ const DIALOG_CLASS_NAME = `${SLIDE_IN_DIALOG_CLASS_NAME} xs:w-60 xs:border-l rig
     </IconButton>
   </div>
   <!-- Fills the rest, so only the backdrop is the dialog itself (polyfill). -->
-  <ul class="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-6 text-sm">
-    {navItems.map((item) => (
-      <li>
-        <a
-          href={item.href}
-          class="text-fg-muted hover:text-fg block transition-colors"
-        >
-          {item.label}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <nav aria-label="Main" class="flex-1 overflow-y-auto">
+    <ul class="flex flex-col gap-4 px-6 py-6 text-sm">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="text-fg-muted hover:text-fg block transition-colors"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </dialog>
