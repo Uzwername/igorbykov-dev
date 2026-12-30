@@ -1,3 +1,5 @@
+import type { DateRange } from '@/types/dates';
+
 /**
  * Initials of a name, upper-cased: "Albert Trullols Baena" -> "AB". Only the
  * first & last words count, so they fit an avatar circle.
@@ -11,39 +13,28 @@ export const pickInitials = (name: string): string => {
   return initials.toLocaleUpperCase();
 };
 
-/**
- * A year range, en-dashed: "2021–2024", "2023" for a single year,
- * "Since 2025" when ongoing (`endYear` null).
- */
-export const formatYearRange = (
-  startYear: number,
-  endYear: number | null,
-): string => {
-  if (endYear === startYear) {
-    return String(startYear);
-  }
-
-  if (!endYear) {
-    return `Since ${startYear}`;
-  }
-
-  return `${startYear}–${endYear}`;
-};
-
-// "2023-09" -> "09/2023"
-const formatYearMonth = (yearMonth: string) => {
-  return yearMonth.split('-').reverse().join('/');
+/** A year or a cv.json month: "2023" -> "2023", "2023-09" -> "09/2023". */
+export const formatDate = (date: string): string => {
+  return date.split('-').reverse().join('/');
 };
 
 /**
- * A month range as on the CV, en-dashed: "09/2023 – 01/2025",
- * "09/2023 – present" when ongoing (`endDate` null).
+ * Plain-text `DateRange.astro`, for the CV PDF: "09/2023 – 01/2025",
+ * "09/2026 – present" when ongoing, "2023" when it starts & ends there.
+ * Compact: "2021–2024", "Since 2025".
  */
-export const formatMonthRange = (
-  startDate: string,
-  endDate: string | null,
-): string => {
-  const end = endDate ? formatYearMonth(endDate) : 'present';
+export const formatDateRange = ({ start, end, compact }: DateRange): string => {
+  if (end === start) {
+    return formatDate(start);
+  }
 
-  return `${formatYearMonth(startDate)} – ${end}`;
+  if (end === null) {
+    return compact
+      ? `Since ${formatDate(start)}`
+      : `${formatDate(start)} – present`;
+  }
+
+  const separator = compact ? '–' : ' – ';
+
+  return formatDate(start) + separator + formatDate(end);
 };

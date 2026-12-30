@@ -1,8 +1,8 @@
 ---
 import { CV_ENTRY_CLASS_NAME } from '@/constants/styles';
 import { CONTRACT_TYPE_LABELS, EMPLOYMENT_TYPE_LABELS } from '@/constants/cv';
-import { formatMonthRange } from '@/utils/text';
 import TechTags from '@/components/TechTags.astro';
+import DateRange from '@/components/DateRange.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import type { CvCompany, CvPosition } from '@/types/cv';
 
@@ -38,7 +38,7 @@ const meta = [
   <header class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
     <h3 class="text-base font-semibold">{title}</h3>
     <p class="text-fg-muted font-mono">
-      {formatMonthRange(startDate, endDate)}
+      <DateRange start={startDate} end={endDate} />
     </p>
   </header>
   <p class="text-fg-muted mt-0.5">

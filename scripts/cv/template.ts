@@ -2,6 +2,7 @@
 // ghtml escapes every `${…}`; `!${…}` embeds already-rendered HTML (nested `html` calls).
 
 import { html } from 'ghtml';
+import { formatDateRange } from '@/utils/text';
 import { lastSegment, urlPath } from '@/utils/url';
 import type data from '@/data/cv/structured/cv.json';
 
@@ -20,11 +21,6 @@ export interface Layout {
     footer?: boolean;
   }[];
 }
-
-// "2023-09" -> "09/2023", null -> "present"
-const formatDate = (ym: string | null) =>
-  ym ? ym.split('-').reverse().join('/') : 'present';
-const year = (ym: string) => ym.slice(0, 4);
 
 const fail = (message: string): never => {
   throw new Error(`Layout error: ${message}`);
@@ -59,7 +55,7 @@ const entry = (
     [
       title,
       company.name,
-      `${formatDate(startDate)} - ${formatDate(endDate)}`,
+      formatDateRange({ start: startDate, end: endDate }),
     ].join(' | '),
     achievements.length ? list(achievements) : '',
   );
@@ -130,7 +126,7 @@ const blocks = {
         education.map(
           ({ degree, institution, startDate, endDate }) =>
             html`${degree}<br />${institution},
-              ${year(startDate)}–${year(endDate)}`,
+              ${formatDateRange({ start: startDate, end: endDate })}`,
         ),
         { raw: true },
       ),

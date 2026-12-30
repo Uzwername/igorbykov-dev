@@ -2,19 +2,19 @@
 import { SITE_LAUNCH_YEAR } from '@/constants/site';
 import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
 import Emoji from '@/components/Emoji.astro';
+import DateRange from '@/components/DateRange.astro';
 
-const currentYear = new Date().getFullYear();
-const copyrightYears =
-  currentYear === SITE_LAUNCH_YEAR
-    ? `${SITE_LAUNCH_YEAR}`
-    : `${SITE_LAUNCH_YEAR} – ${currentYear}`;
+const currentYear = String(new Date().getFullYear());
 ---
 
 <footer class="border-border border-t">
   <div
     class={`text-fg-muted space-y-1 px-3 py-8 text-center text-sm sm:text-left ${PAGE_CONTAINER_CLASS_NAME}`}
   >
-    <p class="font-mono">&copy; {copyrightYears} Igor Bykov</p>
+    <p class="font-mono">
+      &copy; <DateRange start={String(SITE_LAUNCH_YEAR)} end={currentYear} />{' '}
+      Igor Bykov
+    </p>
     <p>
       Made with <Emoji emoji="❤️" label="love" /> and AI from all around the
       globe.

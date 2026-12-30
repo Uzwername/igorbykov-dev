@@ -5,9 +5,9 @@ import {
   CODE_LICENSE_TYPE_LABELS,
   CONTRIBUTION_TYPE_LABELS,
 } from '@/constants/projects';
-import { formatYearRange } from '@/utils/text';
 import { getProjectImage } from '@/utils/projects';
 import TechTags from '@/components/TechTags.astro';
+import DateRange from '@/components/DateRange.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import type { Project } from '@/types/projects';
 
@@ -29,9 +29,9 @@ const {
   },
 } = Astro.props;
 
-// Closed source is the default, so only open source is worth a mention.
+// After the years. Closed source is the default, so only open source is
+// worth a mention.
 const meta = [
-  formatYearRange(startYear, endYear),
   CONTRIBUTION_TYPE_LABELS[contributionType],
   codeLicenseType === 'open' ? CODE_LICENSE_TYPE_LABELS.open : null,
 ].filter(Boolean);
@@ -74,9 +74,14 @@ const Box = url ? ExternalLink : 'div';
     </h3>
     <p class="text-fg-muted">{description}</p>
     <p class="text-fg-muted mt-auto pt-2 font-mono text-xs">
-      {meta.join(' · ')}
+      <DateRange
+        compact
+        start={String(startYear)}
+        end={endYear === null ? null : String(endYear)}
+      />
+      {meta.map((item) => ` · ${item}`)}
     </p>
-    <!-- `mt-4` + the column's `gap-1` = the CV's `mt-5` above its tags. -->
+    {/* `mt-4` + the column's `gap-1` = the CV's `mt-5` above its tags. */}
     <TechTags techStack={techStack} shownCount={3} class="mt-4" />
   </div>
 </Box>

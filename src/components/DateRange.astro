@@ -1,0 +1,41 @@
+---
+import { formatDate } from '@/utils/text';
+import RangeSeparator from '@/components/RangeSeparator.astro';
+import type { DateRange } from '@/types/dates';
+
+// The same rules as `formatDateRange` (utils/text.ts), which the CV PDF uses.
+
+type Props = DateRange;
+
+const { start, end, compact } = Astro.props;
+
+const isOngoing = end === null;
+const isSinglePeriod = end === start;
+const isRange = !isOngoing && !isSinglePeriod;
+---
+
+{/* "2023" */}
+{isSinglePeriod && <time datetime={start}>{formatDate(start)}</time>}
+
+{/* "09/2026 – present" or "Since 2025" when compact */}
+{isOngoing && (
+  <>
+    {compact && 'Since '}
+    <time datetime={start}>{formatDate(start)}</time>
+    {!compact && (
+      <>
+        <RangeSeparator />
+        present
+      </>
+    )}
+  </>
+)}
+
+{/* "09/2023 – 01/2025" or "2021–2024" when compact */}
+{isRange && (
+  <>
+    <time datetime={start}>{formatDate(start)}</time>
+    <RangeSeparator compact={compact} />
+    <time datetime={end}>{formatDate(end)}</time>
+  </>
+)}

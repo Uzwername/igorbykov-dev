@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** "2021–2024" instead of "2021 – 2024". */
+  compact?: boolean | undefined;
+}
+
+const { compact } = Astro.props;
+---
+
+{/* Screen readers often skip a dash, reading "2021 – 2024" as "2021 2024". */}
+<span aria-hidden="true">{compact ? '–' : ' – '}</span>
+<span class="sr-only"> to </span>
