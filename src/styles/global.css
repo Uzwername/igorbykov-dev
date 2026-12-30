@@ -5,6 +5,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The page's last scroll went down. Chromium only (`scroll-state()`); elsewhere it never matches. */
+@custom-variant scrolled-down {
+  @container scroll-state(scrolled: bottom) {
+    @slot;
+  }
+}
+
 @theme {
   --breakpoint-xs: 20rem;
 
@@ -31,6 +38,11 @@
 }
 
 @layer base {
+  /* Makes the root scroller queryable by `scrolled-down:`. */
+  html {
+    container-type: scroll-state;
+  }
+
   body {
     @apply bg-canvas text-fg font-sans antialiased;
   }
