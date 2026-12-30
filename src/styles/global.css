@@ -25,6 +25,10 @@
   --color-border: #DDE1E6;
   --color-accent: #1A7F5A;
   --color-accent-emphasis: #14603F;
+
+  /* Never overridden in `.dark`: not every scanner reads an inverted QR code. */
+  --color-qr-fg: #000;
+  --color-qr-bg: #FFF;
 }
 
 .dark {

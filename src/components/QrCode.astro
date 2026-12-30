@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { QrCode } from '@/types/qr';
+
+interface Props {
+  code: QrCode;
+  /** Its accessible name, e.g. what scanning it opens. */
+  label: string;
+  /** Drawn over the hole `traceQrCode` leaves in the middle. */
+  icon: string;
+  /** Layout only (size, visibility…). */
+  class?: string;
+}
+
+const {
+  code: { size, path, finders, logo },
+  label,
+  icon,
+  class: className,
+} = Astro.props;
+---
+
+<!-- Always dark on light, whatever the theme (see `--color-qr-*`). The border
+marks its edge on a light page, whose canvas is the same white. -->
+<svg
+  viewBox={`0 0 ${size} ${size}`}
+  role="img"
+  aria-label={label}
+  class:list={['border-border rounded-xl border', className]}
+>
+  <rect width={size} height={size} class="fill-qr-bg" />
+  <path d={path} shape-rendering="crispEdges" class="fill-qr-fg" />
+  {finders.map(({ x, y }) => (
+    <>
+      <!-- A 1-module ring: its stroke is centred on the rect's edge. -->
+      <rect
+        x={x + 0.5}
+        y={y + 0.5}
+        width="6"
+        height="6"
+        rx="1.5"
+        stroke-width="1"
+        class="stroke-qr-fg fill-none"
+      />
+      <rect
+        x={x + 2}
+        y={y + 2}
+        width="3"
+        height="3"
+        rx="0.75"
+        class="fill-qr-fg"
+      />
+    </>
+  ))}
+  <!-- `is:inline`: a deduped icon's `<use>` would point at a `<symbol>`
+  elsewhere on the page. Half a module of light around it, so it doesn't
+  touch the modules. -->
+  <Icon
+    is:inline
+    name={icon}
+    aria-hidden="true"
+    x={logo.start + 0.5}
+    y={logo.start + 0.5}
+    width={logo.size - 1}
+    height={logo.size - 1}
+    class="text-qr-fg"
+  />
+</svg>
