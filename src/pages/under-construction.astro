@@ -1,18 +1,12 @@
 ---
 import {
-  TEXT_LINK_CLASS_NAME,
   OPENING_MEDIA_CLASS_NAME,
   PAGE_CONTAINER_CLASS_NAME,
 } from '@/constants/styles';
 import Layout from '@/layouts/Layout.astro';
 import LinkButton from '@/components/LinkButton.astro';
-import ExternalLink from '@/components/ExternalLink.astro';
-import cv from '@/data/cv/structured/cv.json';
 // `?url` makes Vite emit the file with a hashed `/_astro/` name (Astro has no video component).
 import underConstructionVideo from '@/assets/under-construction.mp4?url';
-import type { CvData } from '@/types/cv';
-
-const { profile } = cv as CvData;
 ---
 
 <Layout title="Igor Bykov — Under construction" noIndex>
@@ -31,22 +25,13 @@ const { profile } = cv as CvData;
     <h1 class="mt-8 text-2xl font-semibold">This page is under construction</h1>
     <p class="mt-1">
       Something great is being built here, so check back soon! In the meantime,
-      feel free to have a look at{' '}
-      <ExternalLink
-        href={profile.contact.linkedin}
-        rel={['me']}
-        class={TEXT_LINK_CLASS_NAME}
-      >
-        my LinkedIn
-      </ExternalLink>{' '}
-      or{' '}
-      <a href={`mailto:${profile.contact.email}`} class={TEXT_LINK_CLASS_NAME}>
-        drop me an email
-      </a>
-      .
+      feel free to jot me a line.
     </p>
     <div class="mt-6 flex flex-wrap gap-4">
       <LinkButton href="/">Go home</LinkButton>
+      <LinkButton href="/contact/" variant="secondary">
+        Let's talk
+      </LinkButton>
     </div>
   </section>
 </Layout>
