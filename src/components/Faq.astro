@@ -1,0 +1,126 @@
+---
+import FaqItem from '@/components/FaqItem.astro';
+import LinkButton from '@/components/LinkButton.astro';
+import HashHeading from '@/components/HashHeading.astro';
+---
+
+<section aria-labelledby="faq-heading">
+  <HashHeading level={2} id="faq-heading">
+    FAQ
+  </HashHeading>
+  <div class="border-border bg-surface divide-border mt-4 divide-y rounded-md border shadow-sm">
+    <FaqItem question="What’s the pricing model?">
+      <p>
+        No fixed formula. Hourly, per-project, retainer, whatever fits the work
+        and what you’re comfortable with. The only thing that matters to me is
+        that it works well for both of us.
+      </p>
+    </FaqItem>
+    <FaqItem question="Why not an agency?">
+      <p>
+        Agencies tend to shine on well-defined, well-scoped work. They also
+        scale capacity well, which helps with tight deadlines or bigger
+        initiatives.
+      </p>
+      <p>
+        I tend to be a better fit when uncertainty is high, the idea is still
+        raw or the direction isn’t fully clear yet. That usually means working
+        directly with stakeholders, figuring things out as we go, shaping the
+        implementation as the project evolves, splitting it into
+        reasonably-sized tasks, adapting as things change & staying close to the
+        business throughout.
+      </p>
+      <p>
+        If your project sounds more like the first case, an agency might
+        genuinely be a better fit.
+      </p>
+    </FaqItem>
+    <FaqItem question="Do you consider projects with future equity or profit-share?">
+      <p>
+        Sure, if it genuinely excites me and I can see real business potential.
+        Haven’t jumped into one yet, but I’m open to it for the right project.
+      </p>
+    </FaqItem>
+    <FaqItem question="Do you consider NGO/non-profit projects?">
+      <p>
+        Yes, if it’s explicitly non-profit and working toward a good social or
+        educational goal. Depends on my availability at the time, but I’m always
+        glad to hear about these.
+      </p>
+    </FaqItem>
+    <FaqItem question="How can we contract you?">
+      <p>
+        Either a freelance contract with a non-EU entity or a part-time
+        employment contract in Spain. Whichever works better for you.
+      </p>
+    </FaqItem>
+    <FaqItem question="How does the trial work?">
+      <p>
+        We agree on a fixed scope, timeframe, and price upfront, something small
+        & concrete enough to get a real feel for working together. Could be
+        digging into a specific problem, reviewing what’s there or just making
+        some early progress, whatever makes sense for where things stand.
+      </p>
+      <p>
+        If it goes well, we move to a formal contract.
+        <br />
+        Otherwise we figure out a fair way to part ways, refund included.
+      </p>
+    </FaqItem>
+    <FaqItem question="Who owns the code/IP?">
+      <p>
+        You do. We make sure ownership is clearly assigned to you in the
+        contract so that all results are fully yours from day one.
+      </p>
+    </FaqItem>
+    <FaqItem question="What if an emergency happens?">
+      <p>
+        I usually plan for <em>when</em> something breaks, not <em>if</em>.
+        That’s why I automate detection & response wherever possible, so issues
+        get caught and often handled without needing me in the loop right away.
+      </p>
+      <p>
+        I also build in safeguards ahead of time, so stability & fault-tolerance
+        are baked into the work from the start and emergencies stay rare to
+        begin with.
+      </p>
+      <p>
+        When something does slip through, I treat it as a signal to close the
+        gap beyond just the immediate fix.
+      </p>
+    </FaqItem>
+    <FaqItem question="What’s your monthly time commitment?">
+      <p>
+        It varies by project, but usually somewhere around 5–10 hours a week.
+      </p>
+    </FaqItem>
+    <FaqItem question="How do we do meetings?">
+      <p>
+        I tend to keep things async whenever possible. A quick voice message, a
+        short video walkthrough or just writing it out clearly removes
+        coordination overhead entirely and more often than not makes life easier
+        for both of us.
+      </p>
+      <p>
+        If a meeting is absolutely necessary, we could meet outside business
+        hours or on a weekend. Business-hours meetings are much harder to
+        arrange and I can’t really commit to those in advance.
+      </p>
+      <p>
+        Because of the constraints mentioned above, regular or recurring
+        meetings are hardly possible, but in my experience, they can easily be
+        replaced with async communication.
+      </p>
+    </FaqItem>
+    <FaqItem question="Can we meet in-person?">
+      <p>
+        We can definitely have a coffee outside business hours if we happen to
+        be around the same place. Just let me know in advance so that I book
+        time for that!
+      </p>
+    </FaqItem>
+  </div>
+  <div class="mt-6 flex justify-center">
+    <LinkButton href="/contact/">I have a question</LinkButton>
+  </div>
+</section>

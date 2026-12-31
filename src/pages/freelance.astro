@@ -1,0 +1,64 @@
+---
+import {
+  PAGE_CONTAINER_CLASS_NAME,
+  TEXT_LINK_CLASS_NAME,
+} from '@/constants/styles';
+import Faq from '@/components/Faq.astro';
+import Layout from '@/layouts/Layout.astro';
+import TrialCta from '@/components/TrialCta.astro';
+import TechStack from '@/components/TechStack.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import CareerSplit from '@/components/CareerSplit.astro';
+import HashHeading from '@/components/HashHeading.astro';
+import Recommendations from '@/components/Recommendations.astro';
+import FeaturedProjects from '@/components/FeaturedProjects.astro';
+import CollaborationStyle from '@/components/CollaborationStyle.astro';
+---
+
+<Layout title="Igor Bykov — Freelance">
+  <div class={`space-y-16 px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
+    <section>
+      <HashHeading level={1}>
+        Senior Engineer by day, Fractional Lead by night
+      </HashHeading>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          Alongside my{' '}
+          <a href="/cv/" class={TEXT_LINK_CLASS_NAME}>
+            day job
+          </a>
+          , I continuously contribute to a small number of long-term, purely
+          asynchronous collaborations as a fractional lead full stack engineer.
+        </p>
+        <p>
+          I've been involved in some of these projects for 10+ years and had a
+          chance to grow & evolve alongside them.
+        </p>
+        <p>
+          In these projects I tend to act with a very high degree of autonomy
+          based on current business needs & non-technical requirements, deliver
+          high-impact solutions, architect composable systems from disparate
+          parts and heavily influence product shape on all levels.
+        </p>
+        <p>
+          I take deep care, bring practicing senior-level judgment & expertise,
+          and own things end-to-end, whether that means fixing minor CSS issues,
+          coordinating IT teams, defining a long-term roadmap or architecting
+          entire systems.
+        </p>
+      </div>
+    </section>
+    <CareerSplit highlightedSection="freelance" />
+    <TechStack />
+    <div>
+      <CollaborationStyle />
+      <ContactCta class="mt-10" />
+    </div>
+    <FeaturedProjects
+      ids={['topdermal', 'suitaprest', 'topfilLaunch', 'craveKdsKioskOms']}
+    />
+    <TrialCta />
+    <Recommendations ids={['albertTrullolsBaena', 'vladislavMolchanov']} />
+    <Faq />
+  </div>
+</Layout>

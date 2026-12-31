@@ -1,0 +1,35 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  question: string;
+}
+
+const { question } = Astro.props;
+
+// CSS-only open/close: the answer's `::details-content` box slides between
+// 0 and `auto` height (`interpolate-size` makes `auto` animatable), and
+// `content-visibility` flips discretely so it stays visible while closing.
+// Browsers without either just open instantly.
+const ANIMATION_CLASS_NAME = [
+  '[interpolate-size:allow-keywords]',
+  'details-content:h-0 details-content:overflow-clip open:details-content:h-auto',
+  'details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-200',
+  'motion-reduce:details-content:transition-none',
+].join(' ');
+---
+
+<details class={`group ${ANIMATION_CLASS_NAME}`}>
+  <summary class="hover:bg-canvas-subtle flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-medium transition-colors [&::-webkit-details-marker]:hidden">
+    {question}
+    <Icon
+      name="mdi:chevron-down"
+      aria-hidden="true"
+      class="text-fg-muted size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+    />
+  </summary>
+  {/* The answer: one or more paragraphs. */}
+  <div class="space-y-3 px-4 pt-3 pb-4 text-sm leading-relaxed">
+    <slot />
+  </div>
+</details>

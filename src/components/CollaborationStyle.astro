@@ -1,0 +1,56 @@
+---
+import HashHeading from '@/components/HashHeading.astro';
+
+// One card per trait, paragraphs as in content.md.
+const cards = [
+  {
+    title: 'Strong ownership',
+    paragraphs: [
+      'That’s my single, most important core superpower & a deeply embedded personal trait.',
+      'I truly care about the projects I’m involved in, and I can’t help but evolve them purposefully, sustainably and coherently.',
+      "If you’re looking for someone to actually “take care” of your project beyond just shipping features or if you’re fed up with chaotic one-off developments leading to responsibility ping-pong later down the road, we'll likely be a perfect fit.",
+    ],
+  },
+  {
+    title: 'Deep embedding',
+    paragraphs: [
+      'A lead fractional engineer should feel exactly the same as a non-fractional one, with one difference: communication might be more asynchronous, but never lower in quality because of that.',
+      'I collaborate with internal & external teams the same way any employee would. I reach out to stakeholders & other team members directly, regardless of department, when I need something, and I’ll be there for them when they need information, help or support.',
+    ],
+  },
+  {
+    title: 'Clarity & visibility',
+    paragraphs: [
+      'Software development is a team sport, and that’s one of the main reasons I like doing it! As in any team sport, clarity, mutual agreement, alignment & visibility are fundamentals of success.',
+      'I do way more than just “keep you posted.” I proactively seek clarity on business needs & goals, ensure mutual agreement before diving into technicalities, align implementation strategy to best serve the business, provide detailed plans & priorities, and propose ideas, solutions & opportunities as we go.',
+    ],
+  },
+  {
+    title: 'Long-term focus',
+    paragraphs: [
+      'Combining a full-time engineering role with fractional leadership works best when built for the long term. I focus on sustainable, long-running collaborations where limited weekly availability is offset by years of continuity, trust & deep understanding of the project.',
+      'Beyond that, I firmly believe in continuous improvement & iterative progress, which is harder to achieve in shorter-term ventures or urgency-driven initiatives.',
+    ],
+  },
+];
+---
+
+<section aria-labelledby="collaboration-style-heading">
+  <HashHeading level={2} id="collaboration-style-heading">
+    Collaboration style
+  </HashHeading>
+  <ul class="mt-4 grid gap-4 md:grid-cols-2">
+    {cards.map(({ title, paragraphs }) => (
+      <li class="border-border bg-surface rounded-md border shadow-sm">
+        <h3 class="border-border border-b px-4 py-2.5 font-semibold">
+          {title}
+        </h3>
+        <div class="space-y-3 px-4 py-3 text-sm leading-relaxed">
+          {paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

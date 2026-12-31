@@ -5,6 +5,18 @@ import HashHeading from '@/components/HashHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { ContractType, CvData } from '@/types/cv';
 
+type JobType = 'freelance' | 'dayJob';
+
+interface Props {
+  /**
+   * Runs just this job: the other one shows as skipped, GitHub Actions
+   * style, and neither links anywhere (the page is already about it).
+   */
+  highlightedSection?: JobType;
+}
+
+const { highlightedSection } = Astro.props;
+
 // Freelance / Day job, one pair per row, as in content.md.
 const rows = [
   ['Remote', 'Remote'],
@@ -67,21 +79,35 @@ const getDuration = (totalSeconds: number) => {
   };
 };
 
-// Two parallel jobs of one GitHub Actions run, both succeeding.
-const jobs = [
+// Two parallel jobs of one GitHub Actions run, both succeeding (unless one
+// is skipped: see `highlightedSection`).
+const allJobs = [
   {
+    id: 'freelance',
     name: 'Freelance',
     href: '/freelance/',
     duration: getDuration(getTotalSeconds('contractor')),
     steps: rows.map(([freelance]) => freelance),
   },
   {
+    id: 'dayJob',
     name: 'Day job',
     href: '/cv/',
     duration: getDuration(getTotalSeconds('employee')),
     steps: rows.map(([, dayJob]) => dayJob),
   },
-];
+] satisfies { id: JobType }[];
+
+const jobs = allJobs.map((job) => ({
+  ...job,
+  isSkipped: Boolean(highlightedSection && job.id !== highlightedSection),
+}));
+
+// GitHub's job & step status icons.
+const STATUS_ICONS = {
+  success: { name: 'mdi:check-circle', className: 'text-accent' },
+  skipped: { name: 'mdi:cancel', className: 'text-fg-muted' },
+};
 
 // Lines are 2px, so vertical ones are centred on their x with a translate.
 const VERTICAL_LINE_CLASS_NAME = 'bg-border absolute w-0.5 -translate-x-1/2';
@@ -113,57 +139,74 @@ const PORT_CLASS_NAME =
       </div>
     </div>
     <ol class="md:grid md:grid-cols-2 md:gap-6">
-      {jobs.map(({ name, href, duration, steps }, index) => (
-        <li class="group relative pt-6 pl-8 md:p-0">
-          {/* Mobile: the line runs down the left (centred under the 16px start dot) and branches into each job, level with its header (pt-6 + half the header). */}
-          <div aria-hidden="true" class="md:hidden">
-            {index < jobs.length - 1 ? (
-              <>
-                <div class={`${VERTICAL_LINE_CLASS_NAME} inset-y-0 left-2`} />
-                <div class="bg-border absolute top-11 left-2 h-0.5 w-6 -translate-y-1/2" />
-              </>
-            ) : (
-              <div class="border-border absolute top-0 left-2 h-[calc(2.75rem+1px)] w-6 -translate-x-px rounded-bl-lg border-b-2 border-l-2" />
-            )}
-            <div
-              class={`${PORT_CLASS_NAME} absolute top-11 left-8 -translate-1/2`}
-            />
-          </div>
-          <article class="border-border bg-surface flex h-full flex-col rounded-md border shadow-sm">
-            <header class="flex min-h-10 flex-wrap items-center gap-x-2 px-3 py-2 text-sm">
-              <Icon
-                name="mdi:check-circle"
-                aria-hidden="true"
-                class="text-accent size-4 shrink-0"
+      {jobs.map(({ name, href, duration, steps, isSkipped }, index) => {
+        const status = STATUS_ICONS[isSkipped ? 'skipped' : 'success'];
+
+        return (
+          <li class="group relative pt-6 pl-8 md:p-0">
+            {/* Mobile: the line runs down the left (centred under the 16px start dot) and branches into each job, level with its header (pt-6 + half the header). */}
+            <div aria-hidden="true" class="md:hidden">
+              {index < jobs.length - 1 ? (
+                <>
+                  <div class={`${VERTICAL_LINE_CLASS_NAME} inset-y-0 left-2`} />
+                  <div class="bg-border absolute top-11 left-2 h-0.5 w-6 -translate-y-1/2" />
+                </>
+              ) : (
+                <div class="border-border absolute top-0 left-2 h-[calc(2.75rem+1px)] w-6 -translate-x-px rounded-bl-lg border-b-2 border-l-2" />
+              )}
+              <div
+                class={`${PORT_CLASS_NAME} absolute top-11 left-8 -translate-1/2`}
               />
-              <h3 class="font-semibold whitespace-nowrap">{name}</h3>
-              <time
-                datetime={duration.iso}
-                class="text-fg-muted ml-auto font-mono text-xs"
-              >
-                {duration.label}
-              </time>
-            </header>
-            <ol class="border-border flex-1 border-t py-1.5 text-sm">
-              {steps.map((step) => (
-                <li class="flex items-center gap-2 px-3 py-1">
-                  <Icon
-                    name="mdi:check-circle"
-                    aria-hidden="true"
-                    class="text-accent size-4 shrink-0"
-                  />
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <div class="border-border border-t px-3 py-2.5">
-              <LinkButton href={href} variant="secondary">
-                Learn more
-              </LinkButton>
             </div>
-          </article>
-        </li>
-      ))}
+            <article
+              class:list={[
+                'border-border bg-surface flex h-full flex-col rounded-md border shadow-sm',
+                isSkipped && 'text-fg-muted',
+              ]}
+            >
+              <header class="flex min-h-10 flex-wrap items-center gap-x-2 px-3 py-2 text-sm">
+                <Icon
+                  name={status.name}
+                  aria-hidden="true"
+                  class={`${status.className} size-4 shrink-0`}
+                />
+                <h3 class="font-semibold whitespace-nowrap">
+                  {name}
+                  {isSkipped && <span class="sr-only">(skipped)</span>}
+                </h3>
+                {/* Skipped jobs never ran, so no duration. */}
+                {!isSkipped && (
+                  <time
+                    datetime={duration.iso}
+                    class="text-fg-muted ml-auto font-mono text-xs"
+                  >
+                    {duration.label}
+                  </time>
+                )}
+              </header>
+              <ol class="border-border flex-1 border-t py-1.5 text-sm">
+                {steps.map((step) => (
+                  <li class="flex items-center gap-2 px-3 py-1">
+                    <Icon
+                      name={status.name}
+                      aria-hidden="true"
+                      class={`${status.className} size-4 shrink-0`}
+                    />
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              {!highlightedSection && (
+                <div class="border-border border-t px-3 py-2.5">
+                  <LinkButton href={href} variant="secondary">
+                    Learn more
+                  </LinkButton>
+                </div>
+              )}
+            </article>
+          </li>
+        );
+      })}
     </ol>
   </div>
 </section>
