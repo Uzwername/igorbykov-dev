@@ -1,9 +1,9 @@
 ---
 import { PROJECT_GRID_CLASS_NAME } from '@/constants/styles';
 import LinkButton from '@/components/LinkButton.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import ProjectsIntro from '@/components/ProjectsIntro.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import projectsData from '@/data/projects/structured/projects.json';
 import type { ProjectId, ProjectsData } from '@/types/projects';
 
@@ -17,9 +17,9 @@ const { projects } = projectsData as ProjectsData;
 ---
 
 <section aria-labelledby="featured-projects-heading">
-  <SectionHeading id="featured-projects-heading">
+  <HashHeading level={2} id="featured-projects-heading">
     Featured projects
-  </SectionHeading>
+  </HashHeading>
   <ProjectsIntro class="mt-4" />
   <ul class={`mt-4 ${PROJECT_GRID_CLASS_NAME}`}>
     {ids.map((id) => (

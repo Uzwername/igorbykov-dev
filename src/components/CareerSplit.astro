@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import LinkButton from '@/components/LinkButton.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { ContractType, CvData } from '@/types/cv';
 
@@ -91,7 +91,9 @@ const PORT_CLASS_NAME =
 ---
 
 <section aria-labelledby="career-split-heading">
-  <SectionHeading id="career-split-heading">Career split</SectionHeading>
+  <HashHeading level={2} id="career-split-heading">
+    Career split
+  </HashHeading>
   <div class="mt-4">
     <div
       aria-hidden="true"
@@ -127,7 +129,7 @@ const PORT_CLASS_NAME =
               class={`${PORT_CLASS_NAME} absolute top-11 left-8 -translate-1/2`}
             />
           </div>
-          <article class="border-border bg-canvas flex h-full flex-col rounded-md border shadow-sm">
+          <article class="border-border bg-surface flex h-full flex-col rounded-md border shadow-sm">
             <header class="flex min-h-10 flex-wrap items-center gap-x-2 px-3 py-2 text-sm">
               <Icon
                 name="mdi:check-circle"

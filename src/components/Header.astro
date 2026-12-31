@@ -1,5 +1,6 @@
 ---
 import {
+  NAV_LINK_CLASS_NAME,
   NAV_BAR_PADDING_CLASS_NAME,
   PAGE_CONTAINER_CLASS_NAME,
 } from '@/constants/styles';
@@ -7,16 +8,22 @@ import MobileNav from '@/components/MobileNav.astro';
 import TopNavLogo from '@/components/TopNavLogo.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 
+const { pathname } = Astro.url;
+
+// Home only matches itself; other items also match their subpages.
+const isCurrentPage = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/freelance/', label: 'Freelance' },
   { href: '/projects/', label: 'Projects' },
   { href: '/cv/', label: 'CV' },
   { href: '/contact/', label: 'Contact' },
-];
+].map((item) => ({ ...item, isCurrent: isCurrentPage(item.href) }));
 ---
 
-<header class="border-border bg-canvas scrolled-down:-translate-y-full has-focus-visible:translate-y-0 sticky top-0 z-100 border-b transition-[translate] duration-200 motion-reduce:transition-none">
+<header class="border-border bg-surface scrolled-down:-translate-y-full has-focus-visible:translate-y-0 sticky top-0 z-100 border-b transition-[translate] duration-200 motion-reduce:transition-none">
   <div
     class={`flex items-center justify-between ${PAGE_CONTAINER_CLASS_NAME} ${NAV_BAR_PADDING_CLASS_NAME}`}
   >
@@ -28,7 +35,8 @@ const navItems = [
             <li>
               <a
                 href={item.href}
-                class="text-fg-muted hover:text-fg transition-colors"
+                aria-current={item.isCurrent ? 'page' : undefined}
+                class={NAV_LINK_CLASS_NAME}
               >
                 {item.label}
               </a>

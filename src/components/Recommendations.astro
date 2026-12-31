@@ -4,8 +4,8 @@ import { RECOMMENDATION_TOGGLE_ATTRIBUTE } from '@/constants/html';
 import { TAG_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { RECOMMENDATION_RELATIONSHIP_LABELS } from '@/constants/recommendations';
 import { pickInitials } from '@/utils/text';
+import HashHeading from '@/components/HashHeading.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import recommendationsData from '@/data/recommendations/structured/recommendations.json';
 import type {
   RecommendationId,
@@ -31,7 +31,9 @@ const EXPANDED_CLASS_NAME =
 ---
 
 <section aria-labelledby="recommendations-heading">
-  <SectionHeading id="recommendations-heading">Recommendations</SectionHeading>
+  <HashHeading level={2} id="recommendations-heading">
+    Recommendations
+  </HashHeading>
   <ul class="mt-4 grid items-start gap-4 lg:grid-cols-3">
     {ids.map((id) => {
       const { name, headline, url, relationship, language, lines } =
@@ -40,13 +42,13 @@ const EXPANDED_CLASS_NAME =
 
       return (
         <li>
-          <figure class="group/card border-border bg-canvas flex flex-col gap-3 rounded-md border p-4 text-sm">
+          <figure class="group/card border-border bg-surface flex flex-col gap-3 rounded-md border p-4 text-sm">
             <figcaption>
               {/* The whole header links to the recommender's LinkedIn. */}
               <ExternalLink href={url} class="group flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  class="border-border bg-canvas-subtle text-fg-muted flex size-10 shrink-0 items-center justify-center rounded-full border font-mono text-sm"
+                  class="bg-accent-subtle text-accent-emphasis flex size-10 shrink-0 items-center justify-center rounded-full font-mono text-sm"
                 >
                   {pickInitials(name)}
                 </span>

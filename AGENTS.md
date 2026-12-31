@@ -46,7 +46,12 @@ Personal portfolio/CV site for Igor Bykov (senior full stack engineer, Barcelona
 
 ## Design tokens (`src/styles/global.css`)
 
-CSS custom properties defined once on `:root` (light) and overridden wholesale in `.dark` — `--color-canvas`, `--color-canvas-subtle`, `--color-fg`, `--color-fg-muted`, `--color-border`, `--color-accent`, `--color-accent-emphasis`. `--breakpoint-xs: 20rem` is a custom small-phone breakpoint (Tailwind v4 has no default `xs`).
+CSS custom properties defined once on `:root` (light) and overridden wholesale in `.dark` — `--color-canvas`, `--color-surface`, `--color-control` (secondary buttons' fill: white in light, so they don't sink into the grey page), `--color-canvas-subtle`, `--color-fg`, `--color-fg-muted`, `--color-border`, `--color-accent`, `--color-accent-emphasis`, `--color-accent-subtle`.
+
+- **Page vs. boxes**: `canvas` is the page, `surface` is every box on it (cards, CV entries, slide-in panels, the header & footer). In light, a neutral off-white page with white boxes (as GitHub / Docker Desktop do), so structure shows; in dark, `surface` equals `canvas`. All light neutrals are untinted greys, so the accent is the only colour. Tried and dropped: neutrals tinted with the green accent (page `#F2F5F3`), GitHub's cool `#F6F8FA`, a darker cool and a warm page grey.
+- **`accent-subtle`**: a pale accent fill for tags (`TAG_CLASS_NAME`) and avatars, with `accent-emphasis` text. Other small accent touches: the Markdown-style `#` / `##` of page titles & section headings (`HashHeading.astro`, `level: 1 | 2`; a style, not the generic heading: card titles stay plain `<h3>`s) and the current nav item (`aria-current="page"`, underlined in the accent, via `NAV_LINK_CLASS_NAME`).
+
+`--breakpoint-xs: 20rem` is a custom small-phone breakpoint (Tailwind v4 has no default `xs`).
 
 ## Mobile nav (`MobileNav.astro`)
 

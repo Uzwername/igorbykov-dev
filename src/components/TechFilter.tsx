@@ -38,7 +38,7 @@ export const TechFilter = ({
       }}
       placeholder="Search tech"
       aria-label="Search tech"
-      className="border-border bg-canvas placeholder:text-fg-muted focus-visible:outline-accent mb-2 w-full rounded-md border px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="border-border bg-surface placeholder:text-fg-muted focus-visible:outline-accent mb-2 w-full rounded-md border px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
     />
   </TagFilter>
 );

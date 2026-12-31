@@ -10,7 +10,7 @@ export const NAV_BAR_PADDING_CLASS_NAME = 'p-3';
  * where it slides in from.
  */
 export const SLIDE_IN_DIALOG_CLASS_NAME = [
-  'border-border bg-canvas text-fg fixed inset-y-0 h-auto max-h-none w-full max-w-none flex-col open:flex',
+  'border-border bg-surface text-fg fixed inset-y-0 h-auto max-h-none w-full max-w-none flex-col open:flex',
   'open:translate-x-0 transition-[translate,display,overlay] transition-discrete duration-200',
   'backdrop:bg-black/0 open:backdrop:bg-black/40 starting:open:backdrop:bg-black/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-200',
   'motion-reduce:transition-none motion-reduce:backdrop:transition-none',
@@ -34,15 +34,19 @@ export const CHIP_CLASS_NAME =
 
 /** A box in a /cv/ list: a job, a degree. */
 export const CV_ENTRY_CLASS_NAME =
-  'border-border bg-canvas rounded-md border px-4 py-3 text-sm shadow-sm';
+  'border-border bg-surface rounded-md border px-4 py-3 text-sm shadow-sm';
 
 /** Above each group of chips in a filter panel. */
 export const FILTER_LEGEND_CLASS_NAME =
   'text-fg-muted mb-1.5 font-mono text-xs';
 
-/** Small bordered tags on cards & entries: a tech name, "+ 3 more". */
+/** Small accent-tinted tags on cards & entries: a tech name, "+ 3 more". */
 export const TAG_CLASS_NAME =
-  'border-border text-fg-muted rounded border px-1.5 py-0.5 font-mono text-xs';
+  'bg-accent-subtle text-accent-emphasis rounded px-1.5 py-0.5 font-mono text-xs';
+
+/** Header & mobile nav links; the current page's is marked in the accent. */
+export const NAV_LINK_CLASS_NAME =
+  'text-fg-muted hover:text-fg aria-[current=page]:text-fg aria-[current=page]:decoration-accent decoration-2 underline-offset-6 transition-colors aria-[current=page]:underline';
 
 /** Centred column shared by the header, footer & page content, so they stay aligned. */
 export const PAGE_CONTAINER_CLASS_NAME = 'mx-auto max-w-5xl';

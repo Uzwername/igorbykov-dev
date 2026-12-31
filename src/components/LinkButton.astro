@@ -18,8 +18,8 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
 const { variant = 'primary', class: className, ...attributes } = Astro.props;
 
 const VARIANT_CLASS_NAMES: Record<Variant, string> = {
-  primary: 'bg-accent text-canvas hover:bg-accent-emphasis border-transparent',
-  secondary: 'border-border bg-canvas-subtle text-fg hover:border-fg-muted',
+  primary: 'bg-accent text-surface hover:bg-accent-emphasis border-transparent',
+  secondary: 'border-border bg-control text-fg hover:border-fg-muted shadow-xs',
 };
 ---
 

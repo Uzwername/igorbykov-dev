@@ -1,0 +1,29 @@
+---
+// A style, not the generic heading: a page title (1) or section heading (2)
+// marked Markdown-style with as many `#` as its level. Other headings (e.g.
+// card titles) are plain `<h*>`s.
+interface Props {
+  level: 1 | 2;
+  /** For a section's `aria-labelledby`. */
+  id?: string;
+}
+
+const { level, id } = Astro.props;
+
+const Tag = `h${level}` as const;
+
+const SIZE_CLASS_NAMES: Record<Props['level'], string> = {
+  1: 'text-2xl',
+  2: 'text-lg',
+};
+---
+
+<Tag
+  id={id}
+  class={`flex items-baseline gap-2 font-semibold ${SIZE_CLASS_NAMES[level]}`}
+>
+  <span aria-hidden="true" class="text-accent font-mono font-normal">
+    {'#'.repeat(level)}
+  </span>
+  <slot />
+</Tag>

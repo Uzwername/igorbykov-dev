@@ -7,8 +7,8 @@ import CvAside from '@/components/CvAside.astro';
 import JobEntry from '@/components/JobEntry.astro';
 import Education from '@/components/Education.astro';
 import LinkButton from '@/components/LinkButton.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import { JobsExplorer } from '@/components/JobsExplorer';
-import SectionHeading from '@/components/SectionHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
 import type { JobFilterData } from '@/components/JobsExplorer';
@@ -39,12 +39,7 @@ const filterData: JobFilterData[] = jobs.map(
 <Layout title="Igor Bykov — CV">
   <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
     <div class="flex flex-wrap items-center justify-between gap-4">
-      <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
-        <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
-          #
-        </span>
-        CV
-      </h1>
+      <HashHeading level={1}>CV</HashHeading>
       <LinkButton
         href="/cv-igor-bykov.pdf"
         target="_blank"
@@ -61,9 +56,9 @@ const filterData: JobFilterData[] = jobs.map(
     so the heading sits below the filter toolbar & the aside starts level
     with it. */}
     <JobsExplorer client:load jobs={filterData}>
-      <SectionHeading slot="heading" id="jobs-heading">
+      <HashHeading slot="heading" level={2} id="jobs-heading">
         Jobs
-      </SectionHeading>
+      </HashHeading>
       <Icon
         slot="filterIcon"
         is:inline

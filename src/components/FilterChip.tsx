@@ -12,7 +12,7 @@ interface Props {
 
 export const FilterChip = ({ type, name, label, checked, onToggle }: Props) => (
   <label
-    className={`${CHIP_CLASS_NAME} hover:border-fg-muted has-checked:border-accent has-checked:bg-accent has-checked:text-canvas has-focus-visible:outline-accent inline-flex cursor-pointer transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2`}
+    className={`${CHIP_CLASS_NAME} hover:border-fg-muted has-checked:border-accent has-checked:bg-accent has-checked:text-surface has-focus-visible:outline-accent inline-flex cursor-pointer transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2`}
   >
     <input
       type={type}

@@ -4,8 +4,8 @@ import { Icon } from 'astro-icon/components';
 import { TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { lastSegment, urlPath } from '@/utils/url';
 import Emoji from '@/components/Emoji.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import portrait from '@/assets/igor-bykov.jpg';
 import type { CvData } from '@/types/cv';
@@ -61,15 +61,17 @@ const mainPoints = [
 ---
 
 <section aria-labelledby="about-heading">
-  <SectionHeading id="about-heading">About</SectionHeading>
-  <div class="border-border relative mt-14 rounded-md border">
+  <HashHeading level={2} id="about-heading">
+    About
+  </HashHeading>
+  <div class="border-border bg-surface relative mt-14 rounded-md border">
     <Picture
       priority
       src={portrait}
       width={160}
       formats={['avif', 'webp']}
       alt="Igor Bykov"
-      class="border-border bg-canvas absolute top-0 left-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-full border object-cover object-[50%_35%]"
+      class="border-border bg-surface absolute top-0 left-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-full border object-cover object-[50%_35%]"
     />
     <div class="px-4 pt-14 pb-6 sm:px-6">
       <p class="text-center text-2xl font-semibold">

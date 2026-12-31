@@ -1,7 +1,7 @@
 ---
 import { TAG_CLASS_NAME, CV_ENTRY_CLASS_NAME } from '@/constants/styles';
 import DateRange from '@/components/DateRange.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
 
@@ -9,7 +9,9 @@ const { education } = cv as CvData;
 ---
 
 <section aria-labelledby="education-heading">
-  <SectionHeading id="education-heading">Education</SectionHeading>
+  <HashHeading level={2} id="education-heading">
+    Education
+  </HashHeading>
   <ol class="mt-4 space-y-4">
     {education.map(({ degree, institution, startDate, endDate, honors }) => (
       <li class={CV_ENTRY_CLASS_NAME}>

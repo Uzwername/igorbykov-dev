@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import { PAGE_CONTAINER_CLASS_NAME } from '@/constants/styles';
 import Layout from '@/layouts/Layout.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import ProjectsIntro from '@/components/ProjectsIntro.astro';
 import { ProjectsExplorer } from '@/components/ProjectsExplorer';
@@ -23,12 +24,7 @@ const filterData: ProjectFilterData[] = ids.map((id) => {
 
 <Layout title="Igor Bykov — Projects">
   <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
-    <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
-      <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
-        #
-      </span>
-      Projects
-    </h1>
+    <HashHeading level={1}>Projects</HashHeading>
     <ProjectsIntro class="mt-4" />
     <ProjectsExplorer client:load projects={filterData}>
       <Icon

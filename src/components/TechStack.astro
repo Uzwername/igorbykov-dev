@@ -1,7 +1,7 @@
 ---
 import { CHIP_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { rankTechByUsage } from '@/utils/tech';
-import SectionHeading from '@/components/SectionHeading.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
 
@@ -19,7 +19,9 @@ const tech = rankTechByUsage(
 ---
 
 <section aria-labelledby="tech-stack-heading">
-  <SectionHeading id="tech-stack-heading">Tech stack</SectionHeading>
+  <HashHeading level={2} id="tech-stack-heading">
+    Tech stack
+  </HashHeading>
   <div class="mt-4 space-y-4 leading-relaxed">
     <p>
       My go-to stack is TypeScript / JavaScript, but I don’t stay boxed in by

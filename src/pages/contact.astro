@@ -6,6 +6,7 @@ import { urlPath } from '@/utils/url';
 import { traceQrCode } from '@/utils/qr';
 import Layout from '@/layouts/Layout.astro';
 import QrCode from '@/components/QrCode.astro';
+import HashHeading from '@/components/HashHeading.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import cv from '@/data/cv/structured/cv.json';
 import type { CvData } from '@/types/cv';
@@ -54,17 +55,12 @@ const channels: Channel[] = [
 // `relative` for the heading link's stretched `::after`. Hover & focus are
 // the link's, shown on the whole card.
 const CARD_CLASS_NAME =
-  'border-border bg-canvas has-[a:hover]:border-fg-muted has-[a:focus-visible]:outline-accent relative space-y-1 rounded-md border px-4 py-3 text-sm shadow-sm outline-offset-2 transition-colors has-[a:focus-visible]:outline-2';
+  'border-border bg-surface has-[a:hover]:border-fg-muted has-[a:focus-visible]:outline-accent relative space-y-1 rounded-md border px-4 py-3 text-sm shadow-sm outline-offset-2 transition-colors has-[a:focus-visible]:outline-2';
 ---
 
 <Layout title="Igor Bykov — Contact">
   <div class={`px-3 py-12 ${PAGE_CONTAINER_CLASS_NAME}`}>
-    <h1 class="flex items-baseline gap-2 text-2xl font-semibold">
-      <span aria-hidden="true" class="text-fg-muted font-mono font-normal">
-        #
-      </span>
-      Contact
-    </h1>
+    <HashHeading level={1}>Contact</HashHeading>
     <p class="text-fg-muted mt-4">
       Have a project to discuss, a question or think we might have a great
       collaboration?
