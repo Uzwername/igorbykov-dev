@@ -7,6 +7,9 @@ import type { CvData } from '@/types/cv';
 
 const { positions } = cv as CvData;
 
+// How many chips show: the most-used ones, ties in first-appearance order.
+const SHOWN_TECH_COUNT = 26;
+
 // What I work with now: the 5 most recent roles with a stack (cv.json lists
 // them most recent first), counting tech used in at least 2 of them.
 const tech = rankTechByUsage(
@@ -15,7 +18,7 @@ const tech = rankTechByUsage(
     .slice(0, 5)
     .map(({ techStack }) => techStack),
   { minUses: 2 },
-);
+).slice(0, SHOWN_TECH_COUNT);
 ---
 
 <section aria-labelledby="tech-stack-heading">
