@@ -9,7 +9,7 @@ export default {
     {
       title: true,
       sidebar: ['contact', 'web', 'mainTech', 'contributions', 'upNext'],
-      main: ['highlights', { positions: 5 }],
+      main: ['highlights', { positions: 4 }],
     },
     {
       sidebar: ['personality', 'languages', 'education'],

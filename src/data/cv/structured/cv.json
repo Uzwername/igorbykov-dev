@@ -196,7 +196,14 @@
         "Meta Ads",
         "Claude Code"
       ],
-      "achievements": [],
+      "achievements": [
+        "Launched a greenfield native app that captured ~1/4 of total monthly orders in its first month while consolidating existing systems in parallel",
+        "Drove a shift towards event-driven architecture handling hundreds of thousands of events per month",
+        "Sourced direct feedback & drove the 2 top-requested CX self-service features, saving hours per month for CX while improving UX",
+        "Architected client comms subsystem to reach millions of recipients, eliminating eng involvement across campaign orchestration & marketing iteration cycles",
+        "Reworked privacy & consent controls for key market compliance and shipped critical security audit patches across core systems",
+        "Raised mobile web performance ~3x into the green across main metrics"
+      ],
       "skillsGained": {
         "soft": [],
         "hard": [
