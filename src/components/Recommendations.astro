@@ -1,12 +1,18 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { RECOMMENDATION_TOGGLE_ATTRIBUTE } from '@/constants/html';
-import { TAG_CLASS_NAME, TEXT_LINK_CLASS_NAME } from '@/constants/styles';
 import { RECOMMENDATION_RELATIONSHIP_LABELS } from '@/constants/recommendations';
+import {
+  TAG_CLASS_NAME,
+  TEXT_LINK_CLASS_NAME,
+  LINK_BUTTON_CLASS_NAMES,
+} from '@/constants/styles';
 import { pickInitials } from '@/utils/text';
 import HashHeading from '@/components/HashHeading.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
+import cv from '@/data/cv/structured/cv.json';
 import recommendationsData from '@/data/recommendations/structured/recommendations.json';
+import type { CvData } from '@/types/cv';
 import type {
   RecommendationId,
   RecommendationsData,
@@ -19,6 +25,9 @@ interface Props {
 
 const { ids } = Astro.props;
 const { recommendations } = recommendationsData as RecommendationsData;
+const { profile } = cv as CvData;
+
+const RECOMMENDATIONS_URL = `${profile.contact.linkedin}/details/recommendations/`;
 
 // Collapsed, the text is clamped to exactly 6 lines (`min-h-[6lh]` pads
 // shorter ones) with no paragraph gaps, so every collapsed card is the same
@@ -104,6 +113,22 @@ const EXPANDED_CLASS_NAME =
     </a>{' '}
     and I’ll connect you with someone I’ve worked with.
   </p>
+  <div class="mt-6 flex justify-center">
+    <ExternalLink
+      href={RECOMMENDATIONS_URL}
+      class={`${LINK_BUTTON_CLASS_NAMES.secondary} gap-1.5`}
+    >
+      See all
+      {/* Inline, like ProjectCard's: inline icons count towards astro-icon's
+      dedupe, so a plain copy after one points at a <symbol> never emitted. */}
+      <Icon
+        is:inline
+        name="mdi:open-in-new"
+        aria-hidden="true"
+        class="size-4"
+      />
+    </ExternalLink>
+  </div>
 </section>
 
 <script>

@@ -20,6 +20,17 @@ export const SLIDE_IN_DIALOG_CLASS_NAME = [
 export const OPENING_MEDIA_CLASS_NAME =
   'border-border mx-auto block h-auto w-full max-w-sm rounded-md border';
 
+/**
+ * Links styled as buttons, by variant: `LinkButton`'s, and any link that
+ * can't be one (e.g. an `ExternalLink`).
+ */
+const LINK_BUTTON_BASE_CLASS_NAME =
+  'inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium transition-colors';
+export const LINK_BUTTON_CLASS_NAMES = {
+  primary: `${LINK_BUTTON_BASE_CLASS_NAME} bg-accent text-surface hover:bg-accent-emphasis border-transparent`,
+  secondary: `${LINK_BUTTON_BASE_CLASS_NAME} border-border bg-control text-fg hover:border-fg-muted shadow-xs`,
+};
+
 /** Links inside running text. */
 export const TEXT_LINK_CLASS_NAME =
   'text-accent hover:text-accent-emphasis underline underline-offset-2 transition-colors';

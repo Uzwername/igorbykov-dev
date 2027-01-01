@@ -1,11 +1,10 @@
 ---
+import { LINK_BUTTON_CLASS_NAMES } from '@/constants/styles';
 import type { HTMLAttributes } from 'astro/types';
-
-type Variant = 'primary' | 'secondary';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
   href: string;
-  variant?: Variant;
+  variant?: keyof typeof LINK_BUTTON_CLASS_NAMES;
   /**
    * Layout only (margin, width, self-alignment…). Tailwind resolves
    * conflicting utilities by stylesheet order, not attribute order, so
@@ -16,20 +15,8 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
 }
 
 const { variant = 'primary', class: className, ...attributes } = Astro.props;
-
-const VARIANT_CLASS_NAMES: Record<Variant, string> = {
-  primary: 'bg-accent text-surface hover:bg-accent-emphasis border-transparent',
-  secondary: 'border-border bg-control text-fg hover:border-fg-muted shadow-xs',
-};
 ---
 
-<a
-  class:list={[
-    'inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium transition-colors',
-    VARIANT_CLASS_NAMES[variant],
-    className,
-  ]}
-  {...attributes}
->
+<a class:list={[LINK_BUTTON_CLASS_NAMES[variant], className]} {...attributes}>
   <slot />
 </a>
